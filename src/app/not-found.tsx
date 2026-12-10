@@ -9,7 +9,7 @@ export default function NotFound() {
   return (
     <Shell cityName={defaultCity().name}>
       <PageHero crumbs={null} title="Страница не найдена" text="Возможно, адрес изменился.">
-        <div className="hero-cta"><a className="pill pill-ink" href={href("/")}>На главную</a><a className="pill pill-soft" href={href("/kredity/")}>Каталог</a></div>
+        <div className="hero-cta"><a className="pill pill-ink" href={href("/")}>На главную</a><a className="pill pill-soft" href={href("/kredity/potrebitelskiy/")}>Кредит наличными</a></div>
       </PageHero>
     </Shell>
   );
