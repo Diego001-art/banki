@@ -197,6 +197,8 @@ export const ProductPageSchema = z.object({
   lead: z.string().min(1),
   sections: z.array(PageSectionSchema).min(1),
   faq: FaqSchema,
+  /** SEO-блок в конце страницы продукта: h2 и абзацы с подстановкой {city}. */
+  seo: z.object({ h2: z.string().min(1), text: z.array(z.string().min(1)).min(1) }).optional(),
 });
 export const ProductPagesSchema = z.record(ProductTypeIdSchema, ProductPageSchema);
 
