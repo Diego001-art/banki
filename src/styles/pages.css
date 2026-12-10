@@ -265,30 +265,41 @@ a.bt{text-decoration:none;color:inherit}
 .bgrid .mcard .mc-nfc{position:absolute;right:8px;top:7px;width:7px;height:10px;opacity:.85}
 .bgrid .mcard .mc-num{position:absolute;left:9px;bottom:6px;font-size:7px;line-height:1;letter-spacing:.12em;opacity:.8}
 .bgrid .bt b{font-size:16px}
-/* Страницы продуктов: «Другие услуги» (плитки как на главной) */
-.os-h{margin:0 0 16px;font-size:clamp(22px,2.2vw,28px)}
+/* Страницы продуктов: «Другие услуги» (тёмная панель с плитками) */
+.os{--os-bg:#1C1F25;--os-tile:#272B32;--os-tile-h:#2F343C;--os-sub:rgba(255,255,255,.65);--os-plus:rgba(255,255,255,.22)}
+.os-panel{background:var(--os-bg);border-radius:28px;padding:clamp(20px,3vw,40px);color:#fff}
+.os-h{margin:0 0 clamp(16px,2vw,24px);font-size:clamp(24px,2.6vw,34px);color:#fff}
 .os-grid{display:grid;gap:12px}
-.os-6{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(clamp(160px,13vw,190px),auto)}
-.os-5{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(clamp(160px,13vw,190px),auto)}
-.os-5 .tile.big{grid-row:span 2;background:var(--soft);border:0}
-.os-tile .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
-.os-5 .tile.big .t{max-width:62%}
-.os-5 .tile.big .s{max-width:60%}
-.os-5 .tile.big img{width:58%;max-width:300px;right:-2%;bottom:-2%}
+.os-6{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(clamp(170px,14vw,210px),auto)}
+.os-5{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(clamp(170px,14vw,210px),auto)}
+.os-tile.tile{padding:22px;border-radius:26px;background:var(--os-tile);border:0;color:#fff}
+.os-tile.tile:hover{background:var(--os-tile-h);transform:translateY(-3px)}
+.os-tile .t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:clamp(18px,1.5vw,22px);line-height:1.15;max-width:62%;color:#fff}
+.os-tile .s{margin-top:8px;color:var(--os-sub);max-width:56%}
+.os-tile .tile-plus{width:28px;height:28px;border-radius:8px;background:var(--os-plus);color:#fff}
+.os-tile .tile-plus svg{width:14px;height:14px}
+.os-tile img{mix-blend-mode:normal;width:44%;max-width:190px;right:-3%;bottom:-5%}
+.os-5 .tile.big{grid-row:span 2;background:var(--os-tile);border:0}
+.os-5 .tile.big:hover{background:var(--os-tile-h)}
+.os-5 .tile.big .t{max-width:62%;font-size:clamp(26px,2.6vw,36px)}
+.os-5 .tile.big .s{max-width:60%;font-size:15px}
+.os-5 .tile.big img{width:80%;max-width:340px;right:-6%;bottom:-4%}
 @media (max-width:1080px){
   .os-5,.os-6{grid-template-columns:1fr 1fr}
-  .os-5 .tile.big{grid-column:span 2;grid-row:auto;min-height:200px}
-  .os-5 .tile.big img{width:28%;max-width:220px}
+  .os-5 .tile.big{grid-column:span 2;grid-row:auto;min-height:210px}
+  .os-5 .tile.big img{width:34%;max-width:240px}
 }
 @media (max-width:760px){
-  .os-5,.os-6{gap:10px;grid-auto-rows:minmax(150px,auto)}
-  .os-tile .s{display:block;font-size:13px;max-width:60%}
-  .os-tile .t{max-width:74%;font-size:14px;display:block;overflow:visible;overflow-wrap:break-word}
-  .os-tile img{width:46%;bottom:-8%;right:-4%}
-  .os-5 .tile.big{min-height:180px}
-  .os-5 .tile.big .t{max-width:56%}
+  .os-panel{border-radius:22px}
+  .os-5,.os-6{gap:10px;grid-auto-rows:minmax(160px,auto)}
+  .os-tile.tile{padding:16px;border-radius:20px}
+  .os-tile .s{display:block;font-size:13px;max-width:70%}
+  .os-tile .t{max-width:100%;font-size:17px;display:-webkit-box}
+  .os-tile img{width:40%;bottom:-8%;right:-6%}
+  .os-5 .tile.big{min-height:190px}
+  .os-5 .tile.big .t{max-width:60%;font-size:20px}
   .os-5 .tile.big .s{max-width:56%}
-  .os-5 .tile.big img{width:38%}
+  .os-5 .tile.big img{width:42%;right:-4%}
 }
 
 /* Первый экран страницы продукта (кредитные карты): фото города и карусель */
