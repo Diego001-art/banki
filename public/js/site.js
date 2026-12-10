@@ -30,12 +30,22 @@
     var FIXED_BANK = offers ? offers.getAttribute("data-bank") : null;
     var BANK = FIXED_BANK || null;
     var shown = CAT ? CAT.pageSize : 10;
+    var SORT_REV = false; // false — сначала популярные (порядок каталога), true — наоборот
+    function syncSort() {
+      var b = $("#sortBtn");
+      if (!b) return;
+      var txt = "Сортировка по популярности: " + (SORT_REV ? "сначала менее популярные" : "сначала популярные");
+      b.setAttribute("aria-label", txt); b.setAttribute("title", txt);
+      b.setAttribute("aria-pressed", SORT_REV ? "true" : "false");
+      b.setAttribute("data-dir", SORT_REV ? "up" : "down");
+    }
 
     function renderOffers() {
       if (!offers || !CAT) return;
       var tabsEl = $("#offTabs");
       if (tabsEl) tabsEl.innerHTML = R.tabs(CAT, CITY, TYPE, BANK, TODAY);
-      var l = R.list(CAT, CITY, TYPE, BANK, shown, TODAY);
+      var l = R.list(CAT, CITY, TYPE, BANK, shown, TODAY, SORT_REV);
+      syncSort();
       $("#bankList").innerHTML = l.html;
       $("#offCount").textContent = l.count;
       $("#moreWrap").hidden = l.rest <= 0;
@@ -72,6 +82,11 @@
           if (t) { location.href = CAT.base + "/kredity/" + t.slug + "/"; return; }
         }
         setType(id);
+      });
+      var sortBtn = $("#sortBtn");
+      if (sortBtn) sortBtn.addEventListener("click", function () {
+        SORT_REV = !SORT_REV;
+        renderOffers();
       });
       $("#moreBtn").addEventListener("click", function () {
         var from = shown; shown += CAT.pageSize; renderOffers();

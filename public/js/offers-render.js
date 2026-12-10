@@ -79,9 +79,10 @@
       '</div><div class="oc-tags">' + tags.join("") + "</div></article>";
   }
   /** Список предложений. Если условий ещё нет — список банков со ссылкой на их сайт. */
-  function list(cat, cityId, type, bankId, shown, today) {
+  function list(cat, cityId, type, bankId, shown, today, reverse) {
     var t = find(cat.types, type) || cat.types[0], items = offersOf(cat, cityId, t.id, bankId, today), fallback = false, rows = [];
     if (items.length) {
+      if (reverse) items = items.slice().reverse();
       items.forEach(function (o, n) { rows.push(row(cat, o, find(cat.lenders, o.lenderId), t, n >= shown, cat.base)); });
     } else {
       fallback = true;
@@ -92,6 +93,7 @@
         if (own.length && own.every(function (o) { return !available(o, pl, today); })) return;
         ls.push(l);
       });
+      if (reverse) ls.reverse();
       ls.forEach(function (l, n) { rows.push(row(cat, null, l, t, n >= shown, cat.base)); });
     }
     var total = rows.length, rest = total - shown;
