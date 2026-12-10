@@ -2,7 +2,10 @@ import { cities, t, types } from "@/lib/content";
 import { asset, href } from "@/lib/paths";
 import { SiteLogo } from "./Logo";
 
-const NAV: [string, string][] = [["cash", "Кредиты"], ["card", "Карты"], ["mortgage", "Ипотека"], ["auto", "Автокредиты"]];
+const NAV: [string, string][] = [
+  ["cash", "Кредит наличными"], ["card", "Кредитные карты"], ["mortgage", "Ипотека"], ["auto", "Автокредиты"],
+  ["refi", "Рефинансирование"], ["debit", "Дебетовые карты"], ["pledge", "Под залог"],
+];
 const typePath = (id: string) => href("/kredity/" + types.find((x) => x.id === id)!.slug + "/");
 
 /** Город в шапке до работы скрипта — Москва либо город страницы. */
@@ -20,7 +23,6 @@ export function Header({ cityName }: { cityName: string }) {
               <a key={id} href={typePath(id)} data-type={id}>{name}</a>
             ))}
             <a href={href("/banki/")} data-anchor="banks">Банки</a>
-            <a href={href("/kalkulyator/")} data-anchor="calc">Калькулятор</a>
           </nav>
           <div className="top-act">
             <button type="button" className="city-chip" id="cityBtn" aria-label="Выбрать город">

@@ -28,7 +28,7 @@ const HERO_SETS: { key: string; name: string; tiles: Tile[] }[] = [
     key: "cards", name: "Карты", tiles: [
       productTile("card"), productTile("debit"),
       toolTile("calc", "Калькулятор платежа", "Платёж и переплата", "img/tile-calc.webp", href("/kalkulyator/")),
-      toolTile("all", "Все предложения", "Каталог банков", "img/icon-catalog.webp", href("/kredity/")),
+      toolTile("all", "Все банки", "Каталог банков", "img/icon-catalog.webp", href("/banki/")),
       productTile("cash"),
     ],
   },
@@ -138,7 +138,7 @@ function rateRows(kind: string, name: string) {
 
 const TOOLS: [string, string, string][] = [
   ["calc", "Калькулятор платежа", "/kalkulyator/"],
-  ["grid", "Каталог предложений", "/kredity/"],
+  ["grid", "Каталог банков", "/banki/"],
   ["pin", "Кредиты по городам", "/goroda/"],
   ["bank", "Банки и кредиторы", "/banki/"],
   ["book", "Гид по кредитам", "/gid/"],

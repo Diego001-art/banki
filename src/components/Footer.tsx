@@ -21,7 +21,6 @@ export function Footer() {
             <li><a href={href("/goroda/")}>Показать все</a></li>
           </ul></div>
           <div><h4>Сервис</h4><ul>
-            <li><a href={href("/kredity/")}>Каталог</a></li>
             <li><a href={href("/banki/")}>Банки</a></li>
             <li><a href={href("/kalkulyator/")}>Калькулятор</a></li>
             <li><a href={href("/gid/")}>Гид</a></li>
