@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Calculator } from "@/components/Calculator";
 import { PageHero } from "@/components/Hero";
 import { Offers } from "@/components/Offers";
+import { OtherServices } from "@/components/OtherServices";
 import { Faq, Sections, TextPanel } from "@/components/PageText";
 import { CatalogData } from "@/components/Sections";
 import { Shell } from "@/components/Shell";
@@ -61,6 +62,7 @@ export default async function TypePage({ params }: P) {
             </ul>
           </TextPanel>
         )}
+        <OtherServices currentType={ty.id} />
       </main>
       <CatalogData />
     </Shell>
