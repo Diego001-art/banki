@@ -45,7 +45,7 @@ export default async function TypePage({ params }: P) {
     <Shell cityName={c.name}>
       <ProductHero crumbs={<Breadcrumbs items={[{ name: "Главная", path: "/" }, { name: "Кредиты", path: "/kredity/" }, { name: ty.name, path: "/kredity/" + ty.slug + "/" }]} />} title={pg.h1} cityId={c.id} cityIn={c.nameIn} banner={c.banner} text={pg.lead} ctaHref="#offers" ctaText={ty.id === "card" || ty.id === "debit" ? "Смотреть карты" : "Смотреть предложения"} deckProd={ty.id === "debit" ? "Дебетовая карта" : ty.one} />
       <main>
-        <Offers cityId={c.id} type={ty.id} title={<>{ty.name} в&nbsp;<span data-city="loc" suppressHydrationWarning>{c.nameIn}</span></>} />
+        <Offers bare cityId={c.id} type={ty.id} title={<>{ty.name} в&nbsp;<span data-city="loc" suppressHydrationWarning>{c.nameIn}</span></>} />
         {listOnly ? null : <Sections sections={pg.sections} v={v} live />}
         {!listOnly && CREDIT.has(ty.id) ? <Calculator cityId={c.id} cityIn={c.nameIn} /> : null}
         {listOnly ? null : (
