@@ -293,3 +293,6 @@ a.bt{text-decoration:none;color:inherit}
 @media (max-width:760px){
   .card-thumb em{left:7px;bottom:6px;font-size:6.2px}
 }
+
+/* Страницы продуктов: список без шапки блока */
+.sec.offers-bare{padding-top:clamp(32px,4vw,48px)}
