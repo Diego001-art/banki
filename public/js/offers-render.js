@@ -36,10 +36,17 @@
     out.sort(function (a, b) { return a.sort - b.sort; });
     return out;
   }
-  function thumb(l, base) {
+  /** Последние 4 цифры «номера» миниатюры карты: стабильно зависят от id банка. */
+  function last4(id) {
+    var h = 7, s = String(id == null ? "" : id);
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973;
+    return ("000" + ((h * 7919) % 10000)).slice(-4);
+  }
+  function thumb(l, base, type) {
     return l.logo
       ? '<span class="oc-thumb logo" aria-hidden="true"><img src="' + esc(/^(https?:|data:)/.test(l.logo) ? l.logo : base + "/" + l.logo) + '" alt=""></span>'
-      : '<span class="oc-thumb" style="--c1:' + esc(l.c1) + ";--c2:" + esc(l.c2) + '" aria-hidden="true"><b>' + esc(l.name) + "</b><i></i></span>";
+      : '<span class="oc-thumb' + (type === "card" ? " card-thumb" : "") + '" style="--c1:' + esc(l.c1) + ";--c2:" + esc(l.c2) + '" aria-hidden="true"><b>' + esc(l.name) + "</b><i></i>" +
+        (type === "card" ? "<em>•••• •••• •••• " + last4(l.id) + "</em>" : "") + "</span>";
   }
   function tabs(cat, cityId, type, bankId, today) {
     return cat.types.map(function (t) {
@@ -67,7 +74,7 @@
       mets = '<div class="oc-note">Условия и ставки — на сайте ' + esc(l.domain) + "</div>";
       go = '<a class="pill pill-ink oc-go" href="' + esc(l.url) + '" target="_blank" rel="noopener">На сайт банка</a>';
     }
-    return '<article class="oc"' + (hidden ? " hidden" : "") + '><div class="oc-main">' + thumb(l, base) +
+    return '<article class="oc"' + (hidden ? " hidden" : "") + '><div class="oc-main">' + thumb(l, base, t.id) +
       '<div class="oc-id"><h3>' + esc(o ? o.name : l.name) + "</h3><p>" + esc(o ? l.name : t.one) + "</p></div>" + mets + go +
       '</div><div class="oc-tags">' + tags.join("") + "</div></article>";
   }
