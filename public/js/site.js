@@ -33,7 +33,8 @@
 
     function renderOffers() {
       if (!offers || !CAT) return;
-      $("#offTabs").innerHTML = R.tabs(CAT, CITY, TYPE, BANK, TODAY);
+      var tabsEl = $("#offTabs");
+      if (tabsEl) tabsEl.innerHTML = R.tabs(CAT, CITY, TYPE, BANK, TODAY);
       var l = R.list(CAT, CITY, TYPE, BANK, shown, TODAY);
       $("#bankList").innerHTML = l.html;
       $("#offCount").textContent = l.count;
@@ -61,7 +62,8 @@
       return location.pathname.replace(/\/+$/, "/").slice(-("/kredity/" + t.slug + "/").length) === "/kredity/" + t.slug + "/";
     }));
     if (offers) {
-      $("#offTabs").addEventListener("click", function (e) {
+      var tabsBox = $("#offTabs");
+      if (tabsBox) tabsBox.addEventListener("click", function (e) {
         var b = e.target.closest("[data-type]");
         if (!b) return;
         var id = b.getAttribute("data-type");
