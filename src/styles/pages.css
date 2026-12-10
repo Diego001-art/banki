@@ -290,3 +290,7 @@ a.bt{text-decoration:none;color:inherit}
   .os-5 .tile.big .s{max-width:56%}
   .os-5 .tile.big img{width:38%}
 }
+
+/* Первый экран страницы продукта (кредитные карты): фото города и карусель */
+.hero.prod-hero h1{max-width:none;font-size:clamp(34px,4.4vw,58px)}
+.hero.prod-hero .crumbs{position:relative;z-index:1}
