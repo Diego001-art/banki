@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Calculator } from "@/components/Calculator";
 import { PageHero, ProductHero } from "@/components/Hero";
+import { CitySeo } from "@/components/CitySeo";
 import { Offers } from "@/components/Offers";
 import { OtherServices } from "@/components/OtherServices";
 import { Faq, Sections, TextPanel } from "@/components/PageText";
@@ -67,6 +68,7 @@ export default async function TypePage({ params }: P) {
           </TextPanel>
         )}
         <OtherServices currentType={ty.id} />
+        {pg.seo ? <CitySeo h2={pg.seo.h2} text={pg.seo.text} v={v} cityName={c.name} banner={c.banner} cityId={c.id} /> : null}
       </main>
       <CatalogData />
     </Shell>
