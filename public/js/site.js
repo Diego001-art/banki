@@ -118,6 +118,14 @@
         var swap = function () { if (hi.getAttribute("data-city") !== c.id) return; hi.src = c.banner; hi.style.opacity = 1; };
         if (pre.complete) setTimeout(swap, reduce ? 0 : 200); else { pre.onload = swap; pre.onerror = swap; }
       }
+      $$("img[data-city-img]").forEach(function (im) {
+        if (im.getAttribute("data-city-img") === c.id) return;
+        im.setAttribute("data-city-img", c.id);
+        im.alt = c.name;
+        var pre = new Image(); pre.src = c.banner;
+        var swap = function () { if (im.getAttribute("data-city-img") === c.id) im.src = c.banner; };
+        if (pre.complete) swap(); else { pre.onload = swap; pre.onerror = swap; }
+      });
       if (rail) $$(".ccard", rail).forEach(function (a) { a.classList.toggle("cur", a.getAttribute("data-id") === c.id); });
       if (remember) { try { localStorage.setItem("city", c.id); } catch (e) {} }
       shown = CAT ? CAT.pageSize : 10;
