@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { Calculator } from "@/components/Calculator";
 import { ProductHero } from "@/components/Hero";
 import { CitySeo } from "@/components/CitySeo";
 import { Offers } from "@/components/Offers";
+import { QuickCalc } from "@/components/QuickCalc";
 import { OtherServices } from "@/components/OtherServices";
 import { Faq, Sections, TextPanel } from "@/components/PageText";
 import { CatalogData } from "@/components/Sections";
@@ -28,7 +28,6 @@ export async function generateMetadata({ params }: P) {
   const n = publishedProducts.filter((p) => p.productType === ty.id).length;
   return pageMeta({ title: pg.seoTitle, description: pg.description, path: "/kredity/" + ty.slug + "/", indexable: n >= MIN_OFFERS });
 }
-const CREDIT = new Set(["cash", "auto", "pledge", "refi", "mortgage"]);
 
 export default async function TypePage({ params }: P) {
   const prm = await params;
@@ -46,8 +45,8 @@ export default async function TypePage({ params }: P) {
       <ProductHero crumbs={<Breadcrumbs items={[{ name: "Главная", path: "/" }, { name: ty.name, path: "/kredity/" + ty.slug + "/" }]} />} title={pg.h1} cityId={c.id} cityIn={c.nameIn} banner={c.banner} text={pg.lead} ctaHref="#offers" ctaText={ty.id === "card" || ty.id === "debit" ? "Смотреть карты" : "Смотреть предложения"} deckProd={ty.id === "debit" ? "Дебетовая карта" : ty.one} />
       <main>
         <Offers bare cityId={c.id} type={ty.id} title={<>{ty.name} в&nbsp;<span data-city="loc" suppressHydrationWarning>{c.nameIn}</span></>} />
+        {ty.id === "debit" ? null : <QuickCalc type={ty.id} />}
         {listOnly ? null : <Sections sections={pg.sections} v={v} live />}
-        {!listOnly && CREDIT.has(ty.id) ? <Calculator cityId={c.id} cityIn={c.nameIn} /> : null}
         {listOnly ? null : (
           <TextPanel title="Как сравнивать предложения">
             <p>Смотрите не только на ставку, но и на полную стоимость кредита (ПСК): она учитывает обязательные платежи по договору и выражается в процентах годовых и в рублях.</p>
