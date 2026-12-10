@@ -46,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script defer src={asset("vendor/ScrollTrigger.min.js")} />
         <script defer src={versioned("js/offers-render.js")} />
         <script defer src={versioned("js/site.js")} />
+        <script defer src={versioned("js/quickcalc.js")} />
       </body>
     </html>
   );
