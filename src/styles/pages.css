@@ -281,3 +281,5 @@ a.bt{text-decoration:none;color:inherit}
   .cseo{grid-template-columns:1fr}
   .cseo-img{order:-1;min-height:0;height:200px}
 }
+/* Блок «Другие услуги» (OtherServices): прозрачные 3D-картинки с тонким контуром по форме */
+.os .tile img{mix-blend-mode:normal;filter:drop-shadow(0 0 .6px rgba(22,22,26,.7)) drop-shadow(0 1px 1px rgba(22,22,26,.18))}
