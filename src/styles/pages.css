@@ -296,3 +296,16 @@ a.bt{text-decoration:none;color:inherit}
 
 /* Страницы продуктов: список без шапки блока */
 .sec.offers-bare{padding-top:clamp(32px,4vw,48px)}
+
+/* Шапка: семь услуг + «Банки» в одной строке */
+.nav a{white-space:nowrap}
+.nav{gap:2px;font-size:14.5px}
+.nav a{padding:10px 8px}
+@media (max-width:1399px){
+  .nav{font-size:14px}
+}
+@media (max-width:1160px){
+  .nav{font-size:13.5px}
+  .nav a{padding:10px 6px}
+  .top-in{gap:12px}
+}
