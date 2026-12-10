@@ -20,14 +20,14 @@ export function OtherServices({ currentType }: { currentType: string }) {
             <a key={id} href={href("/kredity/" + ty.slug + "/")} className={"tile" + (big ? " big" : "")} data-type={id}>
               {big ? <div>{title}{sub}</div> : <>{title}{sub}</>}
               {big ? <span className="pill pill-ink">{t("tiles.cash.btn")}</span> : null}
-              <img src={asset(t("tiles." + id + ".img"))} alt="" loading="lazy" />
+              <img src={asset("img/os-" + id + ".webp")} alt="" loading="lazy" />
             </a>
           );
         })}
         <a href={href("/banki/")} className="tile">
           <div className="t">Счёт для бизнеса</div>
           <div className="s">Банки для ИП и ООО</div>
-          <img src={asset("img/tile-business.webp")} alt="" loading="lazy" />
+          <img src={asset("img/os-business.webp")} alt="" loading="lazy" />
         </a>
       </div>
     </section>
