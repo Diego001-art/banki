@@ -52,3 +52,25 @@ export function PageHero({ crumbs, title, text, children }: { crumbs: ReactNode;
     </section>
   );
 }
+
+/** Первый экран страницы продукта: фото выбранного города и карусель карт, без плиток. */
+export function ProductHero({ crumbs, title, cityId, cityIn, banner, text, ctaHref, ctaText, deckProd }: {
+  crumbs: ReactNode; title: string; cityId: string; cityIn: string; banner: string; text?: ReactNode; ctaHref?: string; ctaText?: string; deckProd?: string;
+}) {
+  return (
+    <section className="hero prod-hero" aria-label="Главный экран">
+      <div className="hero-city" aria-hidden="true"><img id="heroCityImg" data-city={cityId} src={asset(banner)} alt="" fetchPriority="high" decoding="async" suppressHydrationWarning /></div>
+      <div className="wrap hero-in">
+        <div className="hero-top">
+          <div className="hero-txt">
+            {crumbs}
+            <h1><span className="ln"><span>{title}</span></span>{" "}<span className="ln"><span>{t("hero.titleIn")}&nbsp;<span className="city" data-city="loc" suppressHydrationWarning>{cityIn}</span></span></span></h1>
+            {text ? <p className="hero-p" data-hero>{text}</p> : null}
+            {ctaHref && ctaText ? <div className="hero-cta" data-hero><a href={ctaHref} className="pill pill-ink">{ctaText}</a></div> : null}
+          </div>
+          <Deck prod={deckProd} />
+        </div>
+      </div>
+    </section>
+  );
+}
