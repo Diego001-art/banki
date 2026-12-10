@@ -23,6 +23,10 @@ export function Offers({ cityId, type, bank = null, title, text, textKey = "offe
       <div className="offers-bar">
         <span id="offCount" aria-live="polite" suppressHydrationWarning>{l.count}</span>
         <span className="bank-filter" id="bankFilter" hidden><span id="bankFilterName"></span><button type="button" id="bankFilterX" aria-label="Сбросить фильтр по банку">×</button></span>
+        <button type="button" className="sort-btn" id="sortBtn" data-dir="down" aria-pressed="false" aria-label="Сортировка по популярности: сначала популярные" title="Сортировка по популярности: сначала популярные">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="s-up" d="M4.5 13V3M1.8 5.7 4.5 3l2.7 2.7" /><path className="s-dn" d="M11.5 3v10M8.8 10.3l2.7 2.7 2.7-2.7" /></svg>
+          <span>По популярности</span>
+        </button>
       </div>
       <div className="olist" id="bankList" dangerouslySetInnerHTML={{ __html: l.html }} />
       <div className="more-wrap" id="moreWrap" hidden={l.rest <= 0} suppressHydrationWarning><button type="button" className="pill pill-line" id="moreBtn" suppressHydrationWarning>{l.more}</button></div>
