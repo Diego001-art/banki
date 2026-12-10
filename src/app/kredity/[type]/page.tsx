@@ -37,24 +37,30 @@ export default async function TypePage({ params }: P) {
   const v = { city: c.nameIn, cityName: c.name };
   const guide = guides.find((g) => g.status !== "archived");
   const others = types.filter((x) => x.id !== ty.id);
+  /** Для кредитных карт на странице остаётся только шапка и список предложений. */
+  const listOnly = ty.id === "card";
   return (
     <Shell cityName={c.name}>
       <PageHero crumbs={<Breadcrumbs items={[{ name: "Главная", path: "/" }, { name: "Кредиты", path: "/kredity/" }, { name: ty.name, path: "/kredity/" + ty.slug + "/" }]} />} title={pg.h1} text={pg.lead} />
       <main>
         <Offers cityId={c.id} type={ty.id} title={<>{ty.name} в&nbsp;<span data-city="loc" suppressHydrationWarning>{c.nameIn}</span></>} />
-        <Sections sections={pg.sections} v={v} live />
-        {CREDIT.has(ty.id) ? <Calculator cityId={c.id} cityIn={c.nameIn} /> : null}
-        <TextPanel title="Как сравнивать предложения">
-          <p>Смотрите не только на ставку, но и на полную стоимость кредита (ПСК): она учитывает обязательные платежи по договору и выражается в процентах годовых и в рублях.</p>
-          <p>Ставка в карточке — диапазон из первичного источника. Индивидуальные условия определяет банк, поэтому перед оформлением проверьте их на официальном сайте.</p>
-          {guide ? <p><a href={href("/gid/" + guide.slug + "/")}>{guide.title}</a></p> : null}
-        </TextPanel>
-        <Faq items={pg.faq} v={v} live />
-        <TextPanel title="Другие продукты">
-          <ul className="txt-links">
-            {others.map((x) => <li key={x.id}><a href={href("/kredity/" + x.slug + "/")} data-type={x.id}>{x.name}</a></li>)}
-          </ul>
-        </TextPanel>
+        {listOnly ? null : <Sections sections={pg.sections} v={v} live />}
+        {!listOnly && CREDIT.has(ty.id) ? <Calculator cityId={c.id} cityIn={c.nameIn} /> : null}
+        {listOnly ? null : (
+          <TextPanel title="Как сравнивать предложения">
+            <p>Смотрите не только на ставку, но и на полную стоимость кредита (ПСК): она учитывает обязательные платежи по договору и выражается в процентах годовых и в рублях.</p>
+            <p>Ставка в карточке — диапазон из первичного источника. Индивидуальные условия определяет банк, поэтому перед оформлением проверьте их на официальном сайте.</p>
+            {guide ? <p><a href={href("/gid/" + guide.slug + "/")}>{guide.title}</a></p> : null}
+          </TextPanel>
+        )}
+        {listOnly ? null : <Faq items={pg.faq} v={v} live />}
+        {listOnly ? null : (
+          <TextPanel title="Другие продукты">
+            <ul className="txt-links">
+              {others.map((x) => <li key={x.id}><a href={href("/kredity/" + x.slug + "/")} data-type={x.id}>{x.name}</a></li>)}
+            </ul>
+          </TextPanel>
+        )}
       </main>
       <CatalogData />
     </Shell>
