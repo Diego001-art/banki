@@ -42,6 +42,13 @@
     "title": "Дебетовые карты"
   },
   {
+    "id": "deposit",
+    "slug": "vklady",
+    "name": "Вклады",
+    "one": "Вклад",
+    "title": "Банковские вклады"
+  },
+  {
     "id": "pledge",
     "slug": "pod-zalog",
     "name": "Под залог",
