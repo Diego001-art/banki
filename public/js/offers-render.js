@@ -96,10 +96,9 @@
   function list(cat, cityId, type, bankId, shown, today, reverse) {
     var t = find(cat.types, type) || cat.types[0], items = offersOf(cat, cityId, t.id, bankId, today), fallback = false, rows = [];
     // Микрозаймы выдают только МФО из реестра ЦБ, а в каталоге пока только банки:
-    // честно говорим об этом и показываем банки с кредитом наличными как альтернативу.
+    // показываем банки с кредитом наличными как альтернативу.
     var note = "";
     if (t.id === "micro" && !items.length) {
-      note = '<div class="empty-box soft micro-note"><h3>Список МФО готовится</h3><p>Микрозаймы выдают только микрофинансовые организации из реестра Банка России. Пока мы готовим их список, сравните кредиты наличными в банках: их полная стоимость обычно ниже.</p></div>';
       t = find(cat.types, "cash") || t;
     }
     if (items.length) {
