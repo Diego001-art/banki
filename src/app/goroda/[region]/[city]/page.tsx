@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { About, BanksGrid, CatalogData, CitiesRail } from "@/components/Sections";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CityMap } from "@/components/CityMap";
 import { Calculator } from "@/components/Calculator";
 import { Hero } from "@/components/Hero";
 import { Offers } from "@/components/Offers";
@@ -113,6 +114,7 @@ export default async function CityPage({ params }: P) {
         ) : null}
         <About />
         <CitiesRail cityId={c.id} />
+        <CityMap cityName={c.name} cityIn={c.nameIn} center={c.center} />
       </main>
       <CatalogData />
     </Shell>
