@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { t } from "@/lib/content";
 import { asset, href } from "@/lib/paths";
 import { Deck } from "./Deck";
+import { DocDeck } from "./DocDeck";
 import { Tiles } from "./Tiles";
 
 type Props = {
@@ -54,8 +55,8 @@ export function PageHero({ crumbs, title, text, children }: { crumbs: ReactNode;
 }
 
 /** Первый экран страницы продукта: фото выбранного города и карусель карт, без плиток. */
-export function ProductHero({ crumbs, title, cityId, cityIn, banner, text, ctaHref, ctaText, deckProd }: {
-  crumbs: ReactNode; title: string; cityId: string; cityIn: string; banner: string; text?: ReactNode; ctaHref?: string; ctaText?: string; deckProd?: string;
+export function ProductHero({ crumbs, title, cityId, cityIn, banner, text, ctaHref, ctaText, deckProd, deckVariant }: {
+  crumbs: ReactNode; title: string; cityId: string; cityIn: string; banner: string; text?: ReactNode; ctaHref?: string; ctaText?: string; deckProd?: string; deckVariant?: "docs";
 }) {
   return (
     <section className="hero prod-hero" aria-label="Главный экран">
@@ -68,7 +69,7 @@ export function ProductHero({ crumbs, title, cityId, cityIn, banner, text, ctaHr
             {text ? <p className="hero-p" data-hero>{text}</p> : null}
             {ctaHref && ctaText ? <div className="hero-cta" data-hero><a href={ctaHref} className="pill pill-ink">{ctaText}</a></div> : null}
           </div>
-          <Deck prod={deckProd} />
+          {deckVariant === "docs" ? <DocDeck /> : <Deck prod={deckProd} />}
         </div>
       </div>
     </section>
