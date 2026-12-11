@@ -95,6 +95,13 @@
   /** Список предложений. Если условий ещё нет — список банков со ссылкой на их сайт. */
   function list(cat, cityId, type, bankId, shown, today, reverse) {
     var t = find(cat.types, type) || cat.types[0], items = offersOf(cat, cityId, t.id, bankId, today), fallback = false, rows = [];
+    // Микрозаймы выдают только МФО из реестра ЦБ; все кредиторы каталога — банки, поэтому строк-заглушек нет.
+    if (t.id === "micro" && !items.length) {
+      return {
+        html: '<div class="empty-box soft"><h3>Список МФО готовится</h3><p>Мы добавим микрофинансовые организации после проверки по государственному реестру МФО Банка России. Перед оформлением займа проверьте организацию в реестре на сайте ЦБ и полную стоимость займа (ПСК).</p></div>',
+        count: "", rest: 0, more: "", empty: true,
+      };
+    }
     if (items.length) {
       if (reverse) items = items.slice().reverse();
       items.forEach(function (o, n) { rows.push(row(cat, o, find(cat.lenders, o.lenderId), t, n >= shown, cat.base)); });

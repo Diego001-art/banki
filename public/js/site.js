@@ -49,6 +49,7 @@
       $("#bankList").innerHTML = l.html;
       $("#offCount").textContent = l.count;
       $("#moreWrap").hidden = l.rest <= 0;
+      var sl = $(".offers-bar .sort-label"); if (sl) sl.hidden = !!l.empty;
       $("#moreBtn").textContent = l.more;
       var bf = $("#bankFilter");
       if (BANK && !FIXED_BANK) {
