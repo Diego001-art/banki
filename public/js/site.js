@@ -315,7 +315,9 @@
       gsap.registerPlugin(ScrollTrigger);
       var tl = gsap.timeline({ defaults: { ease: "power4.out" } }).from("h1 .ln>span", { yPercent: 110, duration: 1, stagger: 0.1 });
       if ($$("[data-hero]:not(.deck)").length) tl.from("[data-hero]:not(.deck)", { y: 20, opacity: 0, duration: 0.8, stagger: 0.06, clearProps: "transform,opacity" }, "-=.7");
-      if (stage) tl.from(".bcard", { x: 160, y: -140, rotation: -24, opacity: 0, duration: 1.3, stagger: { each: 0.14, from: "end" }, ease: "expo.out", clearProps: "transform,opacity" }, 0.1);
+      if (stage) tl.from(".bcard", stage.getAttribute("data-deck") === "cars"
+        ? { x: 120, opacity: 0, duration: 1.1, stagger: { each: 0.12, from: "end" }, ease: "expo.out", clearProps: "transform,opacity" } // машины въезжают без наклона
+        : { x: 160, y: -140, rotation: -24, opacity: 0, duration: 1.3, stagger: { each: 0.14, from: "end" }, ease: "expo.out", clearProps: "transform,opacity" }, 0.1);
       if ($(".tile")) tl.from(".tile", { y: 30, opacity: 0, duration: 0.8, stagger: 0.05, ease: "power3.out", clearProps: "transform,opacity" }, "-=.6");
       if ($(".hero-city")) gsap.to(".hero-city", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
       $$("[data-reveal]").forEach(function (el) { gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }); });
