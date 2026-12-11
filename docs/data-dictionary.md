@@ -8,7 +8,7 @@
 | id | строка | уникальный id, латиница |
 | lenderId | строка | id кредитора из `lenders.json` |
 | productName | строка | название продукта у банка |
-| productType | cash · card · mortgage · auto · refi · debit · pledge | вид |
+| productType | cash · card · mortgage · auto · debit · pledge | вид |
 | url | URL или null | официальная страница продукта |
 | affiliateUrl | URL или null | партнёрская ссылка; требует `disclosure` |
 | amountMin/Max | ₽ | сумма (для карт — кредитный лимит) |
