@@ -95,12 +95,12 @@
   /** Список предложений. Если условий ещё нет — список банков со ссылкой на их сайт. */
   function list(cat, cityId, type, bankId, shown, today, reverse) {
     var t = find(cat.types, type) || cat.types[0], items = offersOf(cat, cityId, t.id, bankId, today), fallback = false, rows = [];
-    // Микрозаймы выдают только МФО из реестра ЦБ; все кредиторы каталога — банки, поэтому строк-заглушек нет.
+    // Микрозаймы выдают только МФО из реестра ЦБ, а в каталоге пока только банки:
+    // честно говорим об этом и показываем банки с кредитом наличными как альтернативу.
+    var note = "";
     if (t.id === "micro" && !items.length) {
-      return {
-        html: '<div class="empty-box soft"><h3>Список МФО готовится</h3><p>Мы добавим микрофинансовые организации после проверки по государственному реестру МФО Банка России. Перед оформлением займа проверьте организацию в реестре на сайте ЦБ и полную стоимость займа (ПСК).</p></div>',
-        count: "", rest: 0, more: "", empty: true,
-      };
+      note = '<div class="empty-box soft micro-note"><h3>Список МФО готовится</h3><p>Микрозаймы выдают только микрофинансовые организации из реестра Банка России. Пока мы готовим их список, сравните кредиты наличными в банках: их полная стоимость обычно ниже.</p></div>';
+      t = find(cat.types, "cash") || t;
     }
     if (items.length) {
       if (reverse) items = items.slice().reverse();
@@ -119,7 +119,7 @@
     }
     var total = rows.length, rest = total - shown;
     return {
-      html: total ? rows.join("") : '<div class="empty-box">В этом городе пока нет предложений этого вида. Посмотрите другие продукты.</div>',
+      html: note + (total ? rows.join("") : '<div class="empty-box">В этом городе пока нет предложений этого вида. Посмотрите другие продукты.</div>'),
       count: fallback ? (total ? "Банков: " + total : "") : "Найдено " + total + " " + plural(total, "предложение", "предложения", "предложений"),
       rest: rest,
       more: "Показать ещё " + Math.min(rest, cat.pageSize),
