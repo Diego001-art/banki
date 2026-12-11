@@ -1,5 +1,6 @@
 import { CatalogData } from "@/components/Sections";
 import { HomeAbout, HomeBanks, HomeDash, HomeGuide, HomeHelp, HomeHero, HomeSafety, HomeSeoLinks, HomeStrip, homeCityUrl } from "@/components/Home";
+import { CityMap } from "@/components/CityMap";
 import { Shell } from "@/components/Shell";
 import { defaultCity } from "@/components/Header";
 import { pageMeta } from "@/lib/seo";
@@ -29,6 +30,7 @@ export default function Home() {
         <HomeAbout />
         <HomeSafety />
         <HomeSeoLinks />
+        <CityMap cityName={c.name} cityIn={c.nameIn} center={c.center} />
       </main>
       <CatalogData />
     </Shell>
