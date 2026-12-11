@@ -92,7 +92,7 @@ export default async function CityPage({ params }: P) {
           <ul className="txt-cards">
             {types.map((x) => (
               <li key={x.id}>
-                <a href={href("/kredity/" + x.slug + "/")} data-type={x.id}><b>{x.name}</b></a>
+                <a href={href("/" + x.slug + "/")} data-type={x.id}><b>{x.name}</b></a>
                 <span>{productPage(x.id).lead}</span>
               </li>
             ))}
