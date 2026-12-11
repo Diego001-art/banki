@@ -28,13 +28,6 @@
     "title": "Автокредиты"
   },
   {
-    "id": "refi",
-    "slug": "refinansirovanie",
-    "name": "Рефинансирование",
-    "one": "Рефинансирование",
-    "title": "Рефинансирование кредитов"
-  },
-  {
     "id": "debit",
     "slug": "debetovye-karty",
     "name": "Дебетовые карты",
