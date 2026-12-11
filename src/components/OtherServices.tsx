@@ -1,7 +1,7 @@
 import { t, types } from "@/lib/content";
 import { asset, href } from "@/lib/paths";
 
-const ORDER = ["cash", "card", "mortgage", "auto", "refi", "debit", "pledge"];
+const ORDER = ["cash", "card", "mortgage", "auto", "refi", "debit", "deposit", "pledge"];
 
 /** Плитки «Другие услуги» в конце страницы продукта; разметка и стили — как у блока Tiles. Текущий продукт исключается. */
 export function OtherServices({ currentType }: { currentType: string }) {
@@ -24,11 +24,6 @@ export function OtherServices({ currentType }: { currentType: string }) {
             </a>
           );
         })}
-        <a href={href("/banki/")} className="tile">
-          <div className="t">Счёт для бизнеса</div>
-          <div className="s">Банки для ИП и ООО</div>
-          <img src={asset("img/os-business.webp")} alt="" loading="lazy" />
-        </a>
       </div>
     </section>
   );

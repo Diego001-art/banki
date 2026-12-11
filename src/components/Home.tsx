@@ -28,7 +28,6 @@ const HERO_SETS: { key: string; name: string; tiles: Tile[] }[] = [
     key: "cards", name: "Карты", tiles: [
       productTile("card"), productTile("debit"),
       toolTile("calc", "Калькулятор платежа", "Платёж и переплата", "img/tile-calc.webp", href("/kalkulyator/")),
-      toolTile("all", "Все банки", "Каталог банков", "img/icon-catalog.webp", href("/banki/")),
       productTile("cash"),
     ],
   },
@@ -138,9 +137,7 @@ function rateRows(kind: string, name: string) {
 
 const TOOLS: [string, string, string][] = [
   ["calc", "Калькулятор платежа", "/kalkulyator/"],
-  ["grid", "Каталог банков", "/banki/"],
   ["pin", "Кредиты по городам", "/goroda/"],
-  ["bank", "Банки и кредиторы", "/banki/"],
   ["book", "Гид по кредитам", "/gid/"],
   ["info", "О проекте", "/o-proekte/"],
 ];
@@ -283,11 +280,10 @@ export function HomeBanks() {
     <section className="sec wrap" id="banks">
       <h2 className="hm-center hm-sec-h">Банки и их предложения</h2>
       <div className="hm-banks" data-reveal>
-        <a className="hm-banks-promo" href={href("/banki/")}>
+        <div className="hm-banks-promo">
           <b>Каталог банков</b>
           <span>{visibleLenders.length} банков: официальные сайты и продукты по городам</span>
-          <em>Все банки {ARROW}</em>
-        </a>
+          </div>
         <ul className="hm-banks-list">
           {top.map((l) => (
             <li key={l.id}>

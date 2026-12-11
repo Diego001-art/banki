@@ -4,7 +4,7 @@ import { SiteLogo } from "./Logo";
 
 const NAV: [string, string][] = [
   ["cash", "Кредит наличными"], ["card", "Кредитные карты"], ["mortgage", "Ипотека"], ["auto", "Автокредиты"],
-  ["refi", "Рефинансирование"], ["debit", "Дебетовые карты"], ["pledge", "Под залог"],
+  ["refi", "Рефинансирование"], ["debit", "Дебетовые карты"], ["pledge", "Под залог"], ["deposit", "Вклады"],
 ];
 const typePath = (id: string) => href("/" + types.find((x) => x.id === id)!.slug + "/");
 
@@ -22,7 +22,6 @@ export function Header({ cityName }: { cityName: string }) {
             {NAV.map(([id, name]) => (
               <a key={id} href={typePath(id)} data-type={id}>{name}</a>
             ))}
-            <a href={href("/banki/")} data-anchor="banks">Банки</a>
           </nav>
           <div className="top-act">
             <button type="button" className="city-chip" id="cityBtn" aria-label="Выбрать город">
@@ -38,7 +37,6 @@ export function Header({ cityName }: { cityName: string }) {
           {NAV.map(([id, name]) => (
             <a key={id} href={typePath(id)} data-type={id}>{name}</a>
           ))}
-          <a href={href("/banki/")} data-anchor="banks">Банки</a>
           <a href={href("/kalkulyator/")} data-anchor="calc">Калькулятор</a>
           <a href={href("/goroda/")} data-anchor="cities">Города</a>
         </nav>
