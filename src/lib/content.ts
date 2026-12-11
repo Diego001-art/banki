@@ -50,11 +50,22 @@ export const t = (key: string) => {
 
 export const regionOf = (c: City) => regions.find((r) => r.id === c.regionId)!;
 export const districtOf = (r: Region) => districts.find((d) => d.id === r.districtId)!;
-export const cityPath = (c: City) => "/goroda/" + regionOf(c).slug + "/" + c.slug + "/";
+export const MOSCOW_ID = "moscow";
+/** Города без архивных. */
+export const liveCities = cities.filter((c) => c.indexStatus !== "archived");
+/** Slug города в адресе услуги: у Москвы адреса города нет (Москва = базовая страница услуги). */
+export const cityUrlSlug = (c: City) => (c.id === MOSCOW_ID ? undefined : c.slug);
+/** Страница услуги для города: /<вид>/ для Москвы, /<вид>/<город>/ для остальных. */
+export const servicePath = (typeSlug: string, c?: City) => "/" + typeSlug + "/" + (c && cityUrlSlug(c) ? c.slug + "/" : "");
+/** Страница города = кредиты наличными (/potrebitelskiy/<город>/). */
+export const cityPath = (c: City) => servicePath(types.find((x) => x.id === "cash")?.slug ?? "potrebitelskiy", c);
 export const lenderOf = (id: string) => lenders.find((l) => l.id === id);
 export const visibleLenders = lenders.filter((l) => isLenderVisible(l, site));
 export const publishedProducts = products.filter((p) => isProductPublishable(p, lenderOf(p.lenderId)));
 export const typeById = (id: string) => types.find((x) => x.id === id)!;
+/** Страница вида продукта (и её городские версии) индексируется только при достаточном числе проверенных предложений. */
+export const MIN_OFFERS = 3;
+export const isTypeIndexable = (typeId: string) => publishedProducts.filter((p) => p.productType === typeId).length >= MIN_OFFERS;
 
 export function offersInCity(c: City, type?: string) {
   const r = regionOf(c), d = r.districtId;
