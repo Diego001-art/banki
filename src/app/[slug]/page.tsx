@@ -3,6 +3,7 @@ import { cities, cityPath } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProductHero } from "@/components/Hero";
+import { CityMap } from "@/components/CityMap";
 import { CitySeo } from "@/components/CitySeo";
 import { Offers } from "@/components/Offers";
 import { QuickCalc } from "@/components/QuickCalc";
@@ -65,6 +66,7 @@ export default async function TypePage({ params }: P) {
         {["debit", "deposit", "business"].includes(ty.id) ? null : <QuickCalc type={ty.id} />}
         <OtherServices currentType={ty.id} />
         {pg.seo ? <CitySeo h2={pg.seo.h2} text={pg.seo.text} v={v} cityName={c.name} banner={c.banner} cityId={c.id} /> : null}
+        <CityMap cityName={c.name} cityIn={c.nameIn} center={c.center} />
       </main>
       <CatalogData />
     </Shell>
