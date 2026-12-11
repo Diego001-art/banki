@@ -252,6 +252,7 @@
         { t: "translate3d(0,0,0) rotate(-5deg) scale(1)", z: 3, f: "none", o: 1 },
         { t: "translate3d(16%,20%,-60px) rotate(1deg) scale(.9)", z: 2, f: "brightness(.86)", o: 1 },
         { t: "translate3d(31%,40%,-120px) rotate(7deg) scale(.8)", z: 1, f: "brightness(.72)", o: 0.96 },
+        { t: "translate3d(31%,40%,-120px) rotate(7deg) scale(.8)", z: 0, f: "brightness(.72)", o: 0 }, // 4-й элемент (колода бланков) ждёт за третьим
       ];
       var layout = function () {
         cards.forEach(function (c, i) {
