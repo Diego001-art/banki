@@ -19,10 +19,33 @@
     var TODAY = new Date().toISOString().slice(0, 10);
     var smooth = reduce ? "auto" : "smooth";
 
-    var CITIES = CAT ? CAT.cities.map(function (c) { return { id: c.id, name: c.name, loc: c.nameIn, banner: BASE + "/" + c.banner, center: c.center, re: new RegExp(c.geo, "i") }; }) : [];
+    var CITIES = CAT ? CAT.cities.map(function (c) { return { id: c.id, slug: c.slug, name: c.name, loc: c.nameIn, banner: BASE + "/" + c.banner, center: c.center, re: new RegExp(c.geo, "i") }; }) : [];
     var isCity = function (id) { return CITIES.some(function (c) { return c.id === id; }); };
     var PAGE_CITY = page.getAttribute("data-city");
     var CITY = PAGE_CITY || "moscow";
+    // Адрес услуги для города: /<вид>/ у Москвы, /<вид>/<город>/ у остальных
+    var cityById = function (id) { return CITIES.filter(function (c) { return c.id === id; })[0] || null; };
+    function typeUrl(typeSlug, cityId) {
+      var c = cityId && cityId !== "moscow" ? cityById(cityId) : null;
+      return BASE + "/" + typeSlug + "/" + (c ? c.slug + "/" : "");
+    }
+    // страница услуги: /<вид>/ (базовая, Москва) или /<вид>/<город>/ (городская)
+    var PAGE_TYPE = null, URL_CITY = null;
+    (function () {
+      if (!CAT) return;
+      var p = location.pathname;
+      if (BASE && p.indexOf(BASE) === 0) p = p.slice(BASE.length);
+      var seg = p.split("/").filter(Boolean);
+      if (!seg.length || seg.length > 2) return;
+      var ty = CAT.types.filter(function (t) { return t.slug === seg[0]; })[0];
+      if (!ty) return;
+      if (seg[1]) { URL_CITY = CITIES.filter(function (c) { return c.slug === seg[1]; })[0] || null; if (!URL_CITY) return; }
+      PAGE_TYPE = ty;
+    })();
+    // ссылки на услуги (data-type-link="<slug вида>") ведут в выбранный город
+    function applyTypeLinks(cityId) {
+      $$("a[data-type-link]").forEach(function (a) { a.setAttribute("href", typeUrl(a.getAttribute("data-type-link"), cityId)); });
+    }
 
     /* ── Предложения ── */
     var offers = $("#offers");
@@ -69,9 +92,7 @@
       return true;
     }
     // страница отдельного продукта (/<вид>/): вкладки ведут на страницы других продуктов
-    var PRODUCT_PAGE = !!(CAT && offers && CAT.types.some(function (t) {
-      return location.pathname.replace(/\/+$/, "/").slice(-("/" + t.slug + "/").length) === "/" + t.slug + "/";
-    }));
+    var PRODUCT_PAGE = !!(CAT && offers && PAGE_TYPE);
     if (offers) {
       var tabsBox = $("#offTabs");
       if (tabsBox) tabsBox.addEventListener("click", function (e) {
@@ -80,7 +101,7 @@
         var id = b.getAttribute("data-type");
         if (PRODUCT_PAGE && id !== TYPE) {
           var t = CAT.types.filter(function (x) { return x.id === id; })[0];
-          if (t) { location.href = CAT.base + "/" + t.slug + "/"; return; }
+          if (t) { location.href = typeUrl(t.slug, CITY); return; }
         }
         setType(id);
       });
@@ -309,7 +330,7 @@
       $$('[data-city="name"]').forEach(function (el) { el.textContent = c.name; });
       $$('[data-city="loc"]').forEach(function (el) { el.textContent = c.loc; });
       if (select) select.value = c.id;
-      var hc = $("#hCity"); if (hc) hc.value = c.id;
+      applyTypeLinks(c.id);
       var cc = CAT ? CAT.cities.filter(function (x) { return x.id === c.id; })[0] : null;
       if (cc) $$("[data-city-link]").forEach(function (a) { a.href = R.cityUrl(CAT, cc); });
       var hi = $("#heroCityImg");
@@ -338,21 +359,11 @@
       shown = CAT ? CAT.pageSize : 10;
       renderOffers(); renderBanks();
     }
-    if (select) select.addEventListener("change", function () {
-      // на странице города выбор другого города ведёт на его страницу
-      var c = CAT.cities.filter(function (x) { return x.id === select.value; })[0];
-      if (PAGE_CITY && c) { location.href = R.cityUrl(CAT, c); return; }
-      setCity(select.value, true); calc();
-    });
     if (rail) rail.addEventListener("click", function (e) {
       var a = e.target.closest(".ccard");
       if (a && rail.getAttribute("data-moved") === "1") e.preventDefault();
       if (a) { try { localStorage.setItem("city", a.getAttribute("data-id")); } catch (x) {} }
     });
-    /* ── Главная: выбор города на первом экране ── */
-    var hCity = $("#hCity");
-    if (hCity && CAT) hCity.addEventListener("change", function () { setCity(this.value, true); calc(); });
-
     /* ── Вкладки и рубрики: контейнер [data-tabs], кнопки [data-tab], панели [data-panel] ── */
     $$("[data-tabs]").forEach(function (box) {
       box.addEventListener("click", function (e) {
@@ -368,13 +379,109 @@
       });
     });
 
+    /* ── Выбор города: панель с поиском (кнопка в шапке #cityBtn и на главной #hCity) ── */
     var cityBtn = $("#cityBtn");
-    if (cityBtn) cityBtn.addEventListener("click", function () {
-      if (hCity) { hCity.scrollIntoView({ behavior: smooth, block: "center" }); setTimeout(function () { hCity.focus({ preventScroll: true }); }, reduce ? 0 : 500); return; }
-      var sec = $("#cities");
-      if (!sec) { location.href = BASE + "/goroda/"; return; }
-      sec.scrollIntoView({ behavior: smooth });
-      setTimeout(function () { var s = $("#citySearch"); if (s) s.focus({ preventScroll: true }); }, reduce ? 0 : 700);
+    var nrm = function (x) { return String(x).toLowerCase().replace(/ё/g, "е"); };
+    var wordsOf = function (x) { return nrm(x).split(/[\s\-–—.,()]+/).filter(Boolean); };
+    CITIES.forEach(function (c) { c.w = wordsOf(c.name); c.n = nrm(c.name); });
+    var pick = null, pickBg = null, pickIn = null, pickUl = null, pickNo = null, pickAnchor = null, pickAct = -1, pickRows = [];
+    // пустой запрос — 12 первых городов каталога (порядок по населению); иначе слова запроса — начала слов названия, ё = е
+    function pickFind(q) {
+      var qw = wordsOf(q);
+      if (!qw.length) return CITIES.slice(0, 12);
+      var full = nrm(q).trim();
+      var hit = CITIES.filter(function (c) { return qw.every(function (w) { return c.w.some(function (x) { return x.indexOf(w) === 0; }); }); });
+      return hit.map(function (c, i) { return { c: c, r: c.n.indexOf(full) === 0 ? 0 : 1, i: i }; })
+        .sort(function (a, b) { return a.r - b.r || a.i - b.i; }).map(function (o) { return o.c; });
+    }
+    function pickSetAct(i, scroll) {
+      if (!pickRows.length) { pickAct = -1; return; }
+      pickAct = (i + pickRows.length) % pickRows.length;
+      pickRows.forEach(function (r, k) { r.classList.toggle("is-act", k === pickAct); });
+      if (scroll) pickRows[pickAct].scrollIntoView({ block: "nearest" });
+      pickIn.setAttribute("aria-activedescendant", pickRows[pickAct].id);
+    }
+    function pickRender() {
+      var q = pickIn.value, list = pickFind(q);
+      pickUl.textContent = ""; pickRows = [];
+      if (!q.trim()) { var h = document.createElement("li"); h.className = "cpick-h"; h.setAttribute("role", "presentation"); h.textContent = "Популярные города"; pickUl.appendChild(h); }
+      list.forEach(function (c, i) {
+        var li = document.createElement("li");
+        li.className = "cpick-row"; li.id = "cpick-" + c.id; li.setAttribute("role", "option"); li.setAttribute("data-id", c.id);
+        li.setAttribute("aria-selected", c.id === CITY ? "true" : "false"); li.textContent = c.name;
+        pickUl.appendChild(li); pickRows.push(li);
+      });
+      pickNo.hidden = list.length > 0;
+      pickSetAct(0, false);
+      pickPlace();
+    }
+    function pickPlace() {
+      if (!pick || pick.hidden || !pickAnchor) return;
+      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      if (vw <= 640) { pick.style.width = ""; pick.style.left = ""; pick.style.top = ""; return; }
+      var r = pickAnchor.getBoundingClientRect(), w = Math.max(320, Math.min(r.width, 420));
+      pick.style.width = w + "px";
+      var left = r.left; if (left + w > vw - 12) left = Math.max(12, r.right - w);
+      var top = r.bottom + 8, h = pick.offsetHeight;
+      if (top + h > vh - 8) top = Math.max(8, r.top - 8 - h);
+      pick.style.left = left + "px"; pick.style.top = top + "px";
+    }
+    function pickClose(back) {
+      if (!pick || pick.hidden) return;
+      pick.hidden = true; pickBg.hidden = true;
+      if (pickAnchor) { pickAnchor.setAttribute("aria-expanded", "false"); if (back) pickAnchor.focus({ preventScroll: true }); }
+    }
+    function pickChoose(id) {
+      var c = cityById(id);
+      if (!c) return;
+      try { localStorage.setItem("city", c.id); } catch (e) {}
+      pickClose(false);
+      // на странице услуги город — часть адреса: переходим на /<вид>/<город>/ (Москва — /<вид>/)
+      if (PAGE_TYPE) {
+        var to = typeUrl(PAGE_TYPE.slug, c.id);
+        if (location.pathname.replace(/\/*$/, "/") !== to) location.href = to;
+        return;
+      }
+      setCity(c.id, true); calc();
+    }
+    function pickBuild() {
+      pickBg = document.createElement("div"); pickBg.className = "cpick-bg"; pickBg.hidden = true;
+      pick = document.createElement("div"); pick.className = "cpick"; pick.id = "cityPick"; pick.hidden = true;
+      pick.setAttribute("role", "dialog"); pick.setAttribute("aria-label", "Выбор города");
+      pick.innerHTML = '<div class="cpick-bar"><input class="cpick-in" type="text" placeholder="Найти город" aria-label="Найти город" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cityPickList">' +
+        '<button type="button" class="cpick-x" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+        '<ul class="cpick-list" id="cityPickList" role="listbox" aria-label="Города"></ul><p class="cpick-empty" hidden>Такого города нет в списке</p>';
+      document.body.appendChild(pickBg); document.body.appendChild(pick);
+      pickIn = $(".cpick-in", pick); pickUl = $(".cpick-list", pick); pickNo = $(".cpick-empty", pick);
+      pickIn.addEventListener("input", pickRender);
+      pickIn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") { e.preventDefault(); pickSetAct(pickAct + 1, true); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); pickSetAct(pickAct - 1, true); }
+        else if (e.key === "Enter") { e.preventDefault(); if (pickRows[pickAct]) pickChoose(pickRows[pickAct].getAttribute("data-id")); }
+        else if (e.key === "Escape") { e.preventDefault(); pickClose(true); }
+      });
+      pickUl.addEventListener("click", function (e) { var r = e.target.closest(".cpick-row"); if (r) pickChoose(r.getAttribute("data-id")); });
+      pickUl.addEventListener("mousemove", function (e) { var r = e.target.closest(".cpick-row"); if (r) { var k = pickRows.indexOf(r); if (k !== pickAct) pickSetAct(k, false); } });
+      $(".cpick-x", pick).addEventListener("click", function () { pickClose(true); });
+      pickBg.addEventListener("click", function () { pickClose(false); });
+      document.addEventListener("mousedown", function (e) { if (pick.hidden || pick.contains(e.target) || (pickAnchor && pickAnchor.contains(e.target))) return; pickClose(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pick.hidden) pickClose(true); });
+      window.addEventListener("resize", pickPlace);
+      window.addEventListener("scroll", pickPlace, { passive: true });
+    }
+    function pickOpen(anchor) {
+      if (!CITIES.length) return;
+      if (!pick) pickBuild();
+      if (!pick.hidden && pickAnchor === anchor) { pickClose(true); return; }
+      if (pickAnchor) pickAnchor.setAttribute("aria-expanded", "false");
+      pickAnchor = anchor; anchor.setAttribute("aria-expanded", "true");
+      pickIn.value = ""; pick.hidden = false; pickBg.hidden = false;
+      pickRender();
+      pickIn.focus({ preventScroll: true });
+    }
+    ["#cityBtn", "#hCity"].forEach(function (sel) {
+      var b = $(sel);
+      if (b) b.addEventListener("click", function (e) { e.stopPropagation(); pickOpen(b); });
     });
     var search = $("#citySearch");
     if (search) search.addEventListener("input", function (e) {
@@ -509,15 +616,22 @@
 
     /* ── Начальный город ── */
     if (!CAT) return;
-    // страница города запоминает город: со страницы Петербурга ссылки на продукты откроются для Петербурга
+    // городская страница услуги запоминает город: со страницы Петербурга ссылки на продукты откроются для Петербурга
     if (PAGE_CITY && isCity(PAGE_CITY)) { setCity(PAGE_CITY, true); return; }
     if (!$("[data-city]")) return; // на странице нет блоков, зависящих от города
     var saved = null;
     try { saved = localStorage.getItem("city"); } catch (e) {}
-    if (saved && isCity(saved)) { setCity(saved); calc(); return; }
+    // базовая страница услуги (/<вид>/) — версия для Москвы: посетителя другого города переводим на /<вид>/<город>/
+    var toCity = function (id) { location.replace(typeUrl(PAGE_TYPE.slug, id) + location.hash); };
+    var baseService = !!PAGE_TYPE && !URL_CITY;
+    if (saved && isCity(saved)) {
+      if (baseService && saved !== "moscow") { toCity(saved); return; }
+      setCity(saved); calc(); return;
+    }
     setCity("moscow"); // по умолчанию и для иностранных IP — Москва
     if (document.documentElement.getAttribute("data-geo") !== "1") return;
-    // Город по IP: ipapi.co, запасной — ipwho.is (см. страницу cookies). Без переадресации.
+    if (!$('[data-city="loc"], #heroCityImg, #offers')) return; // на странице нет содержимого, зависящего от города
+    // Город по IP: ipapi.co, запасной — ipwho.is (см. страницу cookies). На базовой странице услуги (/<вид>/) город кроме Москвы ведёт на /<вид>/<город>/.
     function geo(url, map) { return fetch(url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) { var g = map(d); if (!g || !g.cc) throw new Error("geo"); return g; }); }
     geo("https://ipapi.co/json/", function (d) { return d && !d.error ? { cc: d.country_code, city: d.city, region: d.region } : null; })
       .catch(function () { return geo("https://ipwho.is/", function (d) { return d && d.success !== false ? { cc: d.country_code, city: d.city, region: d.region } : null; }); })
@@ -525,7 +639,7 @@
         if (String(g.cc).toUpperCase() !== "RU") return;
         var hay = [g.city, g.region].filter(Boolean).join(" ");
         var c = CITIES.filter(function (x) { return x.re.test(g.city || ""); })[0] || CITIES.filter(function (x) { return x.re.test(hay); })[0];
-        if (c) { setCity(c.id); calc(); }
+        if (c) { if (baseService && c.id !== "moscow") { toCity(c.id); return; } setCity(c.id); calc(); }
       })
       .catch(function () {});
   }

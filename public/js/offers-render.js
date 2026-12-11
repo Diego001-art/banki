@@ -133,7 +133,8 @@
         "<span><b>" + esc(l.name) + "</b><small>" + (n ? n + " " + plural(n, "предложение", "предложения", "предложений") : "Перейти к банку") + "</small></span></button>";
     }).join("");
   }
-  function cityUrl(cat, c) { var r = find(cat.regions, c.regionId); return cat.base + "/goroda/" + r.slug + "/" + c.slug + "/"; }
+  // страница города = кредиты наличными для города: /potrebitelskiy/<город>/ (Москва — /potrebitelskiy/)
+  function cityUrl(cat, c) { var t = find(cat.types, "cash"); return cat.base + "/" + (t ? t.slug : "potrebitelskiy") + "/" + (c.id === "moscow" ? "" : c.slug + "/"); }
   function rail(cat, cur) {
     return cat.cities.map(function (c) {
       return '<a href="' + esc(cityUrl(cat, c)) + '" class="ccard' + (c.id === cur ? " cur" : "") + '" data-id="' + c.id + '" draggable="false"><img src="' + esc(cat.base + "/" + c.thumb) + '" alt="" loading="lazy" draggable="false"><span class="n">' + esc(c.name) + '</span><span class="k">Кредиты в ' + esc(c.nameIn) + "</span></a>";
