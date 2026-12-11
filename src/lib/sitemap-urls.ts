@@ -8,7 +8,7 @@ import { isCityIndexable, isGuideIndexable, lenderBlockers } from "./eligibility
 export function sitemapPaths(): string[] {
   if (!site.indexing) return [];
   const out = ["/", "/banki/", "/goroda/", "/gid/", "/kalkulyator/", "/o-proekte/", "/kontakty/", "/pravovaya-informatsiya/"];
-  types.forEach((t) => { if (publishedProducts.filter((p) => p.productType === t.id).length >= 3) out.push("/kredity/" + t.slug + "/"); });
+  types.forEach((t) => { if (publishedProducts.filter((p) => p.productType === t.id).length >= 3) out.push("/" + t.slug + "/"); });
   lenders.forEach((l) => { if (lenderBlockers(l).length === 0) out.push("/banki/" + l.slug + "/"); });
   cities.forEach((c) => { if (isCityIndexable(c, offersInCity(c).length, site)) out.push(cityPath(c)); });
   guides.forEach((g) => { if (isGuideIndexable(g, site)) out.push("/gid/" + g.slug + "/"); });
