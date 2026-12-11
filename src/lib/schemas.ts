@@ -79,6 +79,8 @@ export const CitySchema = z.object({
   geoMatch: z.string().min(1),
   banner: z.string().min(1),
   thumb: z.string().min(1),
+  /** Центр города [долгота, широта] — для виджета Яндекс Карт. */
+  center: z.tuple([z.number().min(19).max(180), z.number().min(41).max(70)]).optional(),
   indexStatus: CityIndexStatusSchema,
   /** «Опубликовано» ещё не значит «индексируется» — флаг ставит редактор после шлюза. */
   indexable: z.boolean(),

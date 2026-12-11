@@ -72,7 +72,7 @@ export function catalog() {
     regions: regions.map((r) => ({ id: r.id, slug: r.slug, name: r.name, districtId: r.districtId })),
     cities: cities
       .filter((c) => c.indexStatus !== "archived")
-      .map((c) => ({ id: c.id, slug: c.slug, name: c.name, nameIn: c.nameIn, regionId: c.regionId, banner: c.banner, thumb: c.thumb, geo: c.geoMatch })),
+      .map((c) => ({ id: c.id, slug: c.slug, name: c.name, nameIn: c.nameIn, regionId: c.regionId, banner: c.banner, thumb: c.thumb, geo: c.geoMatch, center: c.center })),
     lenders: visibleLenders.map((l) => ({ id: l.id, slug: l.slug, name: l.name, url: l.officialUrl, domain: l.domain, c1: l.colors.c1, c2: l.colors.c2, logo: l.logo })),
     offers: publishedProducts.map((p) => ({
       id: p.id, lenderId: p.lenderId, type: p.productType, name: p.productName, url: p.url, affiliateUrl: p.affiliateUrl,
