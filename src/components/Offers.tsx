@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { catalog, render, t } from "@/lib/content";
 import { today } from "@/lib/eligibility";
 import { Disclosure } from "./Disclosure";
+import { asset } from "@/lib/paths";
 
 type Props = { cityId: string; type: string; bank?: string | null; title: ReactNode; text?: string; textKey?: string; bare?: boolean };
 
@@ -20,6 +21,9 @@ export function Offers({ cityId, type, bank = null, title, text, textKey = "offe
           <div className="chips" id="offTabs" role="tablist" aria-label="Вид продукта" dangerouslySetInnerHTML={{ __html: r.tabs(cat, cityId, type, bank, d) }} />
         </>
       )}
+      {bare && type === "mortgage" ? (
+        <div className="mort-banner" aria-hidden="true"><img src={asset("img/ipoteka-stroyka.webp")} alt="" width={1344} height={752} decoding="async" /></div>
+      ) : null}
       <div className="offers-bar">
         <span id="offCount" className="sr" aria-live="polite" suppressHydrationWarning>{l.count}</span>
         <span className="bank-filter" id="bankFilter" hidden><span id="bankFilterName"></span><button type="button" id="bankFilterX" aria-label="Сбросить фильтр по банку">×</button></span>
