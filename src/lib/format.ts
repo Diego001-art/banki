@@ -51,6 +51,12 @@ export function metrics(p: Product, t: ProductType): Metric[] {
         { label: "Процент на остаток", value: p.depositRate != null ? "до " + pct(p.depositRate) : null },
         { label: "Обслуживание", value: p.fee },
       ];
+    case "deposit":
+      return [
+        { label: "Ставка по вкладу", value: rangePct(p.rateMin, p.rateMax) },
+        { label: "Срок", value: range(p.termMin, p.termMax, months) },
+        { label: "Мин. сумма", value: p.amountMin != null ? "от " + rub(p.amountMin) : null },
+      ];
     default:
       return [rate, amount, term];
   }
