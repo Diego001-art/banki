@@ -11,7 +11,26 @@
     el.value = d ? parseInt(d, 10).toLocaleString("ru-RU") : "";
   }
   var pay$ = $("qcPay"), over$ = $("qcOver"), total$ = $("qcTotal");
-  function reset() { pay$.textContent = over$.textContent = total$.textContent = "—"; }
+  var out$ = document.querySelector(".qcalc-out");
+  var els = [pay$, over$, total$], cur = [0, 0, 0], raf = 0;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show() { for (var k = 0; k < 3; k++) els[k].textContent = rub(cur[k]); }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  function reset() { stop(); cur = [0, 0, 0]; show(); out$.classList.add("is-empty"); }
+  function animate(to) {
+    stop();
+    out$.classList.remove("is-empty");
+    if (reduce || !window.requestAnimationFrame) { cur = to.slice(); show(); return; }
+    var from = cur.slice(), dur = 1000, t0 = null;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      for (var k = 0; k < 3; k++) cur[k] = p >= 1 ? to[k] : from[k] + (to[k] - from[k]) * e;
+      show();
+      raf = p < 1 ? requestAnimationFrame(step) : 0;
+    }
+    raf = requestAnimationFrame(step);
+  }
   [sumI, downI].forEach(function (el) { el.addEventListener("input", function () { group(el); reset(); }); });
   [rateI, yearsI].forEach(function (el) { el.addEventListener("input", reset); });
   function err(inp, msg) {
@@ -32,8 +51,6 @@
     var loan = s - dn, n = Math.max(1, Math.round(y * 12)), i = r / 100 / 12;
     var pay = i === 0 ? loan / n : loan * i / (1 - Math.pow(1 + i, -n));
     var total = pay * n;
-    pay$.textContent = rub(pay);
-    over$.textContent = rub(total - loan);
-    total$.textContent = rub(total);
+    animate([pay, total - loan, total]);
   });
 })();
