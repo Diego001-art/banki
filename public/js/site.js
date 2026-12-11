@@ -254,6 +254,12 @@
         { t: "translate3d(31%,40%,-120px) rotate(7deg) scale(.8)", z: 1, f: "brightness(.72)", o: 0.96 },
         { t: "translate3d(31%,40%,-120px) rotate(7deg) scale(.8)", z: 0, f: "brightness(.72)", o: 0 }, // 4-й элемент (колода бланков) ждёт за третьим
       ];
+      if (stage.getAttribute("data-deck") === "cars") POS = [ // шоурум: передний по центру, соседи по бокам меньше и бледнее
+        { t: "translate3d(0,0,0) scale(1)", z: 3, f: "none", o: 1 },
+        { t: "translate3d(36%,-4%,-80px) scale(.5)", z: 2, f: "brightness(.9)", o: 0.5 },
+        { t: "translate3d(0,-8%,-160px) scale(.4)", z: 1, f: "brightness(.9)", o: 0 },
+        { t: "translate3d(-36%,-4%,-80px) scale(.5)", z: 2, f: "brightness(.9)", o: 0.5 },
+      ];
       var layout = function () {
         cards.forEach(function (c, i) {
           var rel = (i - active + n) % n, p = POS[rel];
