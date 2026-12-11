@@ -60,7 +60,7 @@ export default async function TypePage({ params }: P) {
   const v = { city: c.nameIn, cityName: c.name };
   return (
     <Shell cityName={c.name}>
-      <ProductHero crumbs={<Breadcrumbs items={[{ name: "Главная", path: "/" }, { name: ty.name, path: "/" + ty.slug + "/" }]} />} title={pg.h1} cityId={c.id} cityIn={c.nameIn} banner={c.banner} text={pg.lead} ctaHref="#offers" ctaText={ty.id === "card" || ty.id === "debit" ? "Смотреть карты" : ty.id === "deposit" ? "Смотреть вклады" : ty.id === "micro" ? "Смотреть микрозаймы" : "Смотреть предложения"} deckProd={ty.id === "debit" ? "Дебетовая карта" : ty.one} />
+      <ProductHero crumbs={<Breadcrumbs items={[{ name: "Главная", path: "/" }, { name: ty.name, path: "/" + ty.slug + "/" }]} />} title={pg.h1} cityId={c.id} cityIn={c.nameIn} banner={c.banner} text={pg.lead} ctaHref="#offers" ctaText={ty.id === "card" || ty.id === "debit" ? "Смотреть карты" : ty.id === "deposit" ? "Смотреть вклады" : ty.id === "micro" ? "Смотреть микрозаймы" : "Смотреть предложения"} deckProd={ty.id === "debit" ? "Дебетовая карта" : ty.one} deckVariant={ty.id === "auto" ? "docs" : undefined} />
       <main>
         <Offers bare cityId={c.id} type={ty.id} title={<>{ty.name} в&nbsp;<span data-city="loc" suppressHydrationWarning>{c.nameIn}</span></>} />
         {["debit", "deposit", "business"].includes(ty.id) ? null : <QuickCalc type={ty.id} />}
