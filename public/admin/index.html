@@ -611,7 +611,7 @@ function availEditor(p) {
 function renderProduct() {
   var p = D.products.filter(function (x) { return x.id === CUR_P; })[0], box = $("#bankEdit"), l = lenderById(CUR_B);
   if (!p) { CUR_P = null; return renderBank(); }
-  var t = p.productType, credit = ["cash", "auto", "refi", "pledge", "mortgage"].indexOf(t) > -1;
+  var t = p.productType, credit = ["cash", "auto", "pledge", "mortgage"].indexOf(t) > -1;
   var N = function (k, label, hint) { return fld(label, inp(k, p[k], "text", ' data-num inputmode="decimal"'), hint); };
   box.innerHTML = '<div class="box"><button type="button" class="pill sm" id="back">← ' + esc(l.name) + '</button><h3 style="margin-top:12px">' + esc(p.productName) + '</h3><div id="pGate"></div>' +
     '<div class="row2">' + fld("Название продукта", inp("productName", p.productName)) + fld("Вид", sel("productType", t, D.types.map(function (x) { return [x.id, x.one]; }))) + "</div>" +
