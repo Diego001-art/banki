@@ -320,3 +320,16 @@ a.bt{text-decoration:none;color:inherit}
 #qcPay,#qcOver,#qcTotal{font-variant-numeric:tabular-nums;transition:opacity .35s ease}
 .qcalc-out.is-empty #qcPay,.qcalc-out.is-empty #qcOver,.qcalc-out.is-empty #qcTotal{opacity:.3}
 @media(prefers-reduced-motion:reduce){#qcPay,#qcOver,#qcTotal{transition:none}}
+
+/* Список банков: у не-карточных продуктов вместо миниатюры-карты — квадратная плитка с логотипом */
+.oc-main.has-logo{grid-template-columns:56px minmax(170px,1.3fr) repeat(3,minmax(110px,1fr)) 190px}
+.oc-logo{position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:56px;box-sizing:border-box;padding:8px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.oc-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.oc-logo.mono{padding:0;border:0;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.oc-logo.mono b{font-size:20px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+@media (max-width:1180px) and (min-width:761px){.oc-main.has-logo{grid-template-columns:56px minmax(0,1fr) 190px}}
+@media (max-width:760px){
+  .oc-main.has-logo{grid-template-columns:48px minmax(0,1fr);gap:12px 14px}
+  .oc-logo{width:48px;height:48px;padding:7px;border-radius:14px}
+  .oc-logo.mono b{font-size:17px}
+}
