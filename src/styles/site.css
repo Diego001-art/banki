@@ -187,6 +187,9 @@ h2{margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.0
 .more-wrap{display:flex;justify-content:center;margin-top:18px}
 .more-wrap .pill{min-width:260px}
 .src{margin:14px 2px 0;font-size:13px;color:var(--muted)}
+.empty-box.soft{border:1px solid var(--line);text-align:left}
+.empty-box.soft h3{margin:0 0 8px;color:var(--ink);font-size:20px}
+.empty-box.soft p{margin:0;max-width:62ch}
 .empty-box{padding:28px;border-radius:22px;background:var(--white);border:1px dashed var(--line-2);color:var(--muted);text-align:center}
 @media (max-width:1180px) and (min-width:761px){.oc-main{grid-template-columns:100px minmax(0,1fr) 190px}.oc-mets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;grid-column:1/-1;grid-row:2}.oc-note{grid-column:1/-1}.oc-go{grid-column:3;grid-row:1}}
 

@@ -308,6 +308,7 @@ a.bt{text-decoration:none;color:inherit}
 
 /* Надпись «По популярности» в строке над списком */
 .offers-bar .sort-label{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
+.offers-bar .sort-label[hidden]{display:none}
 .offers-bar .sort-label svg{stroke:currentColor;color:var(--muted)}
 
 /* Онлайн-калькулятор на странице продукта (QuickCalc): вид как у .calc, добавки только для кнопки */
