@@ -124,6 +124,10 @@
     function stDec(n, d) { return n.toFixed(d == null ? 1 : d).replace(".", ","); }
     function stInt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NB); }
     function stFix(n, d) { var p = n.toFixed(d).split("."); return stInt(+p[0]) + (p[1] ? "," + p[1] : ""); }
+    function stMoney(mln) { return mln >= 1e6 ? stFix(mln / 1e6, 2) + NB + "трлн" + NB + "₽" : stFix(mln / 1000, 1) + NB + "млрд" + NB + "₽"; }
+    function stSign(y, d) { return (y >= 0 ? "+" : "−") + stDec(Math.abs(y), d) + "%"; }
+    function stW(v, max) { return Math.max(0, Math.min(100, v / max * 100)); }
+    function stPct1(p) { return (p > 0 && p < 0.1 ? "менее 0,1" : stDec(p)) + "%"; }
     var STATS = [];
     function statsBlock(o) {
       var box = $(o.box), D = null;
@@ -167,8 +171,9 @@
         }
         ce.hidden = !r.l.length;
       }
-      function fillYoy(y, suffix) {
+      function fillYoy(y, suffix, extreme) {
         var ye = q("yoy");
+        if (extreme) ye.setAttribute("data-extreme", "1"); else ye.removeAttribute("data-extreme");
         ye.className = "ccs-yoy" + (y === null ? " is-hide" : y >= 0 ? " is-up" : " is-down");
         ye.textContent = "";
         if (y !== null) {
@@ -231,6 +236,63 @@
         api.q("mcred").textContent = r.mc > 0 ? stDec(r.mv / r.mc, 2) : "—";
         api.q("debt").textContent = stFix(r.debt / 1000, 1);
         api.q("inru").textContent = mtPct1(r.yc / D.ru.yc * 100);
+        api.fillCities(r);
+      }
+    });
+
+    /* ── Кредиты населению (LoansStats.tsx, loans.json + mortgage.json), вклады (DepositsStats.tsx, deposits.json),
+       дебетовые карты (DebitStats.tsx, debit-cards.json) ── */
+    function stYoy(a, b) { return b > 0 ? (a / b - 1) * 100 : null; }
+    statsBlock({
+      box: "#lnStatsBlock", data: "#lnStats", attr: "data-ln", scales: ["sc1", "sc2"],
+      calc: function (r, D) {
+        var od = r.d > 0 ? r.od / r.d * 100 : 0, ms = r.mm !== null && r.mv > 0 ? r.mm / r.mv * 100 : 0;
+        return { big: r.mv, vals: [od, ms], widths: [stW(od, D.max[0]), stW(ms, D.max[1])] };
+      },
+      fmtBig: stMoney,
+      fmtVal: [function (v) { return stDec(v, 2) + "%"; }, stPct1],
+      fill: function (r, D, api) {
+        api.fillYoy(stYoy(r.mv, r.mp), NB + D.tail);
+        var nm = r.mm !== null && r.mv - r.mm > 0 ? r.mv - r.mm : null, ne = api.q("nom");
+        ne.hidden = nm === null;
+        api.q("nomv").textContent = nm === null ? "" : stMoney(nm);
+        api.q("inru").textContent = stPct1(r.mv / D.ru.mv * 100);
+        api.q("debt").textContent = stFix(r.d / 1000, 1);
+        var g = stYoy(r.d, r.dp);
+        api.q("dg").textContent = g === null ? "—" : stSign(g);
+        api.fillCities(r);
+      }
+    });
+    statsBlock({
+      box: "#dbStatsBlock", data: "#dbStats", attr: "data-db", scales: ["sc1", "sc2"],
+      calc: function (r, D) {
+        var rub = r.dp > 0 ? r.rb / r.dp * 100 : 0, y = stYoy(r.dp, r.pp);
+        return { big: r.dp, vals: [rub, y === null ? 0 : y], widths: [stW(rub, D.max[0]), stW(y === null ? 0 : y, D.max[1])] };
+      },
+      fmtBig: stMoney,
+      fmtVal: [stPct1, function (v) { return (v >= 0 ? "" : "−") + stDec(Math.abs(v)) + "%"; }],
+      fill: function (r, D, api) {
+        api.fillYoy(stYoy(r.dp, r.pp), NB + "за" + NB + "год");
+        api.q("inru").textContent = stPct1(r.dp / D.ru.dep * 100);
+        var re = api.q("ratio"), k = null;
+        if (r.ld !== null && r.dp > 0 && r.ld > 0) k = r.dp >= r.ld ? ["Сбережения больше долга по кредитам в" + NB, stDec(r.dp / r.ld, 2)] : ["Долг по кредитам больше сбережений в" + NB, stDec(r.ld / r.dp, 2)];
+        re.textContent = ""; re.hidden = !k;
+        if (k) { var b = document.createElement("b"); b.textContent = k[1]; re.appendChild(document.createTextNode(k[0])); re.appendChild(b); re.appendChild(document.createTextNode(NB + "раза")); }
+        api.fillCities(r);
+      }
+    });
+    statsBlock({
+      box: "#dcStatsBlock", data: "#dcStats", attr: "data-dc", scales: ["sc1", "sc2"],
+      calc: function (r) {
+        var a = r.d > 0 ? r.a / r.d * 100 : 0, s = r.t > 0 ? r.d / r.t * 100 : 0;
+        return { big: r.d, vals: [a, s], widths: [stW(a, 100), stW(s, 100)] };
+      },
+      fmtBig: function (k) { return k >= 1000 ? stDec(k / 1000) + NB + "млн" : Math.round(k) + NB + "тыс."; },
+      fmtVal: [stPct1, stPct1],
+      fill: function (r, D, api) {
+        var y = stYoy(r.d, r.p);
+        api.fillYoy(y, NB + "за" + NB + "год", y !== null && Math.abs(y) > 30);
+        api.q("inru").textContent = stPct1(r.d / D.ru.d * 100);
         api.fillCities(r);
       }
     });
