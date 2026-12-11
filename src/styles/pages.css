@@ -310,13 +310,9 @@ a.bt{text-decoration:none;color:inherit}
   .top-in{gap:12px}
 }
 
-/* Переключатель сортировки в строке «Банков: N» */
-.offers-bar .sort-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-family:inherit;font-size:14px;font-weight:500;line-height:1;cursor:pointer;white-space:nowrap}
-.offers-bar .sort-btn:hover{background:var(--soft)}
-.offers-bar .sort-btn:focus-visible{outline:2px solid var(--plum-2);outline-offset:2px}
-.sort-btn .s-up,.sort-btn .s-dn{stroke:var(--muted)}
-.sort-btn[data-dir="down"] .s-dn,.sort-btn[data-dir="up"] .s-up{stroke:var(--plum)}
-@media(max-width:480px){.offers-bar .sort-btn{padding:0 6px;gap:5px;font-size:14px}}
+/* Надпись «По популярности» в строке над списком */
+.offers-bar .sort-label{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
+.offers-bar .sort-label svg{stroke:currentColor;color:var(--muted)}
 
 /* Онлайн-калькулятор на странице продукта (QuickCalc): вид как у .calc, добавки только для кнопки */
 .qcalc-in{align-content:start}
