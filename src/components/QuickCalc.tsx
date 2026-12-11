@@ -35,12 +35,12 @@ export function QuickCalc({ type }: { type: string }) {
           <label className="fld"><span>Первоначальный взнос, ₽</span><input id="qcDown" type="text" inputMode="numeric" defaultValue={d.down} maxLength={14} aria-describedby="qcDownH" /><small className="hint" id="qcDownH" aria-live="polite"></small></label>
           <button type="submit" className="pill pill-ink qcalc-btn" id="qcBtn">Рассчитать</button>
         </form>
-        <div className="calc-out" aria-live="polite">
+        <div className="calc-out qcalc-out is-empty" aria-live="polite">
           <p className="label">Ежемесячный платёж</p>
-          <div className="calc-big" id="qcPay">—</div>
+          <div className="calc-big" id="qcPay">0 ₽</div>
           <div className="res">
-            <div><span>Переплата</span><strong id="qcOver">—</strong></div>
-            <div><span>Общая сумма выплат</span><strong id="qcTotal">—</strong></div>
+            <div><span>Переплата</span><strong id="qcOver">0 ₽</strong></div>
+            <div><span>Общая сумма выплат</span><strong id="qcTotal">0 ₽</strong></div>
           </div>
           <p className="calc-note">Расчёт примерный. Итоговые условия определяет банк.{fromCbr ? <> Ставка подставлена по среднерыночным данным Банка России ({site.calculator.source.replace(/^Банк России, /, "")}). Это не предложение банка. <a href={site.calculator.sourceUrl} target="_blank" rel="noopener">Источник</a></> : null}</p>
         </div>
