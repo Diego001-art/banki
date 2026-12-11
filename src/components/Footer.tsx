@@ -11,7 +11,7 @@ export function Footer() {
           <div className="foot-brand"><Logo /><p data-t="footer.brand">{t("footer.brand")}</p></div>
           <div><h4>Продукты</h4><ul>
             {types.map((x) => (
-              <li key={x.id}><a href={href("/kredity/" + x.slug + "/")} data-type={x.id}>{x.name}</a></li>
+              <li key={x.id}><a href={href("/" + x.slug + "/")} data-type={x.id}>{x.name}</a></li>
             ))}
           </ul></div>
           <div><h4>Города</h4><ul className="foot-cities">

@@ -11,7 +11,7 @@ import { Deck } from "./Deck";
 const liveCities = cities.filter((c) => c.indexStatus !== "archived");
 const pct = (n: number) => n.toFixed(1).replace(".", ",") + "%";
 const rub = (n: number) => n.toLocaleString("ru-RU").replace(/ /g, " ") + " ₽";
-const typeHref = (id: string) => href("/kredity/" + types.find((x) => x.id === id)!.slug + "/");
+const typeHref = (id: string) => href("/" + types.find((x) => x.id === id)!.slug + "/");
 const ARROW = <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 const PLUS = <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>;
 
@@ -401,7 +401,7 @@ export function HomeSafety() {
 export function HomeSeoLinks() {
   const top = liveCities.slice(0, 24);
   const cols: { h: string; links: [string, string][] }[] = [
-    { h: "Кредиты и карты", links: [...types.map((x) => [x.name, "/kredity/" + x.slug + "/"] as [string, string]), ["Калькулятор платежа", "/kalkulyator/"]] },
+    { h: "Кредиты и карты", links: [...types.map((x) => [x.name, "/" + x.slug + "/"] as [string, string]), ["Калькулятор платежа", "/kalkulyator/"]] },
     { h: "Банки", links: visibleLenders.slice(0, 10).map((l) => [l.name, "/banki/" + l.slug + "/"] as [string, string]) },
     { h: "Кредиты в городах", links: top.slice(0, 12).map((c) => ["Кредиты в " + c.nameIn, cityPath(c)] as [string, string]) },
     { h: "Ещё города", links: [...top.slice(12).map((c) => ["Кредиты в " + c.nameIn, cityPath(c)] as [string, string]), ["Все города", "/goroda/"]] },

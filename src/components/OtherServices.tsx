@@ -17,7 +17,7 @@ export function OtherServices({ currentType }: { currentType: string }) {
           const title = <div className="t">{t("tiles." + id + ".t")}</div>;
           const sub = <div className="s">{t("tiles." + id + ".s")}</div>;
           return (
-            <a key={id} href={href("/kredity/" + ty.slug + "/")} className={"tile" + (big ? " big" : "")} data-type={id}>
+            <a key={id} href={href("/" + ty.slug + "/")} className={"tile" + (big ? " big" : "")} data-type={id}>
               {big ? <div>{title}{sub}</div> : <>{title}{sub}</>}
               {big ? <span className="pill pill-ink">{t("tiles.cash.btn")}</span> : null}
               <img src={asset("img/os-" + id + ".webp")} alt="" loading="lazy" />

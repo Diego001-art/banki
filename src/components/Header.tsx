@@ -6,7 +6,7 @@ const NAV: [string, string][] = [
   ["cash", "Кредит наличными"], ["card", "Кредитные карты"], ["mortgage", "Ипотека"], ["auto", "Автокредиты"],
   ["refi", "Рефинансирование"], ["debit", "Дебетовые карты"], ["pledge", "Под залог"],
 ];
-const typePath = (id: string) => href("/kredity/" + types.find((x) => x.id === id)!.slug + "/");
+const typePath = (id: string) => href("/" + types.find((x) => x.id === id)!.slug + "/");
 
 /** Город в шапке до работы скрипта — Москва либо город страницы. */
 export function Header({ cityName }: { cityName: string }) {
