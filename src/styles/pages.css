@@ -321,3 +321,6 @@ a.bt{text-decoration:none;color:inherit}
 /* Онлайн-калькулятор на странице продукта (QuickCalc): вид как у .calc, добавки только для кнопки */
 .qcalc-in{align-content:start}
 .qcalc-btn{grid-column:1/-1;width:100%;min-height:56px}
+#qcPay,#qcOver,#qcTotal{font-variant-numeric:tabular-nums;transition:opacity .35s ease}
+.qcalc-out.is-empty #qcPay,.qcalc-out.is-empty #qcOver,.qcalc-out.is-empty #qcTotal{opacity:.3}
+@media(prefers-reduced-motion:reduce){#qcPay,#qcOver,#qcTotal{transition:none}}
