@@ -67,9 +67,9 @@
       if (scroll) offers.scrollIntoView({ behavior: smooth });
       return true;
     }
-    // страница отдельного продукта (/kredity/<вид>/): вкладки ведут на страницы других продуктов
+    // страница отдельного продукта (/<вид>/): вкладки ведут на страницы других продуктов
     var PRODUCT_PAGE = !!(CAT && offers && CAT.types.some(function (t) {
-      return location.pathname.replace(/\/+$/, "/").slice(-("/kredity/" + t.slug + "/").length) === "/kredity/" + t.slug + "/";
+      return location.pathname.replace(/\/+$/, "/").slice(-("/" + t.slug + "/").length) === "/" + t.slug + "/";
     }));
     if (offers) {
       var tabsBox = $("#offTabs");
@@ -79,7 +79,7 @@
         var id = b.getAttribute("data-type");
         if (PRODUCT_PAGE && id !== TYPE) {
           var t = CAT.types.filter(function (x) { return x.id === id; })[0];
-          if (t) { location.href = CAT.base + "/kredity/" + t.slug + "/"; return; }
+          if (t) { location.href = CAT.base + "/" + t.slug + "/"; return; }
         }
         setType(id);
       });
