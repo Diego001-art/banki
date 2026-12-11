@@ -59,8 +59,8 @@
     }
     return l.logo
       ? '<span class="oc-thumb logo" aria-hidden="true"><img src="' + src + '" alt=""></span>'
-      : '<span class="oc-thumb' + (type === "card" ? " card-thumb" : "") + '" style="--c1:' + esc(l.c1) + ";--c2:" + esc(l.c2) + '" aria-hidden="true"><b>' + esc(l.name) + "</b><i></i>" +
-        (type === "card" ? "<em>•••• •••• •••• " + last4(l.id) + "</em>" : "") + "</span>";
+      : '<span class="oc-thumb' + (type === "card" || type === "debit" ? " card-thumb" : "") + '" style="--c1:' + esc(l.c1) + ";--c2:" + esc(l.c2) + '" aria-hidden="true"><b>' + esc(l.name) + "</b><i></i>" +
+        (type === "card" || type === "debit" ? "<em>•••• •••• •••• " + last4(l.id) + "</em>" : "") + "</span>";
   }
   function tabs(cat, cityId, type, bankId, today) {
     return cat.types.map(function (t) {
