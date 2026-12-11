@@ -359,3 +359,69 @@ a.bt{text-decoration:none;color:inherit}
 .citymap-link{display:inline-block;margin-top:12px;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .citymap-link:hover,.citymap-link:focus-visible{color:var(--ink)}
 @media (max-width:760px){.citymap-box{height:360px;border-radius:18px}}
+
+/* ── Автокредиты: колода бланков договора вместо карт (DocDeck). Механика .stage/.bcard общая; текст везде условный, читать нечего. */
+.deck .bcard.doc-sheet{left:18%;top:2%;width:auto;height:70%;aspect-ratio:1/1.414;border-radius:7px;background:#fff;color:#1E3A8A;box-shadow:0 1px 1px rgba(14,14,16,.1),0 22px 44px -22px rgba(14,14,16,.5)}
+.deck .bcard.doc-sheet::after{display:none}
+.doc-sheet .ds{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:inherit}
+.doc-sheet .ds-pad{position:absolute;inset:0;padding:9cqw 9cqw 8cqw;display:flex;flex-direction:column}
+.doc-sheet .ds-gap{height:4cqw;flex:none}
+.doc-sheet .dl{display:block;height:2.1cqw;margin:0 0 2.2cqw;border-radius:2cqw;background:#DDE2EC;flex:none}
+.doc-sheet .dl-d{background:#C5CCDB}
+.doc-sheet .dh{display:block;height:4.6cqw;margin:0;border-radius:2.4cqw;background:#5C667D;flex:none}
+/* 1 */
+.ds1-band{position:absolute;left:0;right:0;top:0;height:3.4cqw;background:#1E3A8A}
+.ds1 .ds-pad{padding-top:11cqw}
+.ds1-title{width:52%;align-self:center}
+.ds1-tbl{display:grid;grid-template-columns:1fr 1fr;margin:3cqw 0 0;border:1px solid #E1E6F0;border-radius:2cqw;overflow:hidden}
+.ds1-tbl span{padding:2.2cqw 2.6cqw 0;height:7.4cqw;border-bottom:1px solid #E1E6F0}
+.ds1-tbl span:nth-child(odd){border-right:1px solid #E1E6F0;background:#F6F8FC}
+.ds1-tbl span:nth-last-child(-n+2){border-bottom:0}
+.ds1-tbl .dl{margin:0}
+.ds1-sign{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:9cqw;align-items:end}
+.ds1-sign div{position:relative;height:10cqw}
+.ds1-sign u{position:absolute;left:0;right:0;bottom:0;border-top:1px solid #AEB7CB}
+.ds1-ink{position:absolute;left:4%;bottom:1.4cqw;width:80%;height:auto}
+/* 2 */
+.deck .bcard.ds2{background:#FBF6EC}
+.ds2-frame{position:absolute;inset:3.2cqw;border:1px solid #E3D6BA;border-radius:3px}
+.ds2 .ds-pad{padding:10cqw 10cqw 8cqw}
+.ds2 .dl{background:#E6DCC6}
+.ds2 .dh{background:#A99B7C}
+.ds2-cl{display:flex;gap:3cqw;align-items:flex-start;margin-bottom:2.6cqw}
+.ds2-cl b{flex:none;width:4.6cqw;height:4.6cqw;margin-top:-.4cqw;border-radius:50%;background:#F3D9CC;box-shadow:inset 0 0 0 1px #E8B9A4}
+.ds2-cl div{flex:1;min-width:0}
+.ds2-stamp{position:absolute;right:6cqw;bottom:6cqw;width:36cqw;height:36cqw;opacity:.82;transform:rotate(-14deg)}
+/* 3 */
+.deck .bcard.ds3{background:#F4F7FD}
+.ds3-stripe{position:absolute;left:0;top:0;bottom:0;width:5.2cqw;background:#1E3A8A}
+.ds3 .ds-pad{padding-left:13cqw}
+.ds3 .dl{background:#D8DFEE}
+.ds3-head{display:flex;gap:3.4cqw;align-items:center}
+.ds3-head div{flex:1}
+.ds3-head .dl:last-child{margin:0}
+.ds3-sq{flex:none;width:12cqw;height:12cqw;border-radius:2.4cqw;background:#fff;box-shadow:inset 0 0 0 1px #CCD6EC}
+.ds3-amount{border-radius:3cqw;background:#DCE6FA;padding:4cqw 4cqw 3.4cqw}
+.ds3-amount .dl{background:#B3C4EC}
+.ds3-big{display:block;height:7.4cqw;width:72%;border-radius:3.7cqw;background:#3B5BD9;opacity:.8}
+.ds3-code{margin-top:auto;height:12cqw;display:flex;gap:.7cqw;align-items:stretch}
+.ds3-code b{flex:0 0 auto;width:.8cqw;background:#2A3350;border-radius:.2cqw}
+.ds3-code b:nth-child(3n){width:1.5cqw}
+.ds3-code b:nth-child(4n){width:.5cqw}
+/* 4 */
+.ds4 .ds-pad{padding-top:10cqw}
+.ds4-title{width:78%;height:6.4cqw;background:#2B3345}
+.ds4-line{display:block;width:26%;height:1.3cqw;margin:2.6cqw 0 5cqw;border-radius:1cqw;background:#FF8A65;flex:none}
+.ds4-car{display:flex;gap:4cqw;align-items:center;margin-bottom:5cqw}
+.ds4-car span{flex:none;width:22cqw;height:22cqw;border-radius:50%;background:#EEF2FA;color:#1E3A8A;padding:4cqw 3.2cqw}
+.ds4-car div{flex:1}
+.ds4-car .dl:last-child{margin:0}
+.ds4-ck{display:flex;gap:2.8cqw;align-items:center;margin-bottom:3cqw}
+.ds4-ck svg{flex:none;width:4.6cqw;height:4.6cqw}
+.ds4-ck .dl{margin:0}
+.ds4-qr{position:absolute;right:9cqw;bottom:8cqw;width:22cqw;height:22cqw;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:.5cqw}
+.ds4-qr b{background:transparent;border-radius:.4cqw}
+.ds4-qr b.on{background:#2B3345}
+@media (max-width:1080px){.deck .bcard.doc-sheet{left:22%}}
+@media (max-width:760px){.deck .bcard.doc-sheet{left:16%;border-radius:6px}}
+@media (max-width:400px){.deck .bcard.doc-sheet{left:12%}}
