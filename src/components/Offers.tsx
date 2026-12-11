@@ -22,7 +22,7 @@ export function Offers({ cityId, type, bank = null, title, text, textKey = "offe
         </>
       )}
       {bare && type === "mortgage" ? (
-        <div className="mort-banner" aria-hidden="true"><img src={asset("img/ipoteka-stroyka.webp")} alt="" width={1344} height={752} decoding="async" /></div>
+        <div className="mort-banner" aria-hidden="true"><span className="mort-anim" style={{ backgroundImage: "url(" + asset("img/ipoteka-stroyka-anim.webp") + ")" }} /></div>
       ) : null}
       <div className="offers-bar">
         <span id="offCount" className="sr" aria-live="polite" suppressHydrationWarning>{l.count}</span>
