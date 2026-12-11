@@ -5,6 +5,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProductHero } from "@/components/Hero";
 import { CardStats } from "@/components/CardStats";
 import { MortgageStats } from "@/components/MortgageStats";
+import { LoansStats } from "@/components/LoansStats";
+import { DepositsStats } from "@/components/DepositsStats";
+import { DebitStats } from "@/components/DebitStats";
 import { CityMap } from "@/components/CityMap";
 import { CitySeo } from "@/components/CitySeo";
 import { Offers } from "@/components/Offers";
@@ -70,6 +73,9 @@ export default async function TypePage({ params }: P) {
         {pg.seo ? <CitySeo h2={pg.seo.h2} text={pg.seo.text} v={v} cityName={c.name} banner={c.banner} cityId={c.id} /> : null}
         {ty.id === "card" ? <CardStats regionId={c.regionId} /> : null}
         {ty.id === "mortgage" ? <MortgageStats regionId={c.regionId} /> : null}
+        {ty.id === "cash" ? <LoansStats regionId={c.regionId} /> : null}
+        {ty.id === "deposit" ? <DepositsStats regionId={c.regionId} /> : null}
+        {ty.id === "debit" ? <DebitStats regionId={c.regionId} /> : null}
         <CityMap cityName={c.name} cityIn={c.nameIn} center={c.center} />
       </main>
       <CatalogData />
