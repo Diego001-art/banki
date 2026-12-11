@@ -442,7 +442,7 @@ a.bt{text-decoration:none;color:inherit}
 .ccs-sub{margin:6px 0 0;font-size:15px;color:var(--muted)}
 .ccs-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);margin-top:24px;align-items:center}
 .ccs-main{background:var(--soft);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
-.ccs-big{margin-top:4px;font-size:clamp(44px,6vw,72px);line-height:1.05;font-weight:700;letter-spacing:-.03em;color:#1E3A8A;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ccs-big{margin-top:4px;font-size:clamp(40px,4.6vw,64px);line-height:1.05;font-weight:700;letter-spacing:-.03em;color:#1E3A8A;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ccs-yoy{margin:10px 0 0;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
 .ccs-yoy.is-up{color:#1E8A4C}
 .ccs-yoy.is-down{color:#E5603B}
