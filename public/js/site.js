@@ -283,6 +283,17 @@
       window.addEventListener("resize", function () { if (window.innerWidth > 1080 && mnav.classList.contains("open")) menu(false); });
     }
 
+    /* ── Меню «Ещё» ── */
+    var more = $(".nav-more"), moreBtn = more && $(".nav-more-btn", more);
+    if (moreBtn) {
+      var moreSet = function (o) { more.classList.toggle("open", o); moreBtn.setAttribute("aria-expanded", o); };
+      moreBtn.addEventListener("click", function () { moreSet(!more.classList.contains("open")); });
+      more.addEventListener("mouseenter", function () { moreBtn.setAttribute("aria-expanded", "true"); });
+      more.addEventListener("mouseleave", function () { moreBtn.setAttribute("aria-expanded", more.classList.contains("open")); });
+      document.addEventListener("click", function (e) { if (!more.contains(e.target)) moreSet(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && more.classList.contains("open")) { moreSet(false); moreBtn.focus(); } });
+    }
+
     /* ── Анимации ── */
     if (window.gsap && window.ScrollTrigger && !reduce) {
       gsap.registerPlugin(ScrollTrigger);
