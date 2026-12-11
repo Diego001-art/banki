@@ -26,7 +26,7 @@ unique("гид.slug", guides.map((g) => g.slug));
 unique("виды.slug", types.map((t) => t.slug));
 
 // Корневые адреса, которые не должны совпадать с id городов (старые редиректы /kazan/)
-const reserved = new Set(["kredity", "potrebitelskiy", "ipoteka", "avtokredity", "kreditnye-karty", "debetovye-karty", "pod-zalog", "refinansirovanie", "banki", "goroda", "gid", "kalkulyator", "o-proekte", "kontakty", "pravovaya-informatsiya", "admin", "img", "js", "vendor"]);
+const reserved = new Set(["kredity", "potrebitelskiy", "ipoteka", "avtokredity", "kreditnye-karty", "debetovye-karty", "vklady", "pod-zalog", "refinansirovanie", "banki", "goroda", "gid", "kalkulyator", "o-proekte", "kontakty", "pravovaya-informatsiya", "admin", "img", "js", "vendor"]);
 cities.forEach((c) => { if (reserved.has(c.id)) err(`город ${c.id}: id совпадает с разделом сайта`); });
 
 const regionIds = new Set(regions.map((r) => r.id));
