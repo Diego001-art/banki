@@ -1,7 +1,7 @@
 import { t, types } from "@/lib/content";
 import { asset, href } from "@/lib/paths";
 
-const ORDER = ["cash", "card", "mortgage", "auto", "refi", "debit", "pledge"];
+const ORDER = ["cash", "card", "mortgage", "auto", "deposit", "debit", "pledge"];
 
 export function Tiles() {
   return (

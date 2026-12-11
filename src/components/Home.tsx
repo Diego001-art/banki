@@ -22,8 +22,8 @@ const productTile = (id: string): Tile => ({ id, title: t("tiles." + id + ".t"),
 const toolTile = (id: string, title: string, sub: string, img: string | null, to: string): Tile => ({ id, title, sub, img, to });
 
 const HERO_SETS: { key: string; name: string; tiles: Tile[] }[] = [
-  { key: "start", name: "Начать", tiles: ["cash", "card", "mortgage", "auto", "refi"].map(productTile) },
-  { key: "credit", name: "Кредиты", tiles: ["cash", "auto", "mortgage", "refi", "pledge"].map(productTile) },
+  { key: "start", name: "Начать", tiles: ["cash", "card", "mortgage", "auto", "pledge"].map(productTile) },
+  { key: "credit", name: "Кредиты", tiles: ["cash", "auto", "mortgage", "pledge"].map(productTile) },
   {
     key: "cards", name: "Карты", tiles: [
       productTile("card"), productTile("debit"),
@@ -231,9 +231,9 @@ const SCENARIOS: { key: string; name: string; cards: Help[] }[] = [
   },
   {
     key: "debt", name: "Уже есть кредиты", cards: [
-      { title: "Рефинансирование", text: "Объедините кредиты в один платёж или снизьте ставку.", to: typeHref("refi"), img: "img/tile-refi.webp" },
+      { title: "Кредит под залог", text: "Квартира или автомобиль в залоге — условия банков для крупных сумм.", to: typeHref("pledge"), img: "img/tile-pledge.webp" },
       { title: "Досрочное погашение", text: "Кредит можно погасить полностью или частично, предупредив банк в срок по договору.", to: typeHref("cash") },
-      { title: "Кредитная история", text: "Отчёт можно бесплатно получить в каждом бюро кредитных историй дважды в год.", to: typeHref("refi") },
+      { title: "Кредитная история", text: "Отчёт можно бесплатно получить в каждом бюро кредитных историй дважды в год.", to: typeHref("cash") },
     ],
   },
   {
@@ -311,7 +311,6 @@ export function HomeGuide() {
     { title: "Как работает льготный период по кредитной карте", to: typeHref("card"), cat: "Карты", img: "img/guide-card.webp" },
     { title: "Как получить ипотеку: от одобрения до сделки", to: typeHref("mortgage"), cat: "Ипотека", img: "img/guide-mortgage.webp" },
     { title: "Автокредит или кредит наличными: что выбрать", to: typeHref("auto"), cat: "Авто", img: "img/guide-auto.webp" },
-    { title: "Когда рефинансирование действительно выгодно", to: typeHref("refi"), cat: "Кредиты", img: "img/guide-refi.webp" },
     { title: "Как выбрать дебетовую карту под свои расходы", to: typeHref("debit"), cat: "Карты", img: "img/guide-debit.webp" },
     { title: "Кредит под залог: что можно заложить и какие риски", to: typeHref("pledge"), cat: "Кредиты", img: "img/guide-pledge.webp" },
   ];

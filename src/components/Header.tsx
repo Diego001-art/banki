@@ -4,7 +4,7 @@ import { SiteLogo } from "./Logo";
 
 const NAV: [string, string][] = [
   ["cash", "Кредит наличными"], ["card", "Кредитные карты"], ["mortgage", "Ипотека"], ["auto", "Автокредиты"],
-  ["refi", "Рефинансирование"], ["debit", "Дебетовые карты"], ["pledge", "Под залог"], ["deposit", "Вклады"],
+  ["debit", "Дебетовые карты"], ["pledge", "Под залог"], ["deposit", "Вклады"],
 ];
 const MORE: [string, string][] = [["/mikrozaymy/", "Микрозаймы"], ["/biznes/", "Услуги для бизнеса"]];
 const typePath = (id: string) => href("/" + types.find((x) => x.id === id)!.slug + "/");

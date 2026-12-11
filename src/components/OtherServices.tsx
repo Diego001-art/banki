@@ -1,7 +1,7 @@
 import { t, types } from "@/lib/content";
 import { asset, href } from "@/lib/paths";
 
-const ORDER = ["cash", "card", "mortgage", "auto", "refi", "debit", "deposit", "pledge"];
+const ORDER = ["cash", "card", "mortgage", "auto", "debit", "deposit", "micro", "pledge"];
 
 /** Плитки «Другие услуги» в конце страницы продукта; разметка и стили — как у блока Tiles. Текущий продукт исключается. */
 export function OtherServices({ currentType }: { currentType: string }) {
