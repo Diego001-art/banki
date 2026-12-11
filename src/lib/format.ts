@@ -57,6 +57,17 @@ export function metrics(p: Product, t: ProductType): Metric[] {
         { label: "Срок", value: range(p.termMin, p.termMax, months) },
         { label: "Мин. сумма", value: p.amountMin != null ? "от " + rub(p.amountMin) : null },
       ];
+    case "micro":
+      return [
+        { label: "Сумма", value: range(p.amountMin, p.amountMax, rub) },
+        { label: "Срок", value: range(p.termMin, p.termMax, months) },
+        { label: "Ставка в день", value: rangePct(p.rateMin, p.rateMax), sub: rangePct(p.pskMin, p.pskMax) ? "ПСК " + rangePct(p.pskMin, p.pskMax) : null },
+      ];
+    case "business":
+      return [
+        { label: "Обслуживание", value: p.fee },
+        { label: "Платежи", value: p.conditions },
+      ];
     default:
       return [rate, amount, term];
   }

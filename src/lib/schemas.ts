@@ -7,7 +7,7 @@ const nullableStr = z.string().min(1).nullable();
 
 export const StatusSchema = z.enum(["draft", "review", "published", "archived"]);
 export const CityIndexStatusSchema = z.enum(["draft", "review", "published", "noindex", "archived"]);
-export const ProductTypeIdSchema = z.enum(["cash", "card", "mortgage", "auto", "refi", "debit", "deposit", "pledge"]);
+export const ProductTypeIdSchema = z.enum(["cash", "card", "mortgage", "auto", "refi", "debit", "deposit", "micro", "business", "pledge"]);
 
 export const SourceSchema = z.object({
   url,

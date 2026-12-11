@@ -87,7 +87,7 @@ export type Catalog = ReturnType<typeof catalog>;
 /** Тот же рендерер, что и в браузере (public/js/offers-render.js). */
 type Renderer = {
   tabs(c: Catalog, city: string, type: string, bank: string | null, today: string): string;
-  list(c: Catalog, city: string, type: string, bank: string | null, shown: number, today: string): { html: string; count: string; rest: number; more: string };
+  list(c: Catalog, city: string, type: string, bank: string | null, shown: number, today: string): { html: string; count: string; rest: number; more: string; empty?: boolean };
   banks(c: Catalog, city: string, bank: string | null, today: string): string;
   rail(c: Catalog, cur: string): string;
 };
