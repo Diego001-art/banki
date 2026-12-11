@@ -1,4 +1,3 @@
-import { CatalogData } from "@/components/Sections";
 import { HomeAbout, HomeBanks, HomeDash, HomeGuide, HomeHelp, HomeHero, HomeSafety, HomeStrip, homeCityUrl } from "@/components/Home";
 import { CityMap } from "@/components/CityMap";
 import { Shell } from "@/components/Shell";
@@ -31,7 +30,6 @@ export default function Home() {
         <HomeSafety />
         <CityMap cityName={c.name} cityIn={c.nameIn} center={c.center} />
       </main>
-      <CatalogData />
     </Shell>
   );
 }

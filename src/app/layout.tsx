@@ -15,7 +15,6 @@ import "@/styles/pages.css";
 import { site } from "@/lib/content";
 import { BASE_PATH, asset } from "@/lib/paths";
 import { organizationLd } from "@/lib/seo";
-import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteInit } from "@/components/SiteInit";
 
@@ -39,7 +38,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ru" data-base={BASE_PATH} data-geo={site.geoLookup ? "1" : "0"}>
       <body>
         {children}
-        <Footer />
         <JsonLd data={organizationLd()} />
         <SiteInit />
         <script defer src={asset("vendor/gsap.min.js")} />
