@@ -42,9 +42,23 @@
     for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973;
     return ("000" + ((h * 7919) % 10000)).slice(-4);
   }
+  var MONO = { domrf: "ДОМ", bspb: "СПб", akbars: "АБ", gpb: "ГПБ" };
+  /** Монограмма-заглушка (до 3 знаков): исключения по id, иначе — аббревиатура из заглавных (≤3) или первая буква. */
+  function mono(l) {
+    if (MONO[l.id]) return MONO[l.id];
+    var w = String(l.name || "").replace(/[«»"]/g, "").split(/\s+/).filter(function (x) { return x && !/^банк$/i.test(x); })[0] || String(l.name || "?");
+    return /^[A-ZА-ЯЁ]{2,3}$/.test(w) ? w : w.charAt(0).toUpperCase();
+  }
+  function hasLogoTile(type) { return type !== "card" && type !== "debit"; }
   function thumb(l, base, type) {
+    var src = l.logo ? esc(/^(https?:|data:)/.test(l.logo) ? l.logo : base + "/" + l.logo) : "";
+    if (hasLogoTile(type)) {
+      return l.logo
+        ? '<span class="oc-logo" aria-hidden="true"><img src="' + src + '" alt=""></span>'
+        : '<span class="oc-logo mono" style="--c1:' + esc(l.c1) + ";--c2:" + esc(l.c2) + '" aria-hidden="true"><b>' + esc(mono(l)) + "</b></span>";
+    }
     return l.logo
-      ? '<span class="oc-thumb logo" aria-hidden="true"><img src="' + esc(/^(https?:|data:)/.test(l.logo) ? l.logo : base + "/" + l.logo) + '" alt=""></span>'
+      ? '<span class="oc-thumb logo" aria-hidden="true"><img src="' + src + '" alt=""></span>'
       : '<span class="oc-thumb' + (type === "card" ? " card-thumb" : "") + '" style="--c1:' + esc(l.c1) + ";--c2:" + esc(l.c2) + '" aria-hidden="true"><b>' + esc(l.name) + "</b><i></i>" +
         (type === "card" ? "<em>•••• •••• •••• " + last4(l.id) + "</em>" : "") + "</span>";
   }
@@ -74,7 +88,7 @@
       mets = '<div class="oc-note">Условия и ставки — на сайте ' + esc(l.domain) + "</div>";
       go = '<a class="pill pill-ink oc-go" href="' + esc(l.url) + '" target="_blank" rel="noopener">На сайт банка</a>';
     }
-    return '<article class="oc"' + (hidden ? " hidden" : "") + '><div class="oc-main">' + thumb(l, base, t.id) +
+    return '<article class="oc"' + (hidden ? " hidden" : "") + '><div class="oc-main' + (hasLogoTile(t.id) ? " has-logo" : "") + '">' + thumb(l, base, t.id) +
       '<div class="oc-id"><h3>' + esc(o ? o.name : l.name) + "</h3><p>" + esc(o ? l.name : t.one) + "</p></div>" + mets + go +
       '</div><div class="oc-tags">' + tags.join("") + "</div></article>";
   }
@@ -119,7 +133,7 @@
       return '<a href="' + esc(cityUrl(cat, c)) + '" class="ccard' + (c.id === cur ? " cur" : "") + '" data-id="' + c.id + '" draggable="false"><img src="' + esc(cat.base + "/" + c.thumb) + '" alt="" loading="lazy" draggable="false"><span class="n">' + esc(c.name) + '</span><span class="k">Кредиты в ' + esc(c.nameIn) + "</span></a>";
     }).join("");
   }
-  var api = { esc: esc, plural: plural, offersOf: offersOf, tabs: tabs, list: list, banks: banks, rail: rail, cityUrl: cityUrl, place: place };
+  var api = { mono: mono, esc: esc, plural: plural, offersOf: offersOf, tabs: tabs, list: list, banks: banks, rail: rail, cityUrl: cityUrl, place: place };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.OffersRender = api;
 })(typeof self !== "undefined" ? self : this);
