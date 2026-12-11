@@ -432,5 +432,6 @@ a.bt{text-decoration:none;color:inherit}
 .deck-cars .bcard.car-slide::after{display:none}
 .deck-cars .bcard.car-slide::before{content:"";position:absolute;left:4%;right:2%;bottom:1%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(6,6,16,.78) 0%,rgba(6,6,16,.4) 55%,rgba(6,6,16,0) 100%);filter:blur(2px)}
 .deck-cars .car-slide img{position:relative;display:block;width:100%;height:auto;pointer-events:none}
-@media (max-width:1080px){.deck-cars .bcard.car-slide{left:8%;width:84%}}
-@media (max-width:400px){.deck-cars .bcard.car-slide{left:6%;width:88%}}
+@media (max-width:1080px){.deck-cars .bcard.car-slide{left:22%;width:56%}}
+@media (max-width:760px){.deck-cars .bcard.car-slide{left:12%;width:76%}}
+@media (max-width:400px){.deck-cars .bcard.car-slide{left:8%;width:84%}}
