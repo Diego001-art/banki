@@ -19,7 +19,7 @@
     var TODAY = new Date().toISOString().slice(0, 10);
     var smooth = reduce ? "auto" : "smooth";
 
-    var CITIES = CAT ? CAT.cities.map(function (c) { return { id: c.id, name: c.name, loc: c.nameIn, banner: BASE + "/" + c.banner, re: new RegExp(c.geo, "i") }; }) : [];
+    var CITIES = CAT ? CAT.cities.map(function (c) { return { id: c.id, name: c.name, loc: c.nameIn, banner: BASE + "/" + c.banner, center: c.center, re: new RegExp(c.geo, "i") }; }) : [];
     var isCity = function (id) { return CITIES.some(function (c) { return c.id === id; }); };
     var PAGE_CITY = page.getAttribute("data-city");
     var CITY = PAGE_CITY || "moscow";
@@ -119,6 +119,9 @@
 
     /* ── Город ── */
     var select = $("#citySelect"), rail = $("#cityList");
+    // Яндекс Карты: виджет и ссылка с поиском «банк» вокруг центра города; без центра — как есть
+    function mapSrc(ctr) { return ctr && ctr.length === 2 ? "https://yandex.ru/map-widget/v1/?ll=" + ctr[0] + "%2C" + ctr[1] + "&z=12&text=%D0%B1%D0%B0%D0%BD%D0%BA" : null; }
+    function mapLink(ctr) { return "https://yandex.ru/maps/?ll=" + ctr[0] + "%2C" + ctr[1] + "&z=12&text=банк"; }
     function setCity(id, remember) {
       var c = CITIES.filter(function (x) { return x.id === id; })[0] || CITIES[0];
       if (!c) return;
@@ -144,6 +147,11 @@
         var swap = function () { if (im.getAttribute("data-city-img") === c.id) im.src = c.banner; };
         if (pre.complete) swap(); else { pre.onload = swap; pre.onerror = swap; }
       });
+      var mapUrl = mapSrc(c.center);
+      if (mapUrl) {
+        $$("iframe[data-city-map]").forEach(function (f) { if (f.getAttribute("src") !== mapUrl) f.setAttribute("src", mapUrl); });
+        $$("a[data-city-map-link]").forEach(function (a) { a.href = mapLink(c.center); });
+      }
       if (rail) $$(".ccard", rail).forEach(function (a) { a.classList.toggle("cur", a.getAttribute("data-id") === c.id); });
       if (remember) { try { localStorage.setItem("city", c.id); } catch (e) {} }
       shown = CAT ? CAT.pageSize : 10;
