@@ -5,7 +5,7 @@ import { NB, cityLinks, cityToRegion, fix, money, pct1, pct2, signed } from "@/l
 import { StatsShell } from "@/components/StatsShell";
 
 /**
- * «Кредиты населению: статистика по региону» (страница кредитов наличными): только числа из
+ * «Кредиты населению: статистика по региону» (страницы кредитов наличными, микрозаймов и кредитов под залог): только числа из
  * data/stats/loans.json и data/stats/mortgage.json (Банк России). Пересчёт при смене города — statsBlock «ln» в public/js/site.js.
  */
 type LReg = { cbrName: string; monthVolume: number; debt: number; overdue: number; monthVolumePrev: number; debtPrev: number };
@@ -23,7 +23,7 @@ const sources = [...loans.sources, ...(MORTGAGE_SRC ? [{ name: "Банк Рос�
 const yoy = (a: number, b: number) => (b > 0 ? (a / b - 1) * 100 : null);
 const nonMortgage = (mv: number, mm: number | undefined) => (mm !== undefined && mv - mm > 0 ? mv - mm : null);
 
-export function LoansStats({ regionId }: { regionId: string }) {
+export function LoansStats({ regionId, typeSlug }: { regionId: string; typeSlug: string }) {
   const r = loans.regions[regionId];
   const reg = regions.find((x) => x.id === regionId);
   if (!r || !reg) return null;
@@ -40,7 +40,7 @@ export function LoansStats({ regionId }: { regionId: string }) {
     max: MAX, tail: YOY_TAIL.replace(/ /g, NB), ru: { mv: R.monthVolume },
     r: Object.fromEntries(regions.filter((x) => loans.regions[x.id]).map((x) => {
       const s = loans.regions[x.id];
-      return [x.id, { n: x.name, mv: s.monthVolume, mp: s.monthVolumePrev, d: s.debt, dp: s.debtPrev, od: s.overdue, mm: mortgage.regions[x.id]?.monthVolume ?? null, l: cityLinks(x.id) }];
+      return [x.id, { n: x.name, mv: s.monthVolume, mp: s.monthVolumePrev, d: s.debt, dp: s.debtPrev, od: s.overdue, mm: mortgage.regions[x.id]?.monthVolume ?? null, l: cityLinks(x.id, typeSlug) }];
     })),
     c: cityToRegion(),
   };
@@ -60,7 +60,7 @@ export function LoansStats({ regionId }: { regionId: string }) {
           hint: <p className="ccs-hint">Задолженность по кредитам физлиц {loans.debtDateLabel}: <b data-ln="debt">{fix(r.debt / 1000, 1)}</b>{NB}млрд{NB}₽ (<span data-ln="dg">{g === null ? "—" : signed(g)}</span>{NB}за{NB}год)</p> },
         { id: "sc2", title: "Доля ипотеки в выдачах октября", val: pct1(mshare), v: mshare, max: MAX[1], avg: mshareR, avgTxt: pct1(mshareR) },
       ]}
-      links={cityLinks(regionId)} sources={sources} notes={[loans.notes]} client={client}
+      links={cityLinks(regionId, typeSlug)} sources={sources} notes={[loans.notes]} client={client}
     />
   );
 }

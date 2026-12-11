@@ -1,10 +1,10 @@
 import { t, types } from "@/lib/content";
-import { asset, href } from "@/lib/paths";
+import { asset, typeHref } from "@/lib/paths";
 
 const ORDER = ["cash", "card", "mortgage", "auto", "debit", "deposit", "micro", "pledge"];
 
 /** Плитки «Другие услуги» в конце страницы продукта; разметка и стили — как у блока Tiles. Текущий продукт исключается. */
-export function OtherServices({ currentType }: { currentType: string }) {
+export function OtherServices({ currentType, citySlug }: { currentType: string; citySlug?: string }) {
   // Сетка рассчитана на 7 плиток (большая + 6): на страницах вне ORDER лишнюю отбрасываем.
   const items = ORDER.filter((id) => id !== currentType).slice(0, 7)
     .map((id) => ({ id, ty: types.find((x) => x.id === id) }))
@@ -18,7 +18,7 @@ export function OtherServices({ currentType }: { currentType: string }) {
           const title = <div className="t">{t("tiles." + id + ".t")}</div>;
           const sub = <div className="s">{t("tiles." + id + ".s")}</div>;
           return (
-            <a key={id} href={href("/" + ty.slug + "/")} className={"tile" + (big ? " big" : "")} data-type={id}>
+            <a key={id} href={typeHref(ty.slug, citySlug)} className={"tile" + (big ? " big" : "")} data-type={id} data-type-link={ty.slug}>
               {big ? <div>{title}{sub}</div> : <>{title}{sub}</>}
               {big ? <span className="pill pill-ink">{t("tiles.cash.btn")}</span> : null}
               <img src={asset("img/os-" + id + ".webp")} alt="" loading="lazy" />

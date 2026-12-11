@@ -7,11 +7,14 @@ import type { ReactNode } from "react";
 import { cities, cityPath, guides, site, t, types, visibleLenders } from "@/lib/content";
 import { asset, href } from "@/lib/paths";
 import { Deck } from "./Deck";
+import { defaultCity } from "./Header";
 
 const liveCities = cities.filter((c) => c.indexStatus !== "archived");
 const pct = (n: number) => n.toFixed(1).replace(".", ",") + "%";
 const rub = (n: number) => n.toLocaleString("ru-RU").replace(/ /g, " ") + " ₽";
 const typeHref = (id: string) => href("/" + types.find((x) => x.id === id)!.slug + "/");
+/** Для ссылок на страницы услуг: скрипт подставляет город посетителя (data-type-link=<slug вида>). */
+const typeLink = (to: string) => { const ty = types.find((x) => to === href("/" + x.slug + "/")); return ty ? { "data-type-link": ty.slug } : {}; };
 const ARROW = <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 const PLUS = <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>;
 
@@ -35,7 +38,7 @@ const HERO_SETS: { key: string; name: string; tiles: Tile[] }[] = [
 
 function BentoTile({ x, big }: { x: Tile; big?: boolean }) {
   return (
-    <a href={x.to} className={"tile" + (big ? " big" : "")} data-type={types.some((ty) => ty.id === x.id) ? x.id : undefined}>
+    <a href={x.to} className={"tile" + (big ? " big" : "")} data-type={types.some((ty) => ty.id === x.id) ? x.id : undefined} {...typeLink(x.to)}>
       <div>
         <div className="t">{x.title}</div>
         <div className="s">{x.sub}</div>
@@ -71,11 +74,12 @@ export function HomeHero({ cityId, cityName, cityIn, banner, cityUrl }: { cityId
               <div className="hm-city-in">
                 <p className="hm-city-k">Ваш город</p>
                 <p className="hm-city-n">Кредиты в <span data-city="loc" suppressHydrationWarning>{cityIn}</span></p>
-                <label className="hm-city-sel"><span className="sr">Выбрать город</span>
-                  <select id="hCity" defaultValue={cityId}>
-                    {liveCities.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                  </select>
-                </label>
+                <div className="hm-city-sel">
+                  <button type="button" id="hCity" className="hm-city-btn" aria-label="Выбрать город" aria-haspopup="dialog" aria-expanded="false">
+                    <span data-city="name" suppressHydrationWarning>{cityName}</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                </div>
                 <a className="pill hm-city-go" href={cityUrl} data-city-link="">Смотреть условия {ARROW}</a>
               </div>
             </aside>
@@ -137,7 +141,6 @@ function rateRows(kind: string, name: string) {
 
 const TOOLS: [string, string, string][] = [
   ["calc", "Калькулятор платежа", "/kalkulyator/"],
-  ["pin", "Кредиты по городам", "/goroda/"],
   ["book", "Гид по кредитам", "/gid/"],
   ["info", "О проекте", "/o-proekte/"],
 ];
@@ -195,6 +198,7 @@ export function HomeDash() {
           <p className="hm-note">Это не предложение банка. Предельная ПСК — <span id="maxRate" suppressHydrationWarning>—</span>.</p>
         </div>
         <ul className="hm-tools">
+          <li><a href={homeCityUrl(defaultCity())} data-city-link=""><span className="hm-tool-ic">{ICONS.pin}</span><span>Кредиты в вашем городе</span></a></li>
           {TOOLS.map(([i, name, to]) => (
             <li key={to}><a href={href(to)}><span className="hm-tool-ic">{ICONS[i]}</span><span>{name}</span></a></li>
           ))}
@@ -257,7 +261,7 @@ export function HomeHelp() {
           {SCENARIOS.map((s, i) => (
             <div key={s.key} className="hm-help-cards" role="tabpanel" data-panel={s.key} hidden={i !== 0}>
               {s.cards.map((c, j) => (
-                <a key={j} href={c.to} className={"hm-hcard" + (j === 0 ? " big" : "")}>
+                <a key={j} href={c.to} className={"hm-hcard" + (j === 0 ? " big" : "")} {...typeLink(c.to)}>
                   <b>{c.title}</b>
                   <span>{c.text}</span>
                   <em>Подробнее {ARROW}</em>
@@ -325,7 +329,7 @@ export function HomeGuide() {
         <ul className="hm-articles">
           {items.map((a) => (
             <li key={a.title} data-cat={a.cat}>
-              <a href={a.to}>
+              <a href={a.to} {...typeLink(a.to)}>
                 <span className="hm-art-img"><img src={asset(a.img)} alt="" width={640} height={400} loading="lazy" /></span>
                 <b>{a.title}</b>
                 <small>{a.cat}</small>
@@ -399,7 +403,7 @@ export function HomeSeoLinks() {
     { h: "Кредиты и карты", links: [...types.map((x) => [x.name, "/" + x.slug + "/"] as [string, string]), ["Калькулятор платежа", "/kalkulyator/"]] },
     { h: "Банки", links: visibleLenders.slice(0, 10).map((l) => [l.name, "/banki/" + l.slug + "/"] as [string, string]) },
     { h: "Кредиты в городах", links: top.slice(0, 12).map((c) => ["Кредиты в " + c.nameIn, cityPath(c)] as [string, string]) },
-    { h: "Ещё города", links: [...top.slice(12).map((c) => ["Кредиты в " + c.nameIn, cityPath(c)] as [string, string]), ["Все города", "/goroda/"]] },
+    { h: "Ещё города", links: top.slice(12).map((c) => ["Кредиты в " + c.nameIn, cityPath(c)] as [string, string]) },
   ];
   return (
     <section className="sec wrap hm-seo" aria-label="Часто ищут">
@@ -408,7 +412,7 @@ export function HomeSeoLinks() {
         {cols.map((c) => (
           <div key={c.h}>
             <h3>{c.h}</h3>
-            <ul>{c.links.map(([n, p]) => <li key={p}><a href={href(p)}>{n}</a></li>)}</ul>
+            <ul>{c.links.map(([n, p]) => <li key={p}><a href={href(p)} {...(c.h === "Кредиты и карты" ? typeLink(href(p)) : {})}>{n}</a></li>)}</ul>
           </div>
         ))}
       </div>
@@ -416,5 +420,5 @@ export function HomeSeoLinks() {
   );
 }
 
-/** Ссылка на страницу города для карточки «Ваш город». */
+/** Ссылка для карточки «Ваш город»: кредиты наличными для города (/potrebitelskiy/<город>/). */
 export const homeCityUrl = (c: (typeof cities)[number]) => href(cityPath(c));

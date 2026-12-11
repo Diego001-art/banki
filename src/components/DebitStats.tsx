@@ -16,7 +16,7 @@ const cards: Cards = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data/s
 export const EXTREME_YOY = 30;
 const count = (k: number) => (k >= 1000 ? dec(k / 1000) + NB + "млн" : Math.round(k) + NB + "тыс.");
 
-export function DebitStats({ regionId }: { regionId: string }) {
+export function DebitStats({ regionId, typeSlug }: { regionId: string; typeSlug: string }) {
   const r = cards.regions[regionId];
   const reg = regions.find((x) => x.id === regionId);
   if (!r || !reg) return null;
@@ -28,7 +28,7 @@ export function DebitStats({ regionId }: { regionId: string }) {
     ru: { d: R.debit },
     r: Object.fromEntries(regions.filter((x) => cards.regions[x.id]).map((x) => {
       const s = cards.regions[x.id];
-      return [x.id, { n: x.name, t: s.total, d: s.debit, a: s.active, p: s.debit0, l: cityLinks(x.id) }];
+      return [x.id, { n: x.name, t: s.total, d: s.debit, a: s.active, p: s.debit0, l: cityLinks(x.id, typeSlug) }];
     })),
     c: cityToRegion(),
   };
@@ -44,7 +44,7 @@ export function DebitStats({ regionId }: { regionId: string }) {
         { id: "sc1", title: "Карты, которыми пользовались с начала 2026 года", val: pct1(act), v: act, max: 100, avg: actR, avgTxt: pct1(actR) },
         { id: "sc2", title: "Доля дебетовых среди всех платёжных карт", val: pct1(sh), v: sh, max: 100, avg: shR, avgTxt: pct1(shR) },
       ]}
-      links={cityLinks(regionId)} sources={cards.sources} notes={[cards.notes]} client={client}
+      links={cityLinks(regionId, typeSlug)} sources={cards.sources} notes={[cards.notes]} client={client}
     />
   );
 }

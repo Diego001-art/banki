@@ -1,9 +1,9 @@
 import { cities, cityPath, t, types } from "@/lib/content";
-import { href } from "@/lib/paths";
+import { href, typeHref } from "@/lib/paths";
 import { Logo } from "./Logo";
 import { disclosureText } from "./Disclosure";
 
-export function Footer() {
+export function Footer({ citySlug }: { citySlug?: string }) {
   return (
     <footer>
       <div className="wrap">
@@ -11,17 +11,16 @@ export function Footer() {
           <div className="foot-brand"><Logo /><p data-t="footer.brand">{t("footer.brand")}</p></div>
           <div><h4>Продукты</h4><ul>
             {types.map((x) => (
-              <li key={x.id}><a href={href("/" + x.slug + "/")} data-type={x.id}>{x.name}</a></li>
+              <li key={x.id}><a href={typeHref(x.slug, citySlug)} data-type={x.id} data-type-link={x.slug}>{x.name}</a></li>
             ))}
           </ul></div>
           <div><h4>Города</h4><ul className="foot-cities">
             {cities.filter((c) => c.indexStatus !== "archived").slice(0, 13).map((c) => (
               <li key={c.id}><a href={href(cityPath(c))}>{c.name}</a></li>
             ))}
-            <li><a href={href("/goroda/")}>Показать все</a></li>
           </ul></div>
           <div><h4>Сервис</h4><ul>
-            <li><a href={href("/vklady/")}>Вклады</a></li>
+            <li><a href={typeHref("vklady", citySlug)} data-type-link="vklady">Вклады</a></li>
             <li><a href={href("/kalkulyator/")}>Калькулятор</a></li>
             <li><a href={href("/gid/")}>Гид</a></li>
             <li><a href={href("/o-proekte/")}>О проекте</a></li>

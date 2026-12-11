@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { cities, cityPath, regions } from "@/lib/content";
-import { href } from "@/lib/paths";
+import { cities, regions } from "@/lib/content";
+import { cityLinks as cityLinksOf } from "@/lib/stats-fmt";
 
 /**
  * «Кредитные карты: статистика по региону»: только числа из data/stats/credit-cards.json (Банк России).
@@ -24,7 +24,7 @@ export const fmtPct = (p: number) => (p > 0 && p < 0.1 ? "менее 0,1" : dec(
 const yoyOf = (r: Reg) => (r.credit0 > 0 ? ((r.credit / r.credit0) - 1) * 100 : null);
 const fmtYoy = (y: number) => (y >= 0 ? "+" : "−") + dec(Math.abs(y)) + "%" + NB + "за" + NB + "год";
 
-export function CardStats({ regionId }: { regionId: string }) {
+export function CardStats({ regionId, typeSlug }: { regionId: string; typeSlug: string }) {
   const r = stats.regions[regionId];
   const reg = regions.find((x) => x.id === regionId);
   if (!r || !reg) return null;
@@ -33,7 +33,7 @@ export function CardStats({ regionId }: { regionId: string }) {
   const actC = r.credit > 0 ? (r.active / r.credit) * 100 : 0, actR = (R.active / R.credit) * 100;
   const y = yoyOf(r);
   const inRu = (r.credit / R.credit) * 100;
-  const cityLinks = (rid: string) => cities.filter((c) => c.regionId === rid).map((c) => [c.name, href(cityPath(c))] as [string, string]);
+  const cityLinks = (rid: string) => cityLinksOf(rid, typeSlug);
   const client = {
     ru: { sc: shareR, ac: actR },
     d: stats.dateLabel,

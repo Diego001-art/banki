@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { cities, cityPath, regions } from "@/lib/content";
-import { href } from "@/lib/paths";
+import { cities, regions } from "@/lib/content";
+import { cityLinks as cityLinksOf } from "@/lib/stats-fmt";
 
 /**
  * «Ипотека: статистика по региону»: только числа из data/stats/mortgage.json (Банк России).
@@ -35,13 +35,13 @@ const yoyTxt = (y: number) => (y >= 0 ? "+" : "−") + dec(Math.abs(y)) + "%" + 
 const odOf = (r: Reg) => (r.debt > 0 ? (r.overdue / r.debt) * 100 : 0);
 const w = (v: number, max: number) => Math.min(100, (v / max) * 100);
 
-export function MortgageStats({ regionId }: { regionId: string }) {
+export function MortgageStats({ regionId, typeSlug }: { regionId: string; typeSlug: string }) {
   const r = stats.regions[regionId];
   const reg = regions.find((x) => x.id === regionId);
   if (!r || !reg) return null;
   const R = stats.russia;
   const y = yoyOf(r);
-  const cityLinks = (rid: string) => cities.filter((c) => c.regionId === rid).map((c) => [c.name, href(cityPath(c))] as [string, string]);
+  const cityLinks = (rid: string) => cityLinksOf(rid, typeSlug);
   const client = {
     max: MAX, yoyTail: YOY_TAIL.replace(/ /g, NB), ru: { yc: R.ytdCount },
     r: Object.fromEntries(regions.filter((x) => stats.regions[x.id]).map((x) => {

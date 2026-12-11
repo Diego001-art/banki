@@ -26,7 +26,7 @@ export const ratioParts = (deposits: number, debt: number): [string, string, str
   return k >= 1 ? ["Сбережения больше долга по кредитам в" + NB, dec(k, 2), NB + "раза"] : ["Долг по кредитам больше сбережений в" + NB, dec(debt / deposits, 2), NB + "раза"];
 };
 
-export function DepositsStats({ regionId }: { regionId: string }) {
+export function DepositsStats({ regionId, typeSlug }: { regionId: string; typeSlug: string }) {
   const r = dep.regions[regionId];
   const reg = regions.find((x) => x.id === regionId);
   if (!r || !reg) return null;
@@ -41,7 +41,7 @@ export function DepositsStats({ regionId }: { regionId: string }) {
     max: MAX, ru: { dep: R.deposits },
     r: Object.fromEntries(regions.filter((x) => dep.regions[x.id]).map((x) => {
       const s = dep.regions[x.id];
-      return [x.id, { n: x.name, dp: s.deposits, pp: s.depositsPrev, rb: s.depositsRub, ld: loans.regions[x.id]?.debt ?? null, l: cityLinks(x.id) }];
+      return [x.id, { n: x.name, dp: s.deposits, pp: s.depositsPrev, rb: s.depositsRub, ld: loans.regions[x.id]?.debt ?? null, l: cityLinks(x.id, typeSlug) }];
     })),
     c: cityToRegion(),
   };
@@ -60,7 +60,7 @@ export function DepositsStats({ regionId }: { regionId: string }) {
         { id: "sc1", title: "Доля сбережений в рублях", val: pct1(rub), v: rub, max: MAX[0], avg: rubR, avgTxt: pct1(rubR) },
         { id: "sc2", title: "Прирост за год", val: y === null ? "—" : signed(y).replace(/^\+/, ""), v: y ?? 0, max: MAX[1], avg: yR, avgTxt: signed(yR).replace(/^\+/, "") },
       ]}
-      links={cityLinks(regionId)} sources={sources} notes={[dep.notes]} client={client}
+      links={cityLinks(regionId, typeSlug)} sources={sources} notes={[dep.notes]} client={client}
     />
   );
 }
