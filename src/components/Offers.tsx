@@ -23,7 +23,7 @@ export function Offers({ cityId, type, bank = null, title, text, textKey = "offe
       <div className="offers-bar">
         <span id="offCount" className="sr" aria-live="polite" suppressHydrationWarning>{l.count}</span>
         <span className="bank-filter" id="bankFilter" hidden><span id="bankFilterName"></span><button type="button" id="bankFilterX" aria-label="Сбросить фильтр по банку">×</button></span>
-        <span className="sort-label">
+        <span className="sort-label" hidden={!!l.empty}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4.5 13V3M1.8 5.7 4.5 3l2.7 2.7" /><path d="M11.5 3v10M8.8 10.3l2.7 2.7 2.7-2.7" /></svg>
           <span>По популярности</span>
         </span>

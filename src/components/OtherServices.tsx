@@ -5,7 +5,8 @@ const ORDER = ["cash", "card", "mortgage", "auto", "refi", "debit", "deposit", "
 
 /** Плитки «Другие услуги» в конце страницы продукта; разметка и стили — как у блока Tiles. Текущий продукт исключается. */
 export function OtherServices({ currentType }: { currentType: string }) {
-  const items = ORDER.filter((id) => id !== currentType)
+  // Сетка рассчитана на 7 плиток (большая + 6): на страницах вне ORDER лишнюю отбрасываем.
+  const items = ORDER.filter((id) => id !== currentType).slice(0, 7)
     .map((id) => ({ id, ty: types.find((x) => x.id === id) }))
     .filter((x): x is { id: string; ty: NonNullable<typeof x.ty> } => !!x.ty);
   return (
