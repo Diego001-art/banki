@@ -1,7 +1,6 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Calculator } from "@/components/Calculator";
 import { PageHero } from "@/components/Hero";
-import { CatalogData } from "@/components/Sections";
 import { Shell } from "@/components/Shell";
 import { defaultCity } from "@/components/Header";
 import { site } from "@/lib/content";
@@ -30,7 +29,6 @@ export default function CalcPage() {
           </div>
         </section>
       </main>
-      <CatalogData />
     </Shell>
   );
 }
