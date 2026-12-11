@@ -18,7 +18,7 @@ function unique(name: string, values: string[]) {
 unique("регионы.id", regions.map((r) => r.id));
 unique("регионы.slug", regions.map((r) => r.slug));
 unique("города.id", cities.map((c) => c.id));
-unique("города.slug внутри региона", cities.map((c) => c.regionId + "/" + c.slug));
+unique("города.slug", cities.map((c) => c.slug));
 unique("кредиторы.id", lenders.map((l) => l.id));
 unique("кредиторы.slug", lenders.map((l) => l.slug));
 unique("продукты.id", products.map((p) => p.id));
@@ -28,6 +28,12 @@ unique("виды.slug", types.map((t) => t.slug));
 // Корневые адреса, которые не должны совпадать с id городов (старые редиректы /kazan/)
 const reserved = new Set(["kredity", "potrebitelskiy", "ipoteka", "avtokredity", "kreditnye-karty", "debetovye-karty", "vklady", "pod-zalog", "refinansirovanie", "banki", "goroda", "gid", "kalkulyator", "o-proekte", "kontakty", "mikrozaymy", "biznes", "pravovaya-informatsiya", "admin", "img", "js", "vendor"]);
 cities.forEach((c) => { if (reserved.has(c.id)) err(`город ${c.id}: id совпадает с разделом сайта`); });
+// Адреса /<вид>/<город>/: slug города — часть URL; старые /<id города>/ не должны совпадать со slug видов
+const typeSlugs = new Set(types.map((x) => x.slug));
+cities.forEach((c) => {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.slug)) err(`город ${c.id}: slug «${c.slug}» не годится для URL (латиница, цифры, дефис)`);
+  if (typeSlugs.has(c.id) || typeSlugs.has(c.slug)) err(`город ${c.id}: id или slug совпадает со slug вида продукта`);
+});
 
 const regionIds = new Set(regions.map((r) => r.id));
 const districtIds = new Set(districts.map((d) => d.id));
