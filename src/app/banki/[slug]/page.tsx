@@ -32,7 +32,7 @@ export default async function Lender({ params }: P) {
   const verified = lenderBlockers(l).length === 0;
   return (
     <Shell cityName={c.name}>
-      <PageHero crumbs={<Breadcrumbs items={[{ name: "Главная", path: "/" }, { name: "Банки", path: "/banki/" }, { name: l.name, path: "/banki/" + l.slug + "/" }]} />} title={l.name}
+      <PageHero crumbs={<Breadcrumbs items={[{ name: "Главная", path: "/" }, { name: l.name, path: "/banki/" + l.slug + "/" }]} />} title={l.name}
         text={<>Официальный сайт: <a href={l.officialUrl} target="_blank" rel="noopener">{l.domain}</a>. Сайт сравнения не является официальным сайтом банка.</>} />
       <main>
         <Offers cityId={c.id} type={firstType} bank={l.id} title={<>Продукты {l.name}</>} text="Только продукты с проверенными условиями. Наличие в вашем городе уточняйте у банка." />
