@@ -6,6 +6,7 @@ const NAV: [string, string][] = [
   ["cash", "Кредит наличными"], ["card", "Кредитные карты"], ["mortgage", "Ипотека"], ["auto", "Автокредиты"],
   ["refi", "Рефинансирование"], ["debit", "Дебетовые карты"], ["pledge", "Под залог"], ["deposit", "Вклады"],
 ];
+const MORE: [string, string][] = [["/mikrozaymy/", "Микрозаймы"], ["/biznes/", "Услуги для бизнеса"]];
 const typePath = (id: string) => href("/" + types.find((x) => x.id === id)!.slug + "/");
 
 /** Город в шапке до работы скрипта — Москва либо город страницы. */
@@ -22,6 +23,15 @@ export function Header({ cityName }: { cityName: string }) {
             {NAV.map(([id, name]) => (
               <a key={id} href={typePath(id)} data-type={id}>{name}</a>
             ))}
+            <div className="nav-more">
+              <button type="button" className="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="navMore">
+                Ещё
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </button>
+              <ul className="nav-dd" id="navMore">
+                {MORE.map(([path, name]) => (<li key={path}><a href={href(path)}>{name}</a></li>))}
+              </ul>
+            </div>
           </nav>
           <div className="top-act">
             <button type="button" className="city-chip" id="cityBtn" aria-label="Выбрать город">
@@ -39,6 +49,7 @@ export function Header({ cityName }: { cityName: string }) {
           ))}
           <a href={href("/kalkulyator/")} data-anchor="calc">Калькулятор</a>
           <a href={href("/goroda/")} data-anchor="cities">Города</a>
+          {MORE.map(([path, name]) => (<a key={path} href={href(path)}>{name}</a>))}
         </nav>
         <div className="mnav-foot"><button type="button" className="pill pill-soft" id="mCity">Город: <span data-city="name" suppressHydrationWarning>{cityName}</span></button></div>
       </div>
