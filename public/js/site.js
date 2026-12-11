@@ -117,6 +117,86 @@
       a.addEventListener("click", function (e) { e.preventDefault(); target.scrollIntoView({ behavior: smooth }); });
     });
 
+    /* ── Статистика кредитных карт по региону (src/components/CardStats.tsx; числа — data/stats/credit-cards.json) ── */
+    var ccBox = $("#ccStatsBlock"), CC = null, ccRegion = null, ccSeen = false, ccRaf = 0;
+    try { CC = JSON.parse($("#ccStats").textContent); } catch (e) {}
+    if (!CC) ccBox = null;
+    var NB = " ";
+    function ccDec(n) { return n.toFixed(1).replace(".", ","); }
+    function ccFmtCount(k) { return k >= 1000 ? ccDec(k / 1000) + NB + "млн" : Math.round(k) + NB + "тыс."; }
+    function ccFmtPct(p) { return (p > 0 && p < 0.1 ? "менее 0,1" : ccDec(p)) + "%"; }
+    function ccQ(k) { return $('[data-cc="' + k + '"]', ccBox); }
+    function ccShow(f, big, pcts) {
+      // f — доля прогресса 0..1 для чисел и шкал
+      ccQ("big").textContent = ccFmtCount(big * f);
+      ["sc1", "sc2"].forEach(function (k, i) {
+        var sc = ccQ(k);
+        $('[data-cc="v"]', sc).textContent = ccFmtPct(pcts[i] * f);
+        $(".ccs-fill", sc).style.width = (pcts[i] * f) + "%";
+      });
+    }
+    function ccPlay(animate) {
+      if (!ccBox || !ccRegion) return;
+      var r = CC.r[ccRegion];
+      var pcts = [r.c / r.t * 100, r.c > 0 ? r.a / r.c * 100 : 0];
+      if (ccRaf) { cancelAnimationFrame(ccRaf); ccRaf = 0; }
+      var fills = $$(".ccs-fill", ccBox);
+      if (reduce || !animate || !window.requestAnimationFrame) {
+        fills.forEach(function (f) { f.style.transition = "none"; });
+        ccShow(1, r.c, pcts); return;
+      }
+      fills.forEach(function (f) { f.style.transition = "none"; });
+      ccShow(0, r.c, pcts);
+      var dur = 1000, t0 = null;
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        ccShow(p >= 1 ? 1 : e, r.c, pcts);
+        ccRaf = p < 1 ? requestAnimationFrame(step) : 0;
+      }
+      ccRaf = requestAnimationFrame(step);
+    }
+    function ccSetRegion(rid) {
+      var r = CC && CC.r[rid];
+      if (!ccBox || !r || rid === ccRegion) return;
+      ccRegion = rid;
+      ccBox.setAttribute("data-region", rid);
+      ccQ("region").textContent = r.n;
+      var y = r.p > 0 ? (r.c / r.p - 1) * 100 : null, ye = ccQ("yoy");
+      ye.className = "ccs-yoy" + (y === null ? " is-hide" : y >= 0 ? " is-up" : " is-down");
+      ye.textContent = "";
+      if (y !== null) {
+        var ar = document.createElement("span"); ar.className = "ccs-arrow"; ar.setAttribute("aria-hidden", "true"); ar.textContent = y >= 0 ? "▲" : "▼";
+        var tx = document.createElement("span"); tx.setAttribute("data-cc", "yoyt"); tx.textContent = (y >= 0 ? "+" : "−") + ccDec(Math.abs(y)) + "%" + NB + "за" + NB + "год";
+        ye.appendChild(ar); ye.appendChild(document.createTextNode(" ")); ye.appendChild(tx);
+      }
+      ccQ("inru").textContent = ccFmtPct(r.c / r.rc * 100);
+      var ce = ccQ("cities"); ce.textContent = "";
+      if (r.l.length) {
+        ce.appendChild(document.createTextNode("Регион включает города на сайте: "));
+        r.l.forEach(function (x, i) {
+          if (i) ce.appendChild(document.createTextNode(", "));
+          var a = document.createElement("a"); a.href = x[1]; a.textContent = x[0]; ce.appendChild(a);
+        });
+      }
+      ce.hidden = !r.l.length;
+      // отметки «в среднем по России» не зависят от региона; подписи и положение заданы при сборке
+      ccPlay(ccSeen);
+    }
+    if (ccBox) {
+      ccRegion = ccBox.getAttribute("data-region");
+      if (!reduce && "IntersectionObserver" in window) {
+        var r0 = CC.r[ccRegion];
+        $$(".ccs-fill", ccBox).forEach(function (f) { f.style.transition = "none"; });
+        ccShow(0, r0.c, [r0.c / r0.t * 100, r0.c > 0 ? r0.a / r0.c * 100 : 0]);
+        var ccIo = new IntersectionObserver(function (es) {
+          if (!es.some(function (e) { return e.isIntersecting; })) return;
+          ccIo.disconnect(); ccSeen = true; ccPlay(true);
+        }, { threshold: 0.25 });
+        ccIo.observe(ccBox);
+      } else ccSeen = true;
+    }
+
     /* ── Город ── */
     var select = $("#citySelect"), rail = $("#cityList");
     // Яндекс Карты: виджет и ссылка с поиском «банк» вокруг центра города; без центра — как есть
@@ -153,6 +233,7 @@
         $$("a[data-city-map-link]").forEach(function (a) { a.href = mapLink(c.center); });
       }
       if (rail) $$(".ccard", rail).forEach(function (a) { a.classList.toggle("cur", a.getAttribute("data-id") === c.id); });
+      if (ccBox && CC.c[c.id]) ccSetRegion(CC.c[c.id]);
       if (remember) { try { localStorage.setItem("city", c.id); } catch (e) {} }
       shown = CAT ? CAT.pageSize : 10;
       renderOffers(); renderBanks();
