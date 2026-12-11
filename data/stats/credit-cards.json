@@ -1,0 +1,514 @@
+{
+  "title": "Кредитные карты по регионам",
+  "unit": "тыс. шт.",
+  "date": "2026-10-01",
+  "dateLabel": "на 1 октября 2026 года",
+  "prevDate": "2025-10-01",
+  "prevDateLabel": "на 1 октября 2025 года",
+  "activeLabel": "использовались для операций с начала 2026 года",
+  "sources": [
+    {
+      "name": "Банк России. Статистика национальной платежной системы, табл. 6 «Количество расчетных и кредитных карт, эмитированных кредитными организациями и Банком России (в территориальном разрезе)», 2026 г.",
+      "url": "https://cbr.ru/Collection/Collection/File/60994/t6_2026.xlsx"
+    },
+    {
+      "name": "То же, 2025 г. (для сравнения год к году)",
+      "url": "https://cbr.ru/Collection/Collection/File/55939/t6_2025.xlsx"
+    },
+    {
+      "name": "Раздел «Статистика национальной платежной системы» на сайте Банка России",
+      "url": "https://cbr.ru/statistics/nps/psrf/"
+    }
+  ],
+  "russia": {
+    "total": 534783,
+    "credit": 67711,
+    "active": 48194,
+    "credit0": 65428
+  },
+  "regions": {
+    "msk": {
+      "cbrName": "г. Москва",
+      "total": 72631,
+      "credit": 10111,
+      "active": 5019,
+      "credit0": 10312
+    },
+    "vrn": {
+      "cbrName": "Воронежская область",
+      "total": 7198,
+      "credit": 935,
+      "active": 694,
+      "credit0": 883
+    },
+    "spb": {
+      "cbrName": "г. Санкт-Петербург",
+      "total": 24749,
+      "credit": 2981,
+      "active": 2133,
+      "credit0": 2858
+    },
+    "kgd": {
+      "cbrName": "Калининградская область",
+      "total": 4081,
+      "credit": 514,
+      "active": 390,
+      "credit0": 486
+    },
+    "tat": {
+      "cbrName": "Республика Татарстан (Татарстан)",
+      "total": 15114,
+      "credit": 1563,
+      "active": 1166,
+      "credit0": 1514
+    },
+    "nnv": {
+      "cbrName": "Нижегородская область",
+      "total": 10210,
+      "credit": 1303,
+      "active": 975,
+      "credit0": 1236
+    },
+    "sam": {
+      "cbrName": "Самарская область",
+      "total": 11114,
+      "credit": 1451,
+      "active": 1046,
+      "credit0": 1392
+    },
+    "bash": {
+      "cbrName": "Республика Башкортостан",
+      "total": 13695,
+      "credit": 1569,
+      "active": 1230,
+      "credit0": 1514
+    },
+    "perm": {
+      "cbrName": "Пермский край",
+      "total": 9208,
+      "credit": 1292,
+      "active": 977,
+      "credit0": 1254
+    },
+    "sar": {
+      "cbrName": "Саратовская область",
+      "total": 7372,
+      "credit": 961,
+      "active": 719,
+      "credit0": 925
+    },
+    "svr": {
+      "cbrName": "Свердловская область",
+      "total": 16104,
+      "credit": 2071,
+      "active": 1567,
+      "credit0": 1985
+    },
+    "chel": {
+      "cbrName": "Челябинская область",
+      "total": 12042,
+      "credit": 1514,
+      "active": 1158,
+      "credit0": 1451
+    },
+    "tyu": {
+      "cbrName": "Тюменская область (без АО)",
+      "total": 7107,
+      "credit": 975,
+      "active": 756,
+      "credit0": 886
+    },
+    "nsk": {
+      "cbrName": "Новосибирская область",
+      "total": 10930,
+      "credit": 1397,
+      "active": 1025,
+      "credit0": 1352
+    },
+    "krsk": {
+      "cbrName": "Красноярский край",
+      "total": 9868,
+      "credit": 1317,
+      "active": 999,
+      "credit0": 1257
+    },
+    "omsk": {
+      "cbrName": "Омская область",
+      "total": 6857,
+      "credit": 845,
+      "active": 642,
+      "credit0": 821
+    },
+    "irk": {
+      "cbrName": "Иркутская область",
+      "total": 8845,
+      "credit": 1208,
+      "active": 894,
+      "credit0": 1185
+    },
+    "ros": {
+      "cbrName": "Ростовская область",
+      "total": 13387,
+      "credit": 1765,
+      "active": 1330,
+      "credit0": 1674
+    },
+    "krd": {
+      "cbrName": "Краснодарский край",
+      "total": 20382,
+      "credit": 2728,
+      "active": 2120,
+      "credit0": 2556
+    },
+    "vlg": {
+      "cbrName": "Волгоградская область",
+      "total": 7491,
+      "credit": 943,
+      "active": 709,
+      "credit0": 894
+    },
+    "dag": {
+      "cbrName": "Республика Дагестан",
+      "total": 4756,
+      "credit": 443,
+      "active": 378,
+      "credit0": 419
+    },
+    "prim": {
+      "cbrName": "Приморский край",
+      "total": 6335,
+      "credit": 755,
+      "active": 562,
+      "credit0": 723
+    },
+    "khab": {
+      "cbrName": "Хабаровский край",
+      "total": 4791,
+      "credit": 613,
+      "active": 431,
+      "credit0": 601
+    },
+    "adyg": {
+      "cbrName": "Республика Адыгея (Адыгея)",
+      "total": 1268,
+      "credit": 172,
+      "active": 137,
+      "credit0": 161
+    },
+    "alt": {
+      "cbrName": "Алтайский край",
+      "total": 7051,
+      "credit": 992,
+      "active": 725,
+      "credit0": 962
+    },
+    "amur": {
+      "cbrName": "Амурская область",
+      "total": 2831,
+      "credit": 306,
+      "active": 231,
+      "credit0": 298
+    },
+    "arh": {
+      "cbrName": "Архангельская область (без АО)",
+      "total": 3577,
+      "credit": 493,
+      "active": 357,
+      "credit0": 474
+    },
+    "astr": {
+      "cbrName": "Астраханская область",
+      "total": 3117,
+      "credit": 364,
+      "active": 282,
+      "credit0": 353
+    },
+    "belg": {
+      "cbrName": "Белгородская область",
+      "total": 4920,
+      "credit": 647,
+      "active": 461,
+      "credit0": 614
+    },
+    "bryn": {
+      "cbrName": "Брянская область",
+      "total": 3423,
+      "credit": 426,
+      "active": 325,
+      "credit0": 401
+    },
+    "bur": {
+      "cbrName": "Республика Бурятия",
+      "total": 3375,
+      "credit": 391,
+      "active": 318,
+      "credit0": 378
+    },
+    "chr": {
+      "cbrName": "Чеченская Республика",
+      "total": 2878,
+      "credit": 184,
+      "active": 165,
+      "credit0": 182
+    },
+    "chuv": {
+      "cbrName": "Чувашская Республика - Чувашия",
+      "total": 4270,
+      "credit": 489,
+      "active": 383,
+      "credit0": 470
+    },
+    "hmao": {
+      "cbrName": "Ханты-Мансийский автономный округ - Югра (Тюменская область)",
+      "total": 5518,
+      "credit": 742,
+      "active": 579,
+      "credit0": 760
+    },
+    "ivan": {
+      "cbrName": "Ивановская область",
+      "total": 2876,
+      "credit": 363,
+      "active": 266,
+      "credit0": 344
+    },
+    "kalg": {
+      "cbrName": "Калужская область",
+      "total": 3243,
+      "credit": 422,
+      "active": 321,
+      "credit0": 402
+    },
+    "kalm": {
+      "cbrName": "Республика Калмыкия",
+      "total": 867,
+      "credit": 105,
+      "active": 93,
+      "credit0": 99
+    },
+    "karel": {
+      "cbrName": "Республика Карелия",
+      "total": 2021,
+      "credit": 293,
+      "active": 213,
+      "credit0": 283
+    },
+    "kbr": {
+      "cbrName": "Кабардино-Балкарская Республика",
+      "total": 1743,
+      "credit": 201,
+      "active": 169,
+      "credit0": 191
+    },
+    "kem": {
+      "cbrName": "Кемеровская область - Кузбасс",
+      "total": 8754,
+      "credit": 1189,
+      "active": 857,
+      "credit0": 1165
+    },
+    "khak": {
+      "cbrName": "Республика Хакасия",
+      "total": 1716,
+      "credit": 217,
+      "active": 178,
+      "credit0": 203
+    },
+    "kirov": {
+      "cbrName": "Кировская область",
+      "total": 3939,
+      "credit": 508,
+      "active": 377,
+      "credit0": 494
+    },
+    "komi": {
+      "cbrName": "Республика Коми",
+      "total": 2840,
+      "credit": 360,
+      "active": 279,
+      "credit0": 347
+    },
+    "kostr": {
+      "cbrName": "Костромская область",
+      "total": 1936,
+      "credit": 240,
+      "active": 172,
+      "credit0": 227
+    },
+    "kursk": {
+      "cbrName": "Курская область",
+      "total": 3415,
+      "credit": 439,
+      "active": 311,
+      "credit0": 420
+    },
+    "lip": {
+      "cbrName": "Липецкая область",
+      "total": 3391,
+      "credit": 431,
+      "active": 327,
+      "credit0": 406
+    },
+    "mari": {
+      "cbrName": "Республика Марий Эл",
+      "total": 2128,
+      "credit": 270,
+      "active": 204,
+      "credit0": 257
+    },
+    "mord": {
+      "cbrName": "Республика Мордовия",
+      "total": 2307,
+      "credit": 260,
+      "active": 190,
+      "credit0": 246
+    },
+    "murm": {
+      "cbrName": "Мурманская область",
+      "total": 2749,
+      "credit": 367,
+      "active": 266,
+      "credit0": 355
+    },
+    "novg": {
+      "cbrName": "Новгородская область",
+      "total": 1754,
+      "credit": 237,
+      "active": 184,
+      "credit0": 226
+    },
+    "orel": {
+      "cbrName": "Орловская область",
+      "total": 2324,
+      "credit": 298,
+      "active": 225,
+      "credit0": 287
+    },
+    "oren": {
+      "cbrName": "Оренбургская область",
+      "total": 6725,
+      "credit": 798,
+      "active": 597,
+      "credit0": 772
+    },
+    "oset": {
+      "cbrName": "Республика Северная Осетия-Алания",
+      "total": 1846,
+      "credit": 221,
+      "active": 178,
+      "credit0": 211
+    },
+    "penz": {
+      "cbrName": "Пензенская область",
+      "total": 3765,
+      "credit": 487,
+      "active": 345,
+      "credit0": 467
+    },
+    "pskov": {
+      "cbrName": "Псковская область",
+      "total": 1831,
+      "credit": 261,
+      "active": 189,
+      "credit0": 248
+    },
+    "ryaz": {
+      "cbrName": "Рязанская область",
+      "total": 3372,
+      "credit": 425,
+      "active": 316,
+      "credit0": 410
+    },
+    "sakha": {
+      "cbrName": "Республика Саха (Якутия)",
+      "total": 3449,
+      "credit": 413,
+      "active": 322,
+      "credit0": 400
+    },
+    "smol": {
+      "cbrName": "Смоленская область",
+      "total": 2861,
+      "credit": 387,
+      "active": 284,
+      "credit0": 366
+    },
+    "stav": {
+      "cbrName": "Ставропольский край",
+      "total": 7922,
+      "credit": 995,
+      "active": 754,
+      "credit0": 953
+    },
+    "tamb": {
+      "cbrName": "Тамбовская область",
+      "total": 2635,
+      "credit": 345,
+      "active": 252,
+      "credit0": 329
+    },
+    "tom": {
+      "cbrName": "Томская область",
+      "total": 3664,
+      "credit": 464,
+      "active": 354,
+      "credit0": 444
+    },
+    "tula": {
+      "cbrName": "Тульская область",
+      "total": 4778,
+      "credit": 630,
+      "active": 437,
+      "credit0": 602
+    },
+    "tver": {
+      "cbrName": "Тверская область",
+      "total": 3896,
+      "credit": 521,
+      "active": 383,
+      "credit0": 490
+    },
+    "udm": {
+      "cbrName": "Удмуртская Республика",
+      "total": 5147,
+      "credit": 647,
+      "active": 484,
+      "credit0": 623
+    },
+    "uly": {
+      "cbrName": "Ульяновская область",
+      "total": 3734,
+      "credit": 451,
+      "active": 331,
+      "credit0": 433
+    },
+    "vlad": {
+      "cbrName": "Владимирская область",
+      "total": 4143,
+      "credit": 533,
+      "active": 390,
+      "credit0": 509
+    },
+    "vologda": {
+      "cbrName": "Вологодская область",
+      "total": 3892,
+      "credit": 570,
+      "active": 383,
+      "credit0": 554
+    },
+    "yar": {
+      "cbrName": "Ярославская область",
+      "total": 4338,
+      "credit": 549,
+      "active": 395,
+      "credit0": 523
+    },
+    "zab": {
+      "cbrName": "Забайкальский край",
+      "total": 3176,
+      "credit": 394,
+      "active": 315,
+      "credit0": 381
+    }
+  }
+}
