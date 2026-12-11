@@ -1,0 +1,441 @@
+{
+  "title": "Вклады физических лиц по регионам",
+  "units": {
+    "deposits": "млн руб."
+  },
+  "dateLabel": "на 1 ноября 2026 года",
+  "prevDateLabel": "на 1 ноября 2025 года",
+  "notes": "Вклады (депозиты) и другие привлечённые средства физических лиц, включая средства на текущих счетах, без учёта счетов эскроу.",
+  "sources": [
+    {
+      "name": "Банк России. Вклады (депозиты) и другие привлечённые средства физических лиц без учёта счетов эскроу (региональный разрез)",
+      "url": "https://cbr.ru/vfs/statistics/banksector/borrowings/02_27_Dep_ind_excluding_escrow.xlsx"
+    },
+    {
+      "name": "Раздел «Сведения о размещённых и привлечённых средствах» на сайте Банка России",
+      "url": "https://cbr.ru/statistics/bank_sector/sors/"
+    }
+  ],
+  "russia": {
+    "cbrName": "РОССИЙСКАЯ ФЕДЕРАЦИЯ",
+    "deposits": 67235641,
+    "depositsPrev": 61794413,
+    "depositsRub": 64213502
+  },
+  "regions": {
+    "msk": {
+      "cbrName": "г. Москва",
+      "deposits": 21909433,
+      "depositsPrev": 20608396,
+      "depositsRub": 20223130
+    },
+    "vrn": {
+      "cbrName": "Воронежская область",
+      "deposits": 875312,
+      "depositsPrev": 781583,
+      "depositsRub": 854641
+    },
+    "spb": {
+      "cbrName": "г. Санкт-Петербург",
+      "deposits": 5312821,
+      "depositsPrev": 5056633,
+      "depositsRub": 5077781
+    },
+    "kgd": {
+      "cbrName": "Калининградская область",
+      "deposits": 476104,
+      "depositsPrev": 434405,
+      "depositsRub": 460636
+    },
+    "tat": {
+      "cbrName": "Республика Татарстан (Татарстан)",
+      "deposits": 1429140,
+      "depositsPrev": 1282823,
+      "depositsRub": 1394777
+    },
+    "nnv": {
+      "cbrName": "Нижегородская область",
+      "deposits": 1315937,
+      "depositsPrev": 1187781,
+      "depositsRub": 1284408
+    },
+    "sam": {
+      "cbrName": "Самарская область",
+      "deposits": 1308250,
+      "depositsPrev": 1204431,
+      "depositsRub": 1237256
+    },
+    "bash": {
+      "cbrName": "Республика Башкортостан",
+      "deposits": 921876,
+      "depositsPrev": 853236,
+      "depositsRub": 904964
+    },
+    "perm": {
+      "cbrName": "Пермский край",
+      "deposits": 794899,
+      "depositsPrev": 723657,
+      "depositsRub": 772143
+    },
+    "sar": {
+      "cbrName": "Саратовская область",
+      "deposits": 653453,
+      "depositsPrev": 595617,
+      "depositsRub": 641760
+    },
+    "svr": {
+      "cbrName": "Свердловская область",
+      "deposits": 1686248,
+      "depositsPrev": 1518268,
+      "depositsRub": 1646274
+    },
+    "chel": {
+      "cbrName": "Челябинская область",
+      "deposits": 1009364,
+      "depositsPrev": 933240,
+      "depositsRub": 985932
+    },
+    "tyu": {
+      "cbrName": "Тюменская область без данных по Ханты-Мансийскому автономному округу - Югре и Ямало-Ненецкому автономному округу",
+      "deposits": 546074,
+      "depositsPrev": 506475,
+      "depositsRub": 536136
+    },
+    "nsk": {
+      "cbrName": "Новосибирская область",
+      "deposits": 1075203,
+      "depositsPrev": 951009,
+      "depositsRub": 1048119
+    },
+    "krsk": {
+      "cbrName": "Красноярский край",
+      "deposits": 863110,
+      "depositsPrev": 759650,
+      "depositsRub": 848505
+    },
+    "omsk": {
+      "cbrName": "Омская область",
+      "deposits": 510795,
+      "depositsPrev": 460985,
+      "depositsRub": 502536
+    },
+    "irk": {
+      "cbrName": "Иркутская область",
+      "deposits": 665564,
+      "depositsPrev": 589322,
+      "depositsRub": 650574
+    },
+    "ros": {
+      "cbrName": "Ростовская область",
+      "deposits": 1313001,
+      "depositsPrev": 1220388,
+      "depositsRub": 1274786
+    },
+    "krd": {
+      "cbrName": "Краснодарский край",
+      "deposits": 1899336,
+      "depositsPrev": 1800020,
+      "depositsRub": 1859346
+    },
+    "vlg": {
+      "cbrName": "Волгоградская область",
+      "deposits": 610490,
+      "depositsPrev": 564131,
+      "depositsRub": 598464
+    },
+    "dag": {
+      "cbrName": "Республика Дагестан",
+      "deposits": 172694,
+      "depositsPrev": 158172,
+      "depositsRub": 171491
+    },
+    "prim": {
+      "cbrName": "Приморский край",
+      "deposits": 802366,
+      "depositsPrev": 722856,
+      "depositsRub": 780610
+    },
+    "khab": {
+      "cbrName": "Хабаровский край",
+      "deposits": 540543,
+      "depositsPrev": 484230,
+      "depositsRub": 529740
+    },
+    "adyg": {
+      "cbrName": "Республика Адыгея (Адыгея)",
+      "deposits": 60910,
+      "depositsPrev": 58476,
+      "depositsRub": 59898
+    },
+    "alt": {
+      "cbrName": "Алтайский край",
+      "deposits": 482032,
+      "depositsPrev": 442534,
+      "depositsRub": 473763
+    },
+    "amur": {
+      "cbrName": "Амурская область",
+      "deposits": 253478,
+      "depositsPrev": 236815,
+      "depositsRub": 250344
+    },
+    "arh": {
+      "cbrName": "Архангельская область без данных по Ненецкому автономному округу",
+      "deposits": 397419,
+      "depositsPrev": 349529,
+      "depositsRub": 390290
+    },
+    "astr": {
+      "cbrName": "Астраханская область",
+      "deposits": 199761,
+      "depositsPrev": 184310,
+      "depositsRub": 196280
+    },
+    "belg": {
+      "cbrName": "Белгородская область",
+      "deposits": 564310,
+      "depositsPrev": 484621,
+      "depositsRub": 555802
+    },
+    "bryn": {
+      "cbrName": "Брянская область",
+      "deposits": 322585,
+      "depositsPrev": 278124,
+      "depositsRub": 316940
+    },
+    "bur": {
+      "cbrName": "Республика Бурятия",
+      "deposits": 188194,
+      "depositsPrev": 160320,
+      "depositsRub": 185827
+    },
+    "chr": {
+      "cbrName": "Чеченская Республика",
+      "deposits": 38787,
+      "depositsPrev": 35509,
+      "depositsRub": 38626
+    },
+    "chuv": {
+      "cbrName": "Чувашская Республика - Чувашия",
+      "deposits": 373598,
+      "depositsPrev": 331806,
+      "depositsRub": 367378
+    },
+    "hmao": {
+      "cbrName": "в том числе Ханты-Мансийский автономный округ - Югра",
+      "deposits": 866856,
+      "depositsPrev": 793390,
+      "depositsRub": 633389
+    },
+    "ivan": {
+      "cbrName": "Ивановская область",
+      "deposits": 297189,
+      "depositsPrev": 263063,
+      "depositsRub": 290879
+    },
+    "kalg": {
+      "cbrName": "Калужская область",
+      "deposits": 375080,
+      "depositsPrev": 341359,
+      "depositsRub": 367484
+    },
+    "kalm": {
+      "cbrName": "Республика Калмыкия",
+      "deposits": 28879,
+      "depositsPrev": 25748,
+      "depositsRub": 28459
+    },
+    "karel": {
+      "cbrName": "Республика Карелия",
+      "deposits": 205706,
+      "depositsPrev": 186282,
+      "depositsRub": 201965
+    },
+    "kbr": {
+      "cbrName": "Кабардино-Балкарская Республика",
+      "deposits": 75131,
+      "depositsPrev": 70659,
+      "depositsRub": 73765
+    },
+    "kem": {
+      "cbrName": "Кемеровская область - Кузбасс",
+      "deposits": 629484,
+      "depositsPrev": 539950,
+      "depositsRub": 617683
+    },
+    "khak": {
+      "cbrName": "Республика Хакасия",
+      "deposits": 106076,
+      "depositsPrev": 96862,
+      "depositsRub": 102629
+    },
+    "kirov": {
+      "cbrName": "Кировская область",
+      "deposits": 358663,
+      "depositsPrev": 319284,
+      "depositsRub": 353590
+    },
+    "komi": {
+      "cbrName": "Республика Коми",
+      "deposits": 294256,
+      "depositsPrev": 263303,
+      "depositsRub": 287041
+    },
+    "kostr": {
+      "cbrName": "Костромская область",
+      "deposits": 226373,
+      "depositsPrev": 204953,
+      "depositsRub": 221669
+    },
+    "kursk": {
+      "cbrName": "Курская область",
+      "deposits": 346112,
+      "depositsPrev": 327487,
+      "depositsRub": 335633
+    },
+    "lip": {
+      "cbrName": "Липецкая область",
+      "deposits": 338596,
+      "depositsPrev": 305440,
+      "depositsRub": 331180
+    },
+    "mari": {
+      "cbrName": "Республика Марий Эл",
+      "deposits": 173087,
+      "depositsPrev": 156640,
+      "depositsRub": 170984
+    },
+    "mord": {
+      "cbrName": "Республика Мордовия",
+      "deposits": 187194,
+      "depositsPrev": 164373,
+      "depositsRub": 184867
+    },
+    "murm": {
+      "cbrName": "Мурманская область",
+      "deposits": 381809,
+      "depositsPrev": 347711,
+      "depositsRub": 371260
+    },
+    "novg": {
+      "cbrName": "Новгородская область",
+      "deposits": 169477,
+      "depositsPrev": 153876,
+      "depositsRub": 165372
+    },
+    "orel": {
+      "cbrName": "Орловская область",
+      "deposits": 201072,
+      "depositsPrev": 176620,
+      "depositsRub": 198151
+    },
+    "oren": {
+      "cbrName": "Оренбургская область",
+      "deposits": 460320,
+      "depositsPrev": 411074,
+      "depositsRub": 452554
+    },
+    "oset": {
+      "cbrName": "Республика Северная Осетия - Алания",
+      "deposits": 96350,
+      "depositsPrev": 87669,
+      "depositsRub": 95092
+    },
+    "penz": {
+      "cbrName": "Пензенская область",
+      "deposits": 361366,
+      "depositsPrev": 323153,
+      "depositsRub": 356111
+    },
+    "pskov": {
+      "cbrName": "Псковская область",
+      "deposits": 165674,
+      "depositsPrev": 149051,
+      "depositsRub": 162626
+    },
+    "ryaz": {
+      "cbrName": "Рязанская область",
+      "deposits": 392379,
+      "depositsPrev": 355272,
+      "depositsRub": 385312
+    },
+    "sakha": {
+      "cbrName": "Республика Саха (Якутия)",
+      "deposits": 246450,
+      "depositsPrev": 222998,
+      "depositsRub": 242564
+    },
+    "smol": {
+      "cbrName": "Смоленская область",
+      "deposits": 271924,
+      "depositsPrev": 240958,
+      "depositsRub": 266521
+    },
+    "stav": {
+      "cbrName": "Ставропольский край",
+      "deposits": 613306,
+      "depositsPrev": 568748,
+      "depositsRub": 599762
+    },
+    "tamb": {
+      "cbrName": "Тамбовская область",
+      "deposits": 248792,
+      "depositsPrev": 222839,
+      "depositsRub": 245345
+    },
+    "tom": {
+      "cbrName": "Томская область",
+      "deposits": 315074,
+      "depositsPrev": 282899,
+      "depositsRub": 307796
+    },
+    "tula": {
+      "cbrName": "Тульская область",
+      "deposits": 500572,
+      "depositsPrev": 447155,
+      "depositsRub": 491624
+    },
+    "tver": {
+      "cbrName": "Тверская область",
+      "deposits": 402176,
+      "depositsPrev": 360794,
+      "depositsRub": 394458
+    },
+    "udm": {
+      "cbrName": "Удмуртская Республика",
+      "deposits": 435809,
+      "depositsPrev": 381256,
+      "depositsRub": 428213
+    },
+    "uly": {
+      "cbrName": "Ульяновская область",
+      "deposits": 337078,
+      "depositsPrev": 297063,
+      "depositsRub": 331010
+    },
+    "vlad": {
+      "cbrName": "Владимирская область",
+      "deposits": 469124,
+      "depositsPrev": 423191,
+      "depositsRub": 460890
+    },
+    "vologda": {
+      "cbrName": "Вологодская область",
+      "deposits": 407330,
+      "depositsPrev": 367243,
+      "depositsRub": 398167
+    },
+    "yar": {
+      "cbrName": "Ярославская область",
+      "deposits": 502851,
+      "depositsPrev": 456161,
+      "depositsRub": 490094
+    },
+    "zab": {
+      "cbrName": "Забайкальский край",
+      "deposits": 234163,
+      "depositsPrev": 201321,
+      "depositsRub": 231211
+    }
+  }
+}

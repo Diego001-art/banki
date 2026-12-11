@@ -1,0 +1,588 @@
+{
+  "title": "Кредиты физическим лицам по регионам",
+  "units": {
+    "volume": "млн руб.",
+    "debt": "млн руб."
+  },
+  "monthLabel": "в октябре 2026 года",
+  "prevMonthLabel": "в октябре 2025 года",
+  "debtDateLabel": "на 1 ноября 2026 года",
+  "prevDebtDateLabel": "на 1 ноября 2025 года",
+  "notes": "Все кредиты физическим лицам — резидентам (потребительские, автокредиты, ипотека и др.); Банк России не выделяет кредиты наличными отдельно в региональной статистике.",
+  "sources": [
+    {
+      "name": "Банк России. Информация о кредитах, предоставленных физическим лицам — резидентам (региональный разрез), октябрь 2026 г.",
+      "url": "https://cbr.ru/vfs/statistics/BankSector/Loans_to_individuals/01_22_Loans_ind_20261101.xlsx"
+    },
+    {
+      "name": "То же, октябрь 2025 г. (для сравнения год к году)",
+      "url": "https://cbr.ru/vfs/statistics/BankSector/Loans_to_individuals/01_22_Loans_ind_20251101.xlsx"
+    },
+    {
+      "name": "Раздел «Сведения о размещённых и привлечённых средствах» на сайте Банка России",
+      "url": "https://cbr.ru/statistics/bank_sector/sors/"
+    }
+  ],
+  "russia": {
+    "cbrName": "РОССИЙСКАЯ ФЕДЕРАЦИЯ",
+    "monthVolume": 2235211,
+    "debt": 37789908,
+    "overdue": 1801564,
+    "monthVolumePrev": 2219135,
+    "debtPrev": 35657960
+  },
+  "regions": {
+    "msk": {
+      "cbrName": "г. Москва",
+      "monthVolume": 280826,
+      "debt": 4626275,
+      "overdue": 163396,
+      "monthVolumePrev": 284678,
+      "debtPrev": 4370468
+    },
+    "vrn": {
+      "cbrName": "Воронежская область",
+      "monthVolume": 28825,
+      "debt": 474519,
+      "overdue": 23131,
+      "monthVolumePrev": 28954,
+      "debtPrev": 445865
+    },
+    "spb": {
+      "cbrName": "г. Санкт-Петербург",
+      "monthVolume": 116030,
+      "debt": 2025592,
+      "overdue": 68845,
+      "monthVolumePrev": 122128,
+      "debtPrev": 1896175
+    },
+    "kgd": {
+      "cbrName": "Калининградская область",
+      "monthVolume": 18425,
+      "debt": 266426,
+      "overdue": 12154,
+      "monthVolumePrev": 17876,
+      "debtPrev": 244357
+    },
+    "tat": {
+      "cbrName": "Республика Татарстан (Татарстан)",
+      "monthVolume": 64858,
+      "debt": 1253275,
+      "overdue": 44915,
+      "monthVolumePrev": 67991,
+      "debtPrev": 1157094
+    },
+    "nnv": {
+      "cbrName": "Нижегородская область",
+      "monthVolume": 45580,
+      "debt": 662122,
+      "overdue": 25541,
+      "monthVolumePrev": 44411,
+      "debtPrev": 615981
+    },
+    "sam": {
+      "cbrName": "Самарская область",
+      "monthVolume": 44814,
+      "debt": 630477,
+      "overdue": 33705,
+      "monthVolumePrev": 43661,
+      "debtPrev": 605450
+    },
+    "bash": {
+      "cbrName": "Республика Башкортостан",
+      "monthVolume": 58370,
+      "debt": 1136684,
+      "overdue": 57363,
+      "monthVolumePrev": 58900,
+      "debtPrev": 1063006
+    },
+    "perm": {
+      "cbrName": "Пермский край",
+      "monthVolume": 40906,
+      "debt": 666143,
+      "overdue": 30894,
+      "monthVolumePrev": 41515,
+      "debtPrev": 617304
+    },
+    "sar": {
+      "cbrName": "Саратовская область",
+      "monthVolume": 28338,
+      "debt": 402245,
+      "overdue": 22809,
+      "monthVolumePrev": 26700,
+      "debtPrev": 385781
+    },
+    "svr": {
+      "cbrName": "Свердловская область",
+      "monthVolume": 70905,
+      "debt": 1184106,
+      "overdue": 50748,
+      "monthVolumePrev": 72535,
+      "debtPrev": 1117833
+    },
+    "chel": {
+      "cbrName": "Челябинская область",
+      "monthVolume": 50120,
+      "debt": 783799,
+      "overdue": 39383,
+      "monthVolumePrev": 49529,
+      "debtPrev": 736489
+    },
+    "tyu": {
+      "cbrName": "Тюменская область без данных по Ханты-Мансийскому автономному округу - Югре и Ямало-Ненецкому автономному округу",
+      "monthVolume": 32731,
+      "debt": 601630,
+      "overdue": 27398,
+      "monthVolumePrev": 33955,
+      "debtPrev": 563007
+    },
+    "nsk": {
+      "cbrName": "Новосибирская область",
+      "monthVolume": 47221,
+      "debt": 817206,
+      "overdue": 39901,
+      "monthVolumePrev": 46709,
+      "debtPrev": 789292
+    },
+    "krsk": {
+      "cbrName": "Красноярский край",
+      "monthVolume": 45450,
+      "debt": 738782,
+      "overdue": 43859,
+      "monthVolumePrev": 42699,
+      "debtPrev": 716951
+    },
+    "omsk": {
+      "cbrName": "Омская область",
+      "monthVolume": 26941,
+      "debt": 402055,
+      "overdue": 22351,
+      "monthVolumePrev": 25249,
+      "debtPrev": 380312
+    },
+    "irk": {
+      "cbrName": "Иркутская область",
+      "monthVolume": 36832,
+      "debt": 589170,
+      "overdue": 33729,
+      "monthVolumePrev": 34966,
+      "debtPrev": 572607
+    },
+    "ros": {
+      "cbrName": "Ростовская область",
+      "monthVolume": 56423,
+      "debt": 968978,
+      "overdue": 51461,
+      "monthVolumePrev": 57069,
+      "debtPrev": 889344
+    },
+    "krd": {
+      "cbrName": "Краснодарский край",
+      "monthVolume": 90211,
+      "debt": 1680926,
+      "overdue": 108627,
+      "monthVolumePrev": 91344,
+      "debtPrev": 1584377
+    },
+    "vlg": {
+      "cbrName": "Волгоградская область",
+      "monthVolume": 27671,
+      "debt": 427644,
+      "overdue": 22769,
+      "monthVolumePrev": 27763,
+      "debtPrev": 407544
+    },
+    "dag": {
+      "cbrName": "Республика Дагестан",
+      "monthVolume": 10606,
+      "debt": 194199,
+      "overdue": 27781,
+      "monthVolumePrev": 11254,
+      "debtPrev": 197840
+    },
+    "prim": {
+      "cbrName": "Приморский край",
+      "monthVolume": 31306,
+      "debt": 578608,
+      "overdue": 23362,
+      "monthVolumePrev": 28077,
+      "debtPrev": 547970
+    },
+    "khab": {
+      "cbrName": "Хабаровский край",
+      "monthVolume": 21883,
+      "debt": 381767,
+      "overdue": 14940,
+      "monthVolumePrev": 20350,
+      "debtPrev": 365229
+    },
+    "adyg": {
+      "cbrName": "Республика Адыгея (Адыгея)",
+      "monthVolume": 6009,
+      "debt": 115855,
+      "overdue": 7914,
+      "monthVolumePrev": 5840,
+      "debtPrev": 105249
+    },
+    "alt": {
+      "cbrName": "Алтайский край",
+      "monthVolume": 26933,
+      "debt": 417349,
+      "overdue": 24352,
+      "monthVolumePrev": 25340,
+      "debtPrev": 403720
+    },
+    "amur": {
+      "cbrName": "Амурская область",
+      "monthVolume": 12238,
+      "debt": 227660,
+      "overdue": 9543,
+      "monthVolumePrev": 11355,
+      "debtPrev": 217387
+    },
+    "arh": {
+      "cbrName": "Архангельская область без данных по Ненецкому автономному округу",
+      "monthVolume": 17615,
+      "debt": 278581,
+      "overdue": 10780,
+      "monthVolumePrev": 15966,
+      "debtPrev": 258856
+    },
+    "astr": {
+      "cbrName": "Астраханская область",
+      "monthVolume": 12658,
+      "debt": 237340,
+      "overdue": 12186,
+      "monthVolumePrev": 12633,
+      "debtPrev": 216198
+    },
+    "belg": {
+      "cbrName": "Белгородская область",
+      "monthVolume": 19365,
+      "debt": 308209,
+      "overdue": 12432,
+      "monthVolumePrev": 19380,
+      "debtPrev": 284336
+    },
+    "bryn": {
+      "cbrName": "Брянская область",
+      "monthVolume": 13275,
+      "debt": 199461,
+      "overdue": 8915,
+      "monthVolumePrev": 12948,
+      "debtPrev": 186083
+    },
+    "bur": {
+      "cbrName": "Республика Бурятия",
+      "monthVolume": 15350,
+      "debt": 274948,
+      "overdue": 10092,
+      "monthVolumePrev": 14627,
+      "debtPrev": 243690
+    },
+    "chr": {
+      "cbrName": "Чеченская Республика",
+      "monthVolume": 4606,
+      "debt": 76310,
+      "overdue": 12842,
+      "monthVolumePrev": 4342,
+      "debtPrev": 82584
+    },
+    "chuv": {
+      "cbrName": "Чувашская Республика - Чувашия",
+      "monthVolume": 16556,
+      "debt": 279645,
+      "overdue": 9654,
+      "monthVolumePrev": 17125,
+      "debtPrev": 257646
+    },
+    "hmao": {
+      "cbrName": "в том числе Ханты-Мансийский автономный округ - Югра",
+      "monthVolume": 32946,
+      "debt": 694167,
+      "overdue": 32961,
+      "monthVolumePrev": 34572,
+      "debtPrev": 672142
+    },
+    "ivan": {
+      "cbrName": "Ивановская область",
+      "monthVolume": 10611,
+      "debt": 149453,
+      "overdue": 8139,
+      "monthVolumePrev": 10357,
+      "debtPrev": 141838
+    },
+    "kalg": {
+      "cbrName": "Калужская область",
+      "monthVolume": 14946,
+      "debt": 253726,
+      "overdue": 12601,
+      "monthVolumePrev": 14803,
+      "debtPrev": 242074
+    },
+    "kalm": {
+      "cbrName": "Республика Калмыкия",
+      "monthVolume": 4871,
+      "debt": 100319,
+      "overdue": 4993,
+      "monthVolumePrev": 5242,
+      "debtPrev": 90630
+    },
+    "karel": {
+      "cbrName": "Республика Карелия",
+      "monthVolume": 9150,
+      "debt": 135073,
+      "overdue": 6580,
+      "monthVolumePrev": 8504,
+      "debtPrev": 129134
+    },
+    "kbr": {
+      "cbrName": "Кабардино-Балкарская Республика",
+      "monthVolume": 5779,
+      "debt": 99844,
+      "overdue": 8433,
+      "monthVolumePrev": 5464,
+      "debtPrev": 96215
+    },
+    "kem": {
+      "cbrName": "Кемеровская область - Кузбасс",
+      "monthVolume": 33994,
+      "debt": 515277,
+      "overdue": 35053,
+      "monthVolumePrev": 32651,
+      "debtPrev": 507475
+    },
+    "khak": {
+      "cbrName": "Республика Хакасия",
+      "monthVolume": 7817,
+      "debt": 125866,
+      "overdue": 7293,
+      "monthVolumePrev": 7016,
+      "debtPrev": 118852
+    },
+    "kirov": {
+      "cbrName": "Кировская область",
+      "monthVolume": 15886,
+      "debt": 252576,
+      "overdue": 11132,
+      "monthVolumePrev": 15463,
+      "debtPrev": 232854
+    },
+    "komi": {
+      "cbrName": "Республика Коми",
+      "monthVolume": 12039,
+      "debt": 185437,
+      "overdue": 9386,
+      "monthVolumePrev": 11203,
+      "debtPrev": 180765
+    },
+    "kostr": {
+      "cbrName": "Костромская область",
+      "monthVolume": 7299,
+      "debt": 114227,
+      "overdue": 5231,
+      "monthVolumePrev": 6837,
+      "debtPrev": 107206
+    },
+    "kursk": {
+      "cbrName": "Курская область",
+      "monthVolume": 13080,
+      "debt": 210868,
+      "overdue": 8060,
+      "monthVolumePrev": 13449,
+      "debtPrev": 193484
+    },
+    "lip": {
+      "cbrName": "Липецкая область",
+      "monthVolume": 13612,
+      "debt": 201474,
+      "overdue": 10802,
+      "monthVolumePrev": 13852,
+      "debtPrev": 190511
+    },
+    "mari": {
+      "cbrName": "Республика Марий Эл",
+      "monthVolume": 8197,
+      "debt": 128135,
+      "overdue": 5096,
+      "monthVolumePrev": 8322,
+      "debtPrev": 115934
+    },
+    "mord": {
+      "cbrName": "Республика Мордовия",
+      "monthVolume": 8416,
+      "debt": 134869,
+      "overdue": 6051,
+      "monthVolumePrev": 8711,
+      "debtPrev": 125783
+    },
+    "murm": {
+      "cbrName": "Мурманская область",
+      "monthVolume": 13835,
+      "debt": 194554,
+      "overdue": 9077,
+      "monthVolumePrev": 12755,
+      "debtPrev": 189078
+    },
+    "novg": {
+      "cbrName": "Новгородская область",
+      "monthVolume": 7461,
+      "debt": 109378,
+      "overdue": 5850,
+      "monthVolumePrev": 7014,
+      "debtPrev": 102820
+    },
+    "orel": {
+      "cbrName": "Орловская область",
+      "monthVolume": 8864,
+      "debt": 134338,
+      "overdue": 7072,
+      "monthVolumePrev": 8228,
+      "debtPrev": 128265
+    },
+    "oren": {
+      "cbrName": "Оренбургская область",
+      "monthVolume": 26506,
+      "debt": 448345,
+      "overdue": 23764,
+      "monthVolumePrev": 26591,
+      "debtPrev": 420018
+    },
+    "oset": {
+      "cbrName": "Республика Северная Осетия - Алания",
+      "monthVolume": 6565,
+      "debt": 115848,
+      "overdue": 12256,
+      "monthVolumePrev": 6235,
+      "debtPrev": 113286
+    },
+    "penz": {
+      "cbrName": "Пензенская область",
+      "monthVolume": 14490,
+      "debt": 247923,
+      "overdue": 10385,
+      "monthVolumePrev": 14312,
+      "debtPrev": 236551
+    },
+    "pskov": {
+      "cbrName": "Псковская область",
+      "monthVolume": 7381,
+      "debt": 106199,
+      "overdue": 5828,
+      "monthVolumePrev": 7081,
+      "debtPrev": 100179
+    },
+    "ryaz": {
+      "cbrName": "Рязанская область",
+      "monthVolume": 14344,
+      "debt": 247184,
+      "overdue": 11333,
+      "monthVolumePrev": 14242,
+      "debtPrev": 229866
+    },
+    "sakha": {
+      "cbrName": "Республика Саха (Якутия)",
+      "monthVolume": 17613,
+      "debt": 437265,
+      "overdue": 16429,
+      "monthVolumePrev": 16614,
+      "debtPrev": 415383
+    },
+    "smol": {
+      "cbrName": "Смоленская область",
+      "monthVolume": 11406,
+      "debt": 162263,
+      "overdue": 8449,
+      "monthVolumePrev": 10931,
+      "debtPrev": 155125
+    },
+    "stav": {
+      "cbrName": "Ставропольский край",
+      "monthVolume": 31496,
+      "debt": 559431,
+      "overdue": 33820,
+      "monthVolumePrev": 31890,
+      "debtPrev": 524962
+    },
+    "tamb": {
+      "cbrName": "Тамбовская область",
+      "monthVolume": 10107,
+      "debt": 156785,
+      "overdue": 9198,
+      "monthVolumePrev": 9669,
+      "debtPrev": 148723
+    },
+    "tom": {
+      "cbrName": "Томская область",
+      "monthVolume": 15317,
+      "debt": 237109,
+      "overdue": 12387,
+      "monthVolumePrev": 14736,
+      "debtPrev": 227049
+    },
+    "tula": {
+      "cbrName": "Тульская область",
+      "monthVolume": 20173,
+      "debt": 348317,
+      "overdue": 16734,
+      "monthVolumePrev": 20259,
+      "debtPrev": 324076
+    },
+    "tver": {
+      "cbrName": "Тверская область",
+      "monthVolume": 16469,
+      "debt": 259673,
+      "overdue": 12690,
+      "monthVolumePrev": 15597,
+      "debtPrev": 247924
+    },
+    "udm": {
+      "cbrName": "Удмуртская Республика",
+      "monthVolume": 23785,
+      "debt": 455937,
+      "overdue": 16788,
+      "monthVolumePrev": 24442,
+      "debtPrev": 416437
+    },
+    "uly": {
+      "cbrName": "Ульяновская область",
+      "monthVolume": 14677,
+      "debt": 233300,
+      "overdue": 10428,
+      "monthVolumePrev": 14467,
+      "debtPrev": 221125
+    },
+    "vlad": {
+      "cbrName": "Владимирская область",
+      "monthVolume": 16855,
+      "debt": 243439,
+      "overdue": 12656,
+      "monthVolumePrev": 16246,
+      "debtPrev": 231141
+    },
+    "vologda": {
+      "cbrName": "Вологодская область",
+      "monthVolume": 16637,
+      "debt": 248009,
+      "overdue": 11733,
+      "monthVolumePrev": 15429,
+      "debtPrev": 230581
+    },
+    "yar": {
+      "cbrName": "Ярославская область",
+      "monthVolume": 16108,
+      "debt": 237617,
+      "overdue": 11790,
+      "monthVolumePrev": 15493,
+      "debtPrev": 226218
+    },
+    "zab": {
+      "cbrName": "Забайкальский край",
+      "monthVolume": 15448,
+      "debt": 264026,
+      "overdue": 11815,
+      "monthVolumePrev": 13936,
+      "debtPrev": 242277
+    }
+  }
+}

@@ -1,0 +1,514 @@
+{
+  "title": "Дебетовые (расчётные) карты по регионам",
+  "unit": "тыс. шт.",
+  "dateLabel": "на 1 октября 2026 года",
+  "prevDateLabel": "на 1 октября 2025 года",
+  "activeLabel": "использовались для операций с начала 2026 года",
+  "notes": "Расчётные (дебетовые) карты, эмитированные кредитными организациями и Банком России, по данным в территориальном разрезе. Тыс. шт. округлены.",
+  "sources": [
+    {
+      "name": "Банк России. Статистика национальной платежной системы, табл. 6 «Количество расчетных и кредитных карт, эмитированных кредитными организациями и Банком России (в территориальном разрезе)», 2026 г.",
+      "url": "https://cbr.ru/Collection/Collection/File/60994/t6_2026.xlsx"
+    },
+    {
+      "name": "То же, 2025 г. (для сравнения год к году)",
+      "url": "https://cbr.ru/Collection/Collection/File/55939/t6_2025.xlsx"
+    },
+    {
+      "name": "Раздел «Статистика национальной платежной системы» на сайте Банка России",
+      "url": "https://cbr.ru/statistics/nps/psrf/"
+    }
+  ],
+  "russia": {
+    "cbrName": "Всего по РФ",
+    "total": 534783,
+    "debit": 467071,
+    "active": 309591,
+    "debit0": 469655
+  },
+  "regions": {
+    "msk": {
+      "cbrName": "г. Москва",
+      "total": 72631,
+      "debit": 62521,
+      "active": 35754,
+      "debit0": 58898
+    },
+    "vrn": {
+      "cbrName": "Воронежская область",
+      "total": 7198,
+      "debit": 6262,
+      "active": 4279,
+      "debit0": 6273
+    },
+    "spb": {
+      "cbrName": "г. Санкт-Петербург",
+      "total": 24749,
+      "debit": 21767,
+      "active": 14205,
+      "debit0": 22052
+    },
+    "kgd": {
+      "cbrName": "Калининградская область",
+      "total": 4081,
+      "debit": 3567,
+      "active": 2395,
+      "debit0": 3571
+    },
+    "tat": {
+      "cbrName": "Республика Татарстан (Татарстан)",
+      "total": 15114,
+      "debit": 13551,
+      "active": 10785,
+      "debit0": 13497
+    },
+    "nnv": {
+      "cbrName": "Нижегородская область",
+      "total": 10210,
+      "debit": 8906,
+      "active": 6232,
+      "debit0": 8852
+    },
+    "sam": {
+      "cbrName": "Самарская область",
+      "total": 11114,
+      "debit": 9663,
+      "active": 6349,
+      "debit0": 9909
+    },
+    "bash": {
+      "cbrName": "Республика Башкортостан",
+      "total": 13695,
+      "debit": 12125,
+      "active": 8121,
+      "debit0": 12004
+    },
+    "perm": {
+      "cbrName": "Пермский край",
+      "total": 9208,
+      "debit": 7917,
+      "active": 5363,
+      "debit0": 8075
+    },
+    "sar": {
+      "cbrName": "Саратовская область",
+      "total": 7372,
+      "debit": 6411,
+      "active": 4292,
+      "debit0": 6389
+    },
+    "svr": {
+      "cbrName": "Свердловская область",
+      "total": 16104,
+      "debit": 14033,
+      "active": 9349,
+      "debit0": 14318
+    },
+    "chel": {
+      "cbrName": "Челябинская область",
+      "total": 12042,
+      "debit": 10528,
+      "active": 6990,
+      "debit0": 10533
+    },
+    "tyu": {
+      "cbrName": "Тюменская область (без АО)",
+      "total": 7107,
+      "debit": 6132,
+      "active": 4120,
+      "debit0": 6046
+    },
+    "nsk": {
+      "cbrName": "Новосибирская область",
+      "total": 10930,
+      "debit": 9534,
+      "active": 6129,
+      "debit0": 16621
+    },
+    "krsk": {
+      "cbrName": "Красноярский край",
+      "total": 9868,
+      "debit": 8551,
+      "active": 5677,
+      "debit0": 8548
+    },
+    "omsk": {
+      "cbrName": "Омская область",
+      "total": 6857,
+      "debit": 6012,
+      "active": 3907,
+      "debit0": 5980
+    },
+    "irk": {
+      "cbrName": "Иркутская область",
+      "total": 8845,
+      "debit": 7637,
+      "active": 5023,
+      "debit0": 7792
+    },
+    "ros": {
+      "cbrName": "Ростовская область",
+      "total": 13387,
+      "debit": 11622,
+      "active": 7751,
+      "debit0": 11381
+    },
+    "krd": {
+      "cbrName": "Краснодарский край",
+      "total": 20382,
+      "debit": 17654,
+      "active": 11996,
+      "debit0": 16962
+    },
+    "vlg": {
+      "cbrName": "Волгоградская область",
+      "total": 7491,
+      "debit": 6548,
+      "active": 4334,
+      "debit0": 6604
+    },
+    "dag": {
+      "cbrName": "Республика Дагестан",
+      "total": 4756,
+      "debit": 4313,
+      "active": 3020,
+      "debit0": 4073
+    },
+    "prim": {
+      "cbrName": "Приморский край",
+      "total": 6335,
+      "debit": 5581,
+      "active": 3754,
+      "debit0": 5504
+    },
+    "khab": {
+      "cbrName": "Хабаровский край",
+      "total": 4791,
+      "debit": 4178,
+      "active": 2749,
+      "debit0": 4160
+    },
+    "adyg": {
+      "cbrName": "Республика Адыгея (Адыгея)",
+      "total": 1268,
+      "debit": 1096,
+      "active": 744,
+      "debit0": 1073
+    },
+    "alt": {
+      "cbrName": "Алтайский край",
+      "total": 7051,
+      "debit": 6059,
+      "active": 3944,
+      "debit0": 6088
+    },
+    "amur": {
+      "cbrName": "Амурская область",
+      "total": 2831,
+      "debit": 2525,
+      "active": 1604,
+      "debit0": 2501
+    },
+    "arh": {
+      "cbrName": "Архангельская область (без АО)",
+      "total": 3577,
+      "debit": 3084,
+      "active": 2147,
+      "debit0": 3188
+    },
+    "astr": {
+      "cbrName": "Астраханская область",
+      "total": 3117,
+      "debit": 2753,
+      "active": 1810,
+      "debit0": 2729
+    },
+    "belg": {
+      "cbrName": "Белгородская область",
+      "total": 4920,
+      "debit": 4273,
+      "active": 2999,
+      "debit0": 4337
+    },
+    "bryn": {
+      "cbrName": "Брянская область",
+      "total": 3423,
+      "debit": 2998,
+      "active": 2130,
+      "debit0": 2982
+    },
+    "bur": {
+      "cbrName": "Республика Бурятия",
+      "total": 3375,
+      "debit": 2984,
+      "active": 1889,
+      "debit0": 3038
+    },
+    "chr": {
+      "cbrName": "Чеченская Республика",
+      "total": 2878,
+      "debit": 2694,
+      "active": 1712,
+      "debit0": 2570
+    },
+    "chuv": {
+      "cbrName": "Чувашская Республика - Чувашия",
+      "total": 4270,
+      "debit": 3781,
+      "active": 2606,
+      "debit0": 3825
+    },
+    "hmao": {
+      "cbrName": "Ханты-Мансийский автономный округ - Югра (Тюменская область)",
+      "total": 5518,
+      "debit": 4776,
+      "active": 3422,
+      "debit0": 5072
+    },
+    "ivan": {
+      "cbrName": "Ивановская область",
+      "total": 2876,
+      "debit": 2513,
+      "active": 1766,
+      "debit0": 2513
+    },
+    "kalg": {
+      "cbrName": "Калужская область",
+      "total": 3243,
+      "debit": 2821,
+      "active": 1988,
+      "debit0": 2881
+    },
+    "kalm": {
+      "cbrName": "Республика Калмыкия",
+      "total": 867,
+      "debit": 762,
+      "active": 552,
+      "debit0": 742
+    },
+    "karel": {
+      "cbrName": "Республика Карелия",
+      "total": 2021,
+      "debit": 1729,
+      "active": 1190,
+      "debit0": 1794
+    },
+    "kbr": {
+      "cbrName": "Кабардино-Балкарская Республика",
+      "total": 1743,
+      "debit": 1542,
+      "active": 1032,
+      "debit0": 1483
+    },
+    "kem": {
+      "cbrName": "Кемеровская область - Кузбасс",
+      "total": 8754,
+      "debit": 7566,
+      "active": 4881,
+      "debit0": 7850
+    },
+    "khak": {
+      "cbrName": "Республика Хакасия",
+      "total": 1716,
+      "debit": 1499,
+      "active": 983,
+      "debit0": 1451
+    },
+    "kirov": {
+      "cbrName": "Кировская область",
+      "total": 3939,
+      "debit": 3431,
+      "active": 2380,
+      "debit0": 3507
+    },
+    "komi": {
+      "cbrName": "Республика Коми",
+      "total": 2840,
+      "debit": 2480,
+      "active": 1715,
+      "debit0": 2573
+    },
+    "kostr": {
+      "cbrName": "Костромская область",
+      "total": 1936,
+      "debit": 1696,
+      "active": 1220,
+      "debit0": 1682
+    },
+    "kursk": {
+      "cbrName": "Курская область",
+      "total": 3415,
+      "debit": 2976,
+      "active": 2059,
+      "debit0": 3054
+    },
+    "lip": {
+      "cbrName": "Липецкая область",
+      "total": 3391,
+      "debit": 2960,
+      "active": 2072,
+      "debit0": 2962
+    },
+    "mari": {
+      "cbrName": "Республика Марий Эл",
+      "total": 2128,
+      "debit": 1858,
+      "active": 1318,
+      "debit0": 1881
+    },
+    "mord": {
+      "cbrName": "Республика Мордовия",
+      "total": 2307,
+      "debit": 2047,
+      "active": 1366,
+      "debit0": 2082
+    },
+    "murm": {
+      "cbrName": "Мурманская область",
+      "total": 2749,
+      "debit": 2382,
+      "active": 1631,
+      "debit0": 2477
+    },
+    "novg": {
+      "cbrName": "Новгородская область",
+      "total": 1754,
+      "debit": 1516,
+      "active": 1065,
+      "debit0": 1576
+    },
+    "orel": {
+      "cbrName": "Орловская область",
+      "total": 2324,
+      "debit": 2026,
+      "active": 1384,
+      "debit0": 2069
+    },
+    "oren": {
+      "cbrName": "Оренбургская область",
+      "total": 6725,
+      "debit": 5926,
+      "active": 3786,
+      "debit0": 5989
+    },
+    "oset": {
+      "cbrName": "Республика Северная Осетия-Алания",
+      "total": 1846,
+      "debit": 1625,
+      "active": 1050,
+      "debit0": 1571
+    },
+    "penz": {
+      "cbrName": "Пензенская область",
+      "total": 3765,
+      "debit": 3278,
+      "active": 2225,
+      "debit0": 3326
+    },
+    "pskov": {
+      "cbrName": "Псковская область",
+      "total": 1831,
+      "debit": 1570,
+      "active": 1095,
+      "debit0": 1624
+    },
+    "ryaz": {
+      "cbrName": "Рязанская область",
+      "total": 3372,
+      "debit": 2947,
+      "active": 2062,
+      "debit0": 2976
+    },
+    "sakha": {
+      "cbrName": "Республика Саха (Якутия)",
+      "total": 3449,
+      "debit": 3037,
+      "active": 2044,
+      "debit0": 2971
+    },
+    "smol": {
+      "cbrName": "Смоленская область",
+      "total": 2861,
+      "debit": 2473,
+      "active": 1734,
+      "debit0": 2522
+    },
+    "stav": {
+      "cbrName": "Ставропольский край",
+      "total": 7922,
+      "debit": 6927,
+      "active": 4741,
+      "debit0": 6728
+    },
+    "tamb": {
+      "cbrName": "Тамбовская область",
+      "total": 2635,
+      "debit": 2290,
+      "active": 1609,
+      "debit0": 2312
+    },
+    "tom": {
+      "cbrName": "Томская область",
+      "total": 3664,
+      "debit": 3200,
+      "active": 2144,
+      "debit0": 3185
+    },
+    "tula": {
+      "cbrName": "Тульская область",
+      "total": 4778,
+      "debit": 4148,
+      "active": 2819,
+      "debit0": 4278
+    },
+    "tver": {
+      "cbrName": "Тверская область",
+      "total": 3896,
+      "debit": 3375,
+      "active": 2344,
+      "debit0": 3425
+    },
+    "udm": {
+      "cbrName": "Удмуртская Республика",
+      "total": 5147,
+      "debit": 4500,
+      "active": 3105,
+      "debit0": 4607
+    },
+    "uly": {
+      "cbrName": "Ульяновская область",
+      "total": 3734,
+      "debit": 3283,
+      "active": 2188,
+      "debit0": 3327
+    },
+    "vlad": {
+      "cbrName": "Владимирская область",
+      "total": 4143,
+      "debit": 3609,
+      "active": 2514,
+      "debit0": 3726
+    },
+    "vologda": {
+      "cbrName": "Вологодская область",
+      "total": 3892,
+      "debit": 3322,
+      "active": 2308,
+      "debit0": 3440
+    },
+    "yar": {
+      "cbrName": "Ярославская область",
+      "total": 4338,
+      "debit": 3789,
+      "active": 2597,
+      "debit0": 3782
+    },
+    "zab": {
+      "cbrName": "Забайкальский край",
+      "total": 3176,
+      "debit": 2782,
+      "active": 1850,
+      "debit0": 2782
+    }
+  }
+}
