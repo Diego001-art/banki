@@ -334,11 +334,9 @@ a.bt{text-decoration:none;color:inherit}
   .oc-logo.mono b{font-size:17px}
 }
 
-/* Ипотека: баннер со стройкой над списком банков — медленный наезд камеры и мягкий блик */
-.mort-banner{position:relative;height:clamp(170px,22vw,320px);margin:0 0 20px;border-radius:var(--r,20px);overflow:hidden;background:#f3f1ee;isolation:isolate}
-.mort-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform-origin:55% 45%;animation:mortZoom 22s ease-in-out infinite alternate}
-.mort-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;animation:mortGlint 9s ease-in-out infinite;pointer-events:none}
-@keyframes mortZoom{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(-1.2%,-.8%,0)}}
-@keyframes mortGlint{0%,55%{background-position:150% 0}100%{background-position:-50% 0}}
-@media (max-width:760px){.mort-banner{height:150px;margin-bottom:14px;border-radius:16px}}
-@media (prefers-reduced-motion:reduce){.mort-banner img,.mort-banner::after{animation:none}}
+/* Ипотека: баннер-таймлапс над списком банков — дом растёт этаж за этажом (16 кадров в одной ленте WebP) */
+.mort-banner{position:relative;display:flex;justify-content:center;height:clamp(170px,24vw,340px);margin:0 0 20px;border-radius:var(--r,20px);overflow:hidden;background:rgb(240,233,229)}
+.mort-anim{display:block;height:100%;aspect-ratio:16/9;max-width:100%;background-repeat:no-repeat;background-size:100% 1600%;background-position:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);animation:mortBuild 6.5s step-end infinite}
+@keyframes mortBuild{0.00%{background-position:50% 0.0000%} 4.62%{background-position:50% 6.6667%} 9.23%{background-position:50% 13.3333%} 13.85%{background-position:50% 20.0000%} 18.46%{background-position:50% 26.6667%} 23.08%{background-position:50% 33.3333%} 27.69%{background-position:50% 40.0000%} 32.31%{background-position:50% 46.6667%} 36.92%{background-position:50% 53.3333%} 41.54%{background-position:50% 60.0000%} 46.15%{background-position:50% 66.6667%} 50.77%{background-position:50% 73.3333%} 55.38%{background-position:50% 80.0000%} 60.00%{background-position:50% 86.6667%} 64.62%{background-position:50% 93.3333%} 69.23%{background-position:50% 100.0000%} 100%{background-position:50% 100%}}
+@media (max-width:760px){.mort-banner{height:auto;margin-bottom:14px;border-radius:16px}.mort-anim{width:100%;height:auto;-webkit-mask-image:none;mask-image:none}}
+@media (prefers-reduced-motion:reduce){.mort-anim{animation:none;background-position:50% 100%}}
