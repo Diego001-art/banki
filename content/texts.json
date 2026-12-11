@@ -28,6 +28,8 @@
   "tiles.debit.t": "Дебетовые карты",
   "tiles.debit.s": "Кешбэк и процент на остаток",
   "tiles.debit.img": "img/tile-debit.webp",
+  "tiles.deposit.t": "Вклады",
+  "tiles.deposit.s": "Ставка, срок и капитализация",
   "tiles.pledge.t": "Кредит под залог",
   "tiles.pledge.s": "Квартиры или авто",
   "tiles.pledge.img": "img/tile-pledge.webp",
