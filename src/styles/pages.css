@@ -425,3 +425,12 @@ a.bt{text-decoration:none;color:inherit}
 @media (max-width:1080px){.deck .bcard.doc-sheet{left:22%}}
 @media (max-width:760px){.deck .bcard.doc-sheet{left:16%;border-radius:6px}}
 @media (max-width:400px){.deck .bcard.doc-sheet{left:12%}}
+
+/* ── Автокредиты: шоурум из автомобилей (CarDeck). Без подложки; мягкая эллиптическая тень на полу. */
+.deck-cars .stage{cursor:default}
+.deck-cars .bcard.car-slide{left:6%;top:auto;bottom:4%;width:88%;aspect-ratio:auto;overflow:visible;border-radius:0;background:none;box-shadow:none;transform:translateX(var(--drag)) var(--pos);padding-bottom:3%}
+.deck-cars .bcard.car-slide::after{display:none}
+.deck-cars .bcard.car-slide::before{content:"";position:absolute;left:4%;right:2%;bottom:1%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(6,6,16,.78) 0%,rgba(6,6,16,.4) 55%,rgba(6,6,16,0) 100%);filter:blur(2px)}
+.deck-cars .car-slide img{position:relative;display:block;width:100%;height:auto;pointer-events:none}
+@media (max-width:1080px){.deck-cars .bcard.car-slide{left:8%;width:84%}}
+@media (max-width:400px){.deck-cars .bcard.car-slide{left:6%;width:88%}}
