@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHero } from "@/components/Hero";
 import { Offers } from "@/components/Offers";
-import { CatalogData } from "@/components/Sections";
 import { Shell } from "@/components/Shell";
 import { defaultCity } from "@/components/Header";
 import { publishedProducts, site, types, visibleLenders } from "@/lib/content";
@@ -52,7 +51,6 @@ export default async function Lender({ params }: P) {
           </div>
         </section>
       </main>
-      <CatalogData />
     </Shell>
   );
 }
