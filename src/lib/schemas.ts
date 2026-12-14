@@ -199,6 +199,8 @@ export const ProductPageSchema = z.object({
   lead: z.string().min(1),
   sections: z.array(PageSectionSchema).min(1),
   faq: FaqSchema,
+  /** Заголовок блока «Частые вопросы» в конце страницы продукта. */
+  faqTitle: z.string().min(1).optional(),
   /** SEO-блок в конце страницы продукта: h2 и абзацы с подстановкой {city}. */
   seo: z.object({ h2: z.string().min(1), text: z.array(z.string().min(1)).min(1) }).optional(),
 });
