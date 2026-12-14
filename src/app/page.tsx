@@ -1,4 +1,4 @@
-import { HomeAbout, HomeBanks, HomeDash, HomeGuide, HomeHelp, HomeHero, HomeSafety, HomeStrip, homeCityUrl } from "@/components/Home";
+import { HomeAbout, HomeDash, HomeGuide, HomeHelp, HomeHero, HomeSafety, HomeStrip, homeCityUrl } from "@/components/Home";
 import { CityMap } from "@/components/CityMap";
 import { Shell } from "@/components/Shell";
 import { defaultCity } from "@/components/Header";
@@ -26,7 +26,6 @@ export default function Home() {
         <HomeStrip />
         <HomeDash />
         <HomeHelp />
-        <HomeBanks />
         <HomeGuide />
         <HomeAbout />
         <HomeSafety />
