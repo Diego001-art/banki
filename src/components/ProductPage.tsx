@@ -40,7 +40,7 @@ export function ProductPage({ ty, city }: { ty: ProductType; city?: City }) {
         {ty.id === "deposit" ? <DepositsStats regionId={c.regionId} typeSlug={ty.slug} /> : null}
         {ty.id === "debit" ? <DebitStats regionId={c.regionId} typeSlug={ty.slug} /> : null}
         <CityMap cityName={c.name} cityIn={c.nameIn} center={c.center} />
-        <Faq items={pg.faq} v={v} live title={pg.faqTitle ?? "Частые вопросы"} />
+        <Faq items={pg.faq} v={v} live title={pg.faqTitle ?? "Частые вопросы"} city={{ id: c.id, name: c.name, banner: c.banner }} />
       </main>
     </Shell>
   );

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { PageSection } from "@/lib/schemas";
+import { asset } from "@/lib/paths";
 import { JsonLd } from "./JsonLd";
 
 /** Подстановки в текст: {city} — город в предложном падеже, {cityName}, {region}, {district}. */
@@ -63,10 +64,9 @@ export function Sections({ sections, v, live }: { sections: PageSection[]; v: Te
 }
 
 /** Частые вопросы + разметка FAQPage. */
-export function Faq({ items, v, live, title = "Частые вопросы" }: { items: { q: string; a: string }[]; v: TextVars; live?: boolean; title?: string }) {
+export function Faq({ items, v, live, title = "Частые вопросы", city }: { items: { q: string; a: string }[]; v: TextVars; live?: boolean; title?: string; city?: { id: string; name: string; banner: string } }) {
   if (!items.length) return null;
-  return (
-    <TextPanel title={title}>
+  const list = (
       <div className="faq">
         {items.map((x, i) => (
           <details key={i} open={i === 0}>
@@ -75,6 +75,8 @@ export function Faq({ items, v, live, title = "Частые вопросы" }: {
           </details>
         ))}
       </div>
+  );
+  const ld = (
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -82,6 +84,21 @@ export function Faq({ items, v, live, title = "Частые вопросы" }: {
           mainEntity: items.map((x) => ({ "@type": "Question", name: fillText(x.q, v), acceptedAnswer: { "@type": "Answer", text: fillText(x.a, v) } })),
         }}
       />
-    </TextPanel>
+  );
+  if (!city) return <TextPanel title={title}>{list}{ld}</TextPanel>;
+  // Страницы услуг: слева заголовок и фото города (меняется скриптом при выборе города), справа вопросы
+  return (
+    <section className="sec wrap">
+      <div className="panel about faq-panel" data-reveal>
+        <div className="faq-side">
+          <h2>{title}</h2>
+          <div className="faq-img">
+            <img src={asset(city.banner)} alt={city.name} data-city-img={city.id} loading="lazy" decoding="async" suppressHydrationWarning />
+          </div>
+        </div>
+        <div className="about-txt">{list}</div>
+      </div>
+      {ld}
+    </section>
   );
 }
