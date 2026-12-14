@@ -30,7 +30,7 @@ export function Footer({ citySlug }: { citySlug?: string }) {
         </div>
         <div className="foot-bottom">
           <p>Сервис не является банком и не выдаёт кредиты. {disclosureText()}</p>
-          <span>© 2026</span>
+          <span>© 2026 cashsoft.ru</span>
         </div>
       </div>
     </footer>
