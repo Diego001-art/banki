@@ -32,13 +32,13 @@ export default async function Lender({ params }: P) {
   return (
     <Shell cityName={c.name}>
       <PageHero crumbs={<Breadcrumbs items={[{ name: "Главная", path: "/" }, { name: l.name, path: "/banki/" + l.slug + "/" }]} />} title={l.name}
-        text={<>Официальный сайт: <a href={l.officialUrl} target="_blank" rel="noopener">{l.domain}</a>. Сайт сравнения не является официальным сайтом банка.</>} />
+        text={<>Официальный сайт: <a href={l.officialUrl} target="_blank" rel="noopener">{l.domain}</a>. Сайт сравнения не является официальным сайтом организации.</>} />
       <main>
-        <Offers cityId={c.id} type={firstType} bank={l.id} title={<>Продукты {l.name}</>} text="Только продукты с проверенными условиями. Наличие в вашем городе уточняйте у банка." />
+        <Offers cityId={c.id} type={firstType} bank={l.id} title={<>Продукты {l.name}</>} text="Только продукты с проверенными условиями. Наличие в вашем городе уточняйте у кредитора." />
         <section className="sec wrap">
           <div className="panel doc" data-reveal>
             <h2>Сведения о кредиторе</h2>
-            {verified ? null : <p className="draft-note">Сведения о банке ещё не проверены редакцией. До проверки показываются только название и ссылка на официальный сайт.</p>}
+            {verified ? null : <p className="draft-note">Сведения об организации ещё не проверены редакцией. До проверки показываются только название и ссылка на официальный сайт.</p>}
             <div className="tbl-wrap"><table><tbody>
               <tr><th>Полное наименование</th><td>{l.legalName ?? <span className="pend">не указано</span>}</td></tr>
               <tr><th>Лицензия Банка России</th><td>{l.cbrLicense ?? <span className="pend">не указано</span>}</td></tr>
