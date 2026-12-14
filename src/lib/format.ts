@@ -39,8 +39,8 @@ export function metrics(p: Product, t: ProductType): Metric[] {
   switch (t.id) {
     case "card":
       return [
+        { label: "Льготный период", value: p.gracePeriodDays != null ? "до " + p.gracePeriodDays + " " + plural(p.gracePeriodDays, "дня", "дней", "дней") : null, sub: rangePct(p.pskMin, p.pskMax) ? "ПСК " + rangePct(p.pskMin, p.pskMax) : null },
         { label: "Кредитный лимит", value: range(p.amountMin, p.amountMax, rub) },
-        { label: "Льготный период", value: p.gracePeriodDays != null ? "до " + p.gracePeriodDays + " дн." : null, sub: rangePct(p.pskMin, p.pskMax) ? "ПСК " + rangePct(p.pskMin, p.pskMax) : null },
         { label: "Обслуживание", value: p.fee },
       ];
     case "mortgage":
