@@ -60,9 +60,9 @@ a.bt{text-decoration:none;color:inherit}
 .faq details:last-child{border-bottom:0;padding-bottom:0}
 .faq summary{cursor:pointer;font-size:17px;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:14px;height:14px;margin-top:5px;background:linear-gradient(var(--plum),var(--plum)) center/14px 2px no-repeat,linear-gradient(var(--plum),var(--plum)) center/2px 14px no-repeat;transition:transform .35s cubic-bezier(.2,.7,.2,1),background-size .35s cubic-bezier(.2,.7,.2,1)}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;margin-top:5px;background:linear-gradient(var(--plum),var(--plum)) center/14px 2px no-repeat,linear-gradient(var(--plum),var(--plum)) center/2px 14px no-repeat;transition:transform .6s cubic-bezier(.33,1,.68,1),background-size .6s cubic-bezier(.33,1,.68,1)}
 .faq details[open]:not(.is-closing) summary::after{background-size:14px 2px,2px 0;transform:rotate(180deg)}
-.faq summary{transition:color .2s}
+.faq summary{transition:color .3s}
 .faq summary:hover{color:var(--plum)}
 .faq details p{margin:10px 0 0}
 
