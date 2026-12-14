@@ -591,3 +591,6 @@ a.bt{text-decoration:none;color:inherit}
 .oc-cc .oc-m b,.oc-cc .oc-cc-mets.m4 .oc-m b{font-size:clamp(14px,1.1vw,15.5px)}
 @media (max-width:1180px){.oc-cc-main,.oc-cc-main.has-logo{grid-template-columns:100px minmax(0,1fr) 190px}.oc-cc-main.has-logo{grid-template-columns:64px minmax(0,1fr) 190px}.oc-cc .oc-thumb{width:100px}}
 @media (max-width:760px){.oc-cc-main,.oc-cc-main.has-logo{grid-template-columns:84px minmax(0,1fr)}.oc-cc-main.has-logo{grid-template-columns:56px minmax(0,1fr)}.oc-cc .oc-thumb{width:84px}}
+/* Большая плитка «Другие услуги»/плиток на планшете и телефоне: картинка меньше и правее, текст не перекрывает */
+@media (max-width:1080px){.tile.big img{width:40%;max-width:220px;right:-1%;bottom:-3%}.tile.big .t,.tile.big .s{max-width:58%}}
+@media (max-width:760px){.tile.big img{width:42%;max-width:170px;right:-3%;bottom:-4%}.tile.big .t{max-width:60%}.tile.big .s{max-width:56%}}
