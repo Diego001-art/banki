@@ -2,10 +2,12 @@ import { HomeAbout, HomeBanks, HomeDash, HomeGuide, HomeHelp, HomeHero, HomeSafe
 import { CityMap } from "@/components/CityMap";
 import { Shell } from "@/components/Shell";
 import { defaultCity } from "@/components/Header";
-import { pageMeta } from "@/lib/seo";
+import { absolute, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { site } from "@/lib/content";
 
 export const metadata = pageMeta({
-  title: "Кредиты банков России — сравнение условий по городам",
+  title: "cashsoft.ru — кредиты банков России: сравнение условий по городам",
   description: "Сравните опубликованные условия кредитов, карт и ипотеки банков в вашем городе и перейдите на официальный сайт кредитора.",
   path: "/",
 });
@@ -30,6 +32,7 @@ export default function Home() {
         <HomeSafety />
         <CityMap cityName={c.name} cityIn={c.nameIn} center={c.center} />
       </main>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: site.siteName, url: absolute("/") }} />
     </Shell>
   );
 }

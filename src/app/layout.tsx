@@ -20,8 +20,9 @@ import { SiteInit } from "@/components/SiteInit";
 
 export const metadata: Metadata = {
   metadataBase: new URL(new URL(site.siteUrl).origin),
-  title: { default: "Сравнение кредитов банков России по городам", template: "%s" },
-  icons: { icon: asset("logo-bird.svg") },
+  title: { default: "cashsoft.ru — сравнение кредитов банков России по городам", template: "%s | cashsoft.ru" },
+  applicationName: "cashsoft.ru",
+  icons: { icon: asset("favicon.png"), apple: asset("apple-touch-icon.png") },
   robots: site.indexing ? undefined : { index: false, follow: false },
 };
 
