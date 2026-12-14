@@ -27,6 +27,31 @@ function rangePct(min: number | null, max: number | null) {
   return null;
 }
 
+/** Короткая сумма для витрины: 7 500 000 → «7,5 млн», 300 000 → «300 000». */
+function short(n: number) {
+  if (n >= 1e6) return String(Math.round(n / 1e5) / 10).replace(".", ",") + "\u00a0млн";
+  return nf.format(Math.round(n));
+}
+/** Сумма для витрины: «30 000 – 7,5 млн ₽», «до 18 млн ₽», «от 100 000 ₽». */
+function amountShort(min: number | null, max: number | null) {
+  if (min != null && max != null) return short(min) + " – " + short(max) + "\u00a0₽";
+  if (max != null) return "до " + short(max) + "\u00a0₽";
+  if (min != null) return "от " + short(min) + "\u00a0₽";
+  return null;
+}
+/** Срок для витрины: «12–60 мес.», «до 84 мес.». */
+function termShort(min: number | null, max: number | null) {
+  if (min != null && max != null) return min === max ? min + "\u00a0мес." : min + "–" + max + "\u00a0мес.";
+  if (max != null) return "до " + max + "\u00a0мес.";
+  if (min != null) return "от " + min + "\u00a0мес.";
+  return null;
+}
+/** Ставка для витрины: одна нижняя граница — «от 17,99%». */
+function rateShort(min: number | null, max: number | null) {
+  if (min != null && (max == null || max === min)) return "от " + pct(min);
+  return rangePct(min, max);
+}
+
 export const dateRu = (iso: string | null) => (iso ? iso.split("-").reverse().join(".") : "");
 
 export type Metric = { label: string; value: string | null; sub?: string | null };
@@ -36,15 +61,23 @@ export function metrics(p: Product, t: ProductType): Metric[] {
   const rate: Metric = { label: "Ставка", value: rangePct(p.rateMin, p.rateMax), sub: rangePct(p.pskMin, p.pskMax) ? "ПСК " + rangePct(p.pskMin, p.pskMax) : null };
   const amount: Metric = { label: "Сумма", value: range(p.amountMin, p.amountMax, rub) };
   const term: Metric = { label: "Срок", value: range(p.termMin, p.termMax, months) };
+  // витрина «как у агрегаторов»: ПСК, ставка, сумма и срок (наличные) или первый взнос (авто, ипотека)
+  const psk: Metric = { label: "ПСК", value: rangePct(p.pskMin, p.pskMax) };
+  const rateS: Metric = { label: "Ставка", value: rateShort(p.rateMin, p.rateMax) };
+  const sumS: Metric = { label: "Сумма кредита", value: amountShort(p.amountMin, p.amountMax) };
+  const down: Metric = { label: "Первый взнос", value: p.downPaymentMin == null ? null : p.downPaymentMin === 0 ? "Без взноса" : "от " + pct(p.downPaymentMin) };
   switch (t.id) {
+    case "cash":
+      return [psk, rateS, sumS, { label: "Срок", value: termShort(p.termMin, p.termMax) }];
+    case "auto":
+    case "mortgage":
+      return [psk, rateS, sumS, down];
     case "card":
       return [
         { label: "Льготный период", value: p.gracePeriodDays != null ? "до " + p.gracePeriodDays + " " + plural(p.gracePeriodDays, "дня", "дней", "дней") : null, sub: rangePct(p.pskMin, p.pskMax) ? "ПСК " + rangePct(p.pskMin, p.pskMax) : null },
         { label: "Кредитный лимит", value: range(p.amountMin, p.amountMax, rub) },
         { label: "Обслуживание", value: p.fee },
       ];
-    case "mortgage":
-      return [rate, { label: "Первый взнос", value: p.downPaymentMin != null ? "от " + pct(p.downPaymentMin) : null }, term];
     case "debit":
       return [
         { label: "Кешбэк", value: p.cashback != null ? "до " + pct(p.cashback) : null },
