@@ -98,11 +98,17 @@
    * Только данные из каталога: если показателя нет, пишем «на сайте банка». Рейтингов и отзывов нет.
    * more — другие карты того же банка (раскрываются кнопкой «Ещё N предложений»).
    */
-  var CC_LABELS = ["Льготный период", "Кредитный лимит", "Обслуживание"];
+  // виды с витринной строкой и подписи колонок (для банков без опубликованных условий)
+  var SHOW = {
+    card: ["Льготный период", "Кредитный лимит", "Обслуживание"],
+    cash: ["ПСК", "Ставка", "Сумма кредита", "Срок"],
+    auto: ["ПСК", "Ставка", "Сумма кредита", "Первый взнос"],
+    mortgage: ["ПСК", "Ставка", "Сумма кредита", "Первый взнос"],
+  };
   function ccRow(cat, o, l, t, hidden, base, more) {
-    var mets = o ? o.metrics : CC_LABELS.map(function (x) { return [x, null, null]; });
+    var mets = o ? o.metrics : SHOW[t.id].map(function (x) { return [x, null, null]; });
     var href = o ? (o.affiliateUrl || o.url || l.url) : l.url;
-    var grace = o && o.metrics[0] && o.metrics[0][1];
+    var grace = t.id === "card" && o && o.metrics[0] && o.metrics[0][1];
     var tags = [];
     if (o) {
       o.tags.forEach(function (x, i) { tags.push("<span" + (i ? "" : ' class="lead"') + ">" + esc(x) + "</span>"); });
@@ -116,8 +122,8 @@
       ' <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : "";
     return '<article class="oc oc-cc"' + (hidden ? " hidden" : "") + '><div class="oc-cc-main">' + thumb(l, base, t.id) +
       '<div class="oc-id"><h3>' + esc(l.name) + "</h3><p>" + esc(o ? o.name : t.one) + "</p>" + (grace ? '<small class="oc-cc-cap">' + esc(grace.replace(/^до\s+/, "")) + " без %</small>" : "") + "</div>" +
-      '<div class="oc-cc-mets">' + mets.map(function (m) {
-        return '<div class="oc-m"><span>' + esc(m[0]) + "</span>" + (m[1] ? "<b>" + esc(m[1]) + "</b>" : '<b class="na">на сайте банка</b>') + (m[2] ? "<small>" + esc(m[2]) + "</small>" : "") + "</div>";
+      '<div class="oc-cc-mets' + (mets.length === 4 ? " m4" : "") + '">' + mets.map(function (m) {
+        return '<div class="oc-m"><span>' + esc(m[0]) + "</span>" + (m[1] ? "<b>" + esc(m[1]) + "</b>" : '<b class="na">' + (mets.length === 4 ? "—" : "на сайте банка") + "</b>") + (m[2] ? "<small>" + esc(m[2]) + "</small>" : "") + "</div>";
       }).join("") + "</div>" +
       '<a class="oc-cc-go" href="' + esc(href) + '" target="_blank" rel="noopener' + (o && o.affiliateUrl ? " sponsored" : "") + '">На сайт банка</a>' +
       "</div>" + (tags.length || n || meta ? '<div class="oc-cc-foot"><div class="oc-tags">' + tags.join("") + "</div>" + (meta || moreBtn ? '<div class="oc-cc-side">' + meta + moreBtn + "</div>" : "") + "</div>" : "") +
@@ -132,7 +138,7 @@
     if (t.id === "micro" && !items.length) {
       t = find(cat.types, "cash") || t;
     }
-    if (items.length && t.id === "card") {
+    if (items.length && SHOW[t.id]) {
       // кредитные карты: одна строка на банк, остальные карты банка — под «Ещё N предложений»
       if (reverse) items = items.slice().reverse();
       var groups = [], byBank = {};
@@ -151,7 +157,7 @@
         ls.push(l);
       });
       if (reverse) ls.reverse();
-      ls.forEach(function (l, n) { rows.push(t.id === "card" ? ccRow(cat, null, l, t, n >= shown, cat.base, null) : row(cat, null, l, t, n >= shown, cat.base)); });
+      ls.forEach(function (l, n) { rows.push(SHOW[t.id] ? ccRow(cat, null, l, t, n >= shown, cat.base, null) : row(cat, null, l, t, n >= shown, cat.base)); });
     }
     var total = rows.length, rest = total - shown;
     return {
