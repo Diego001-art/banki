@@ -68,6 +68,7 @@ export function metrics(p: Product, t: ProductType): Metric[] {
   const down: Metric = { label: "Первый взнос", value: p.downPaymentMin == null ? null : p.downPaymentMin === 0 ? "Без взноса" : "от " + pct(p.downPaymentMin) };
   switch (t.id) {
     case "cash":
+    case "pledge":
       return [psk, rateS, sumS, { label: "Срок", value: termShort(p.termMin, p.termMax) }];
     case "auto":
     case "mortgage":
