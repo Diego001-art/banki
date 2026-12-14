@@ -646,3 +646,35 @@
   if (window.__siteReady) init();
   else window.__initSite = init;
 })();
+/* Частые вопросы: плавное раскрытие и сворачивание ответа (делегирование, без зависимости от гидратации) */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !Element.prototype.animate) return;
+  var EASE = "cubic-bezier(.2,.7,.2,1)";
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest(".faq summary");
+    if (!s) return;
+    var d = s.parentNode, b = d.querySelector(":scope > p");
+    if (!b) return;
+    e.preventDefault();
+    var closing = d.classList.contains("is-closing");
+    if (d._faqAnim) { d._faqAnim.cancel(); d._faqAnim = null; }
+    var mt = "10px";
+    b.style.overflow = "hidden";
+    if (d.open && !closing) {
+      d.classList.add("is-closing");
+      var h = b.offsetHeight;
+      var a = b.animate([{ height: h + "px", marginTop: mt, opacity: 1 }, { height: "0px", marginTop: "0px", opacity: 0 }], { duration: 300, easing: EASE });
+      d._faqAnim = a;
+      a.onfinish = function () { d.open = false; d.classList.remove("is-closing"); b.style.overflow = ""; d._faqAnim = null; };
+      a.oncancel = function () { d.classList.remove("is-closing"); };
+    } else {
+      d.open = true;
+      var h2 = b.offsetHeight;
+      var a2 = b.animate([{ height: "0px", marginTop: "0px", opacity: 0 }, { height: h2 + "px", marginTop: mt, opacity: 1 }], { duration: 380, easing: EASE });
+      d._faqAnim = a2;
+      a2.onfinish = function () { b.style.overflow = ""; d._faqAnim = null; };
+    }
+  });
+})();
