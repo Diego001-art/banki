@@ -87,9 +87,10 @@ export function metrics(p: Product, t: ProductType): Metric[] {
       ];
     case "deposit":
       return [
-        { label: "Ставка по вкладу", value: rangePct(p.rateMin, p.rateMax) },
-        { label: "Срок", value: range(p.termMin, p.termMax, months) },
-        { label: "Мин. сумма", value: p.amountMin != null ? "от " + rub(p.amountMin) : null },
+        // ставка вклада — в depositRate (у вкладов нет ПСК); старые записи — rateMin/rateMax
+        { label: "Ставка", value: p.depositRate != null ? "до " + pct(p.depositRate) : rangePct(p.rateMin, p.rateMax) },
+        { label: "Срок", value: range(p.termMin, p.termMax, months) ?? (/^Накопительный/i.test(p.productName) ? "Без срока" : null) },
+        { label: "Сумма", value: p.amountMin != null ? "от " + rub(p.amountMin) : /^Накопительный/i.test(p.productName) ? "Любая" : null },
       ];
     case "micro":
       return [
