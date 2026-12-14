@@ -12,6 +12,7 @@ import { CitySeo } from "./CitySeo";
 import { Offers } from "./Offers";
 import { QuickCalc } from "./QuickCalc";
 import { OtherServices } from "./OtherServices";
+import { Faq } from "./PageText";
 import { Shell } from "./Shell";
 import { defaultCity } from "./Header";
 
@@ -39,6 +40,7 @@ export function ProductPage({ ty, city }: { ty: ProductType; city?: City }) {
         {ty.id === "deposit" ? <DepositsStats regionId={c.regionId} typeSlug={ty.slug} /> : null}
         {ty.id === "debit" ? <DebitStats regionId={c.regionId} typeSlug={ty.slug} /> : null}
         <CityMap cityName={c.name} cityIn={c.nameIn} center={c.center} />
+        <Faq items={pg.faq} v={v} live title={pg.faqTitle ?? "Частые вопросы"} />
       </main>
     </Shell>
   );
