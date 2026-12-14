@@ -561,3 +561,9 @@ a.bt{text-decoration:none;color:inherit}
   .oc-cc-go{grid-column:1/-1;min-height:50px}
   .oc-cc-foot{flex-direction:column;align-items:flex-start}
 }
+.oc-cc .oc-m b{font-size:clamp(16px,1.35vw,19px)}
+.oc-cc-side{flex:none;display:flex;align-items:center;gap:14px;margin-left:auto}
+.oc-cc-meta{margin:0;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.oc-cc-meta a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.oc-cc-meta a:hover{color:var(--plum)}
+@media (max-width:760px){.oc-cc-side{margin-left:0}}
