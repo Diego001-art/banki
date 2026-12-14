@@ -106,6 +106,7 @@
     mortgage: ["ПСК", "Ставка", "Сумма кредита", "Первый взнос"],
     pledge: ["ПСК", "Ставка", "Сумма кредита", "Срок"],
     debit: ["Кешбэк", "Процент на остаток", "Обслуживание"],
+    deposit: ["Ставка", "Срок", "Сумма"],
   };
   function ccRow(cat, o, l, t, hidden, base, more) {
     var mets = o ? o.metrics : SHOW[t.id].map(function (x) { return [x, null, null]; });
