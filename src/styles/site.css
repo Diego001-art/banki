@@ -36,8 +36,9 @@ b,strong{font-weight:600}
 .top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:160px;background:var(--white);pointer-events:none}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
 .logo{display:flex;align-items:center;min-height:44px;text-decoration:none}
-.logo svg{width:50px;height:auto;transition:transform .6s var(--ease)}
-.logo:hover svg{transform:rotate(-6deg)}
+.logo .brand-logo{display:block;width:auto;height:34px;transition:transform .6s var(--ease)}
+.logo:hover .brand-logo{transform:scale(1.03)}
+.foot-brand .brand-logo{display:block;width:auto;height:36px}
 .nav{display:flex;gap:6px;font-size:15px;font-weight:500}
 .nav a{text-decoration:none;color:var(--ink-2);padding:10px 12px;border-radius:10px;transition:background .25s}
 .nav a:hover{background:var(--bg)}
@@ -289,7 +290,7 @@ footer{margin-top:clamp(56px,7vw,96px);background:var(--white);color:var(--ink-2
   .deck-ctrl{width:100%;justify-content:space-between}
   .deck-go{flex:1}
   .top-in{min-height:64px}
-  .logo svg{width:44px}
+  .logo .brand-logo{height:28px}
   .city-chip{padding:0 12px;font-size:14px}
   h1{font-size:clamp(32px,9.6vw,44px)}
   .hero-p{font-size:16px}
