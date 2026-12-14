@@ -651,7 +651,7 @@
   "use strict";
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !Element.prototype.animate) return;
-  var EASE = "cubic-bezier(.2,.7,.2,1)";
+  var EASE = "cubic-bezier(.33,1,.68,1)"; // мягкое замедление в конце (easeOutCubic)
   document.addEventListener("click", function (e) {
     var s = e.target.closest && e.target.closest(".faq summary");
     if (!s) return;
@@ -665,14 +665,14 @@
     if (d.open && !closing) {
       d.classList.add("is-closing");
       var h = b.offsetHeight;
-      var a = b.animate([{ height: h + "px", marginTop: mt, opacity: 1 }, { height: "0px", marginTop: "0px", opacity: 0 }], { duration: 300, easing: EASE });
+      var a = b.animate([{ height: h + "px", marginTop: mt, opacity: 1, transform: "translateY(0)" }, { height: "0px", marginTop: "0px", opacity: 0, transform: "translateY(-6px)" }], { duration: 520, easing: "cubic-bezier(.65,0,.35,1)" });
       d._faqAnim = a;
       a.onfinish = function () { d.open = false; d.classList.remove("is-closing"); b.style.overflow = ""; d._faqAnim = null; };
       a.oncancel = function () { d.classList.remove("is-closing"); };
     } else {
       d.open = true;
       var h2 = b.offsetHeight;
-      var a2 = b.animate([{ height: "0px", marginTop: "0px", opacity: 0 }, { height: h2 + "px", marginTop: mt, opacity: 1 }], { duration: 380, easing: EASE });
+      var a2 = b.animate([{ height: "0px", marginTop: "0px", opacity: 0, transform: "translateY(-6px)", offset: 0 }, { opacity: .2, offset: .35 }, { height: h2 + "px", marginTop: mt, opacity: 1, transform: "translateY(0)", offset: 1 }], { duration: 640, easing: EASE });
       d._faqAnim = a2;
       a2.onfinish = function () { b.style.overflow = ""; d._faqAnim = null; };
     }
