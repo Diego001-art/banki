@@ -49,7 +49,7 @@ export function DocDeck() {
               {[0, 1, 2].map((r) => [<span key={"a" + r}><i className="dl" style={{ width: 70 - r * 8 + "%" }} /></span>, <span key={"b" + r}><i className="dl dl-d" style={{ width: 50 + r * 10 + "%" }} /></span>])}
             </div>
             <div className="ds1-sign">
-              <div><svg viewBox="0 0 60 24" className="ds1-ink" fill="none" stroke="#1E3A8A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 17c5-10 8-13 10-10s-4 13 1 12 6-12 10-9-2 9 2 8 6-6 9-5 3 4 7 2 6-6 8-4" /></svg><u /></div>
+              <div><svg viewBox="0 0 60 24" className="ds1-ink" fill="none" stroke="#0039D6" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 17c5-10 8-13 10-10s-4 13 1 12 6-12 10-9-2 9 2 8 6-6 9-5 3 4 7 2 6-6 8-4" /></svg><u /></div>
               <div><u /></div>
             </div>
           </div>
@@ -65,7 +65,7 @@ export function DocDeck() {
               <div className="ds2-cl" key={i}><b />{<div>{lines(ws)}</div>}</div>
             ))}
           </div>
-          <svg className="ds2-stamp" viewBox="0 0 100 100" fill="none" stroke="#FF8A65" aria-hidden="true">
+          <svg className="ds2-stamp" viewBox="0 0 100 100" fill="none" stroke="#12C98A" aria-hidden="true">
             <circle cx="50" cy="50" r="46" strokeWidth="3" />
             <circle cx="50" cy="50" r="36" strokeWidth="1.6" />
             <path d="M50 30l5.3 10.8 11.9 1.7-8.6 8.4 2 11.9L50 57.2l-10.6 5.6 2-11.9-8.6-8.4 11.9-1.7z" strokeWidth="2" strokeLinejoin="round" />
@@ -93,7 +93,7 @@ export function DocDeck() {
             <div className="ds4-car"><span><Car /></span><div>{lines([90, 64])}</div></div>
             {[78, 92, 66, 84, 72, 88].map((w, i) => (
               <div className="ds4-ck" key={i}>
-                <svg viewBox="0 0 12 12" fill="none" stroke="#3B5BD9" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="5.2" strokeWidth="1" /><path d="M3.6 6.2l1.7 1.7 3.2-3.5" /></svg>
+                <svg viewBox="0 0 12 12" fill="none" stroke="#007AFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="5.2" strokeWidth="1" /><path d="M3.6 6.2l1.7 1.7 3.2-3.5" /></svg>
                 {L(w)}
               </div>
             ))}
