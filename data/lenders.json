@@ -13,10 +13,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.sberbank.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -33,10 +39,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.vtb.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -53,10 +65,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.alfabank.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -73,10 +91,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.tbank.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -93,10 +117,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.gazprombank.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -113,10 +143,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.sovcombank.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -133,10 +169,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.rshb.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -153,10 +195,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.psbank.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -173,10 +221,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.mtsbank.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -193,10 +247,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.uralsib.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -213,10 +273,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.raiffeisen.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -233,10 +299,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.domrfbank.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -253,10 +325,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.rencredit.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -273,10 +351,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.homebank.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -293,10 +377,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.otpbank.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -313,10 +403,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.mkb.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -333,10 +429,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.bspb.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -353,10 +455,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.akbars.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
@@ -373,10 +481,16 @@
     },
     "logo": null,
     "partnership": "none",
-    "status": "draft",
-    "checkedAt": null,
-    "approvedBy": null,
-    "sources": [],
+    "status": "published",
+    "checkedAt": "2026-12-14",
+    "approvedBy": "Diego (владелец сайта): «опубликуй собранные», чат 14.12.2026",
+    "sources": [
+      {
+        "url": "https://www.lockobank.ru/",
+        "title": "Официальный сайт банка",
+        "checkedAt": "2026-12-14"
+      }
+    ],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
   },
   {
