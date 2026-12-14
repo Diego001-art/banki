@@ -561,24 +561,3 @@ a.bt{text-decoration:none;color:inherit}
   .oc-cc-go{grid-column:1/-1;min-height:50px}
   .oc-cc-foot{flex-direction:column;align-items:flex-start}
 }
-/* Кредитные карты: тёмные строки как у витрин карт (без рейтинга) */
-.oc.oc-cc{background:#15171C;border-color:#23262D;color:#F3F4F6}
-.oc.oc-cc:hover{border-color:#343944;box-shadow:0 18px 40px -24px rgba(0,7,88,.55)}
-.oc-cc .oc-id h3{color:#fff}
-.oc-cc .oc-id p{color:#8C919B}
-.oc-cc-cap{color:#C9CDD4}
-.oc-cc .oc-m span{color:#8C919B}
-.oc-cc .oc-m b{color:#fff}
-.oc-cc .oc-m b.na{color:#8C919B}
-.oc-cc .oc-m small{color:#8C919B}
-.oc-cc-foot{border-top-color:#262A31}
-.oc-cc .oc-tags span,.oc-cc .oc-tags a{background:#262A31;color:#E6E8EC}
-.oc-cc .oc-tags span.lead{background:rgba(0,122,255,.2);color:#7DBBFF}
-.oc-cc .oc-tags span.hl{background:rgba(18,201,138,.16);color:#3BEFB0}
-.oc-cc-more{color:#8C919B}
-.oc-cc-more:hover{color:#fff}
-.oc-cc-go{background:#1AA3FF;background:linear-gradient(135deg,#2EA8FF,#007AFF);box-shadow:none}
-.oc-cc-go:hover{box-shadow:0 12px 26px -14px rgba(0,122,255,.9)}
-.oc-cc-extra .oc-cc{background:#1B1E24}
-@media (max-width:1180px){.oc-cc-mets{border-top-color:#262A31}}
-.oc-cc .card-thumb{box-shadow:0 10px 24px -12px rgba(0,0,0,.8)}
