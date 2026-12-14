@@ -103,6 +103,8 @@ export const LenderSchema = z.object({
   colors: z.object({ c1: z.string().regex(/^#[0-9A-Fa-f]{6}$/), c2: z.string().regex(/^#[0-9A-Fa-f]{6}$/) }),
   logo: nullableStr,
   partnership: z.enum(["none", "affiliate", "contract"]),
+  /** bank — банк; mfo — микрофинансовая организация (показывается только в микрозаймах). */
+  kind: z.enum(["bank", "mfo"]).optional(),
   status: StatusSchema,
   checkedAt: isoDate.nullable(),
   approvedBy: nullableStr,

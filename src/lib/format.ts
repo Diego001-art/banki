@@ -46,6 +46,13 @@ function termShort(min: number | null, max: number | null) {
   if (min != null) return "от " + min + "\u00a0мес.";
   return null;
 }
+/** Срок микрозайма в днях: «7–365 дн.», «7 дн.». */
+function daysShort(min: number | null, max: number | null) {
+  if (min != null && max != null) return min === max ? min + "\u00a0дн." : min + "–" + max + "\u00a0дн.";
+  if (max != null) return "до " + max + "\u00a0дн.";
+  if (min != null) return "от " + min + "\u00a0дн.";
+  return null;
+}
 /** Ставка для витрины: одна нижняя граница — «от 17,99%». */
 function rateShort(min: number | null, max: number | null) {
   if (min != null && (max == null || max === min)) return "от " + pct(min);
@@ -89,19 +96,21 @@ export function metrics(p: Product, t: ProductType): Metric[] {
       return [
         // ставка вклада — в depositRate (у вкладов нет ПСК); старые записи — rateMin/rateMax
         { label: "Ставка", value: p.depositRate != null ? "до " + pct(p.depositRate) : rangePct(p.rateMin, p.rateMax) },
-        { label: "Срок", value: range(p.termMin, p.termMax, months) ?? (/^Накопительный/i.test(p.productName) ? "Без срока" : null) },
+        { label: "Срок", value: termShort(p.termMin, p.termMax) ?? (/^Накопительный/i.test(p.productName) ? "Без срока" : null) },
         { label: "Сумма", value: p.amountMin != null ? "от " + rub(p.amountMin) : /^Накопительный/i.test(p.productName) ? "Любая" : null },
       ];
     case "micro":
+      // у микрозаймов срок — в днях, ставка — в процентах в день
       return [
-        { label: "Сумма", value: range(p.amountMin, p.amountMax, rub) },
-        { label: "Срок", value: range(p.termMin, p.termMax, months) },
-        { label: "Ставка в день", value: rangePct(p.rateMin, p.rateMax), sub: rangePct(p.pskMin, p.pskMax) ? "ПСК " + rangePct(p.pskMin, p.pskMax) : null },
+        { label: "Сумма", value: p.amountMax != null ? "до " + short(p.amountMax) + "\u00a0₽" : amountShort(p.amountMin, p.amountMax) },
+        { label: "Срок", value: daysShort(p.termMin, p.termMax) },
+        psk,
+        { label: "Ставка в день", value: rangePct(p.rateMin, p.rateMax) },
       ];
     case "business":
       return [
-        { label: "Обслуживание", value: p.fee },
-        { label: "Платежи", value: p.conditions },
+        { label: "Регистрация", value: p.fee },
+        { label: "Обслуживание счёта", value: p.conditions },
       ];
     default:
       return [rate, amount, term];

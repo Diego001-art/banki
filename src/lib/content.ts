@@ -61,6 +61,8 @@ export const servicePath = (typeSlug: string, c?: City) => "/" + typeSlug + "/" 
 export const cityPath = (c: City) => servicePath(types.find((x) => x.id === "cash")?.slug ?? "potrebitelskiy", c);
 export const lenderOf = (id: string) => lenders.find((l) => l.id === id);
 export const visibleLenders = lenders.filter((l) => isLenderVisible(l, site));
+/** Только банки (без МФО) — для счётчиков и списков «банков». */
+export const visibleBanks = visibleLenders.filter((l) => l.kind !== "mfo");
 export const publishedProducts = products.filter((p) => isProductPublishable(p, lenderOf(p.lenderId)));
 export const typeById = (id: string) => types.find((x) => x.id === id)!;
 /** Страница вида продукта (и её городские версии) индексируется только при достаточном числе проверенных предложений. */
@@ -84,7 +86,7 @@ export function catalog() {
     cities: cities
       .filter((c) => c.indexStatus !== "archived")
       .map((c) => ({ id: c.id, slug: c.slug, name: c.name, nameIn: c.nameIn, regionId: c.regionId, banner: c.banner, thumb: c.thumb, geo: c.geoMatch, center: c.center })),
-    lenders: visibleLenders.map((l) => ({ id: l.id, slug: l.slug, name: l.name, url: l.officialUrl, domain: l.domain, c1: l.colors.c1, c2: l.colors.c2, logo: l.logo })),
+    lenders: visibleLenders.map((l) => ({ id: l.id, slug: l.slug, name: l.name, url: l.officialUrl, domain: l.domain, c1: l.colors.c1, c2: l.colors.c2, logo: l.logo, kind: l.kind ?? "bank" })),
     offers: publishedProducts.map((p) => ({
       id: p.id, lenderId: p.lenderId, type: p.productType, name: p.productName, url: p.url, affiliateUrl: p.affiliateUrl,
       metrics: metrics(p, typeById(p.productType)).map((m) => [m.label, m.value, m.sub ?? null]),
