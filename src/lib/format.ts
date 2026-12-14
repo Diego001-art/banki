@@ -1,7 +1,7 @@
 import type { Product, ProductType } from "./schemas";
 
 const nf = new Intl.NumberFormat("ru-RU");
-export const rub = (n: number) => nf.format(Math.round(n)) + " ₽";
+export const rub = (n: number) => nf.format(Math.round(n)) + "\u00a0₽";
 export const pct = (n: number) => String(Math.round(n * 1000) / 1000).replace(".", ",") + "%";
 
 export function plural(n: number, one: string, few: string, many: string) {
