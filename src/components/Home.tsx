@@ -389,9 +389,58 @@ export function HomeSafety() {
           </ul>
           <a className="hm-safety-link" href={href("/pravovaya-informatsiya/")}>Правовая информация {ARROW}</a>
         </div>
-        <img src={asset("img/icon-shield.webp")} alt="" width={320} height={320} loading="lazy" />
+        <LockArt />
       </div>
     </section>
+  );
+}
+
+/** Анимированный замок в цветах логотипа: дужка открывается и защёлкивается, по корпусу пробегает блик, от щелчка расходится волна. */
+function LockArt() {
+  return (
+    <div className="lock-art" aria-hidden="true">
+      <svg viewBox="0 0 240 240" width="300" height="300">
+        <defs>
+          <radialGradient id="lkGlow" cx="50%" cy="55%" r="50%">
+            <stop offset="0" stopColor="#007AFF" stopOpacity=".28" />
+            <stop offset="1" stopColor="#007AFF" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="lkBody" x1="0" y1="0" x2="0.35" y2="1">
+            <stop offset="0" stopColor="#2E8CFF" />
+            <stop offset=".55" stopColor="#004DED" />
+            <stop offset="1" stopColor="#0230C3" />
+          </linearGradient>
+          <linearGradient id="lkShackle" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#5BF5C0" />
+            <stop offset="1" stopColor="#0BC886" />
+          </linearGradient>
+          <linearGradient id="lkGlint" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset=".5" stopColor="#fff" stopOpacity=".55" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <clipPath id="lkClip"><rect x="58" y="116" width="124" height="96" rx="26" /></clipPath>
+        </defs>
+        <circle className="lk-glow" cx="120" cy="132" r="112" fill="url(#lkGlow)" />
+        <circle className="lk-wave" cx="120" cy="164" r="64" fill="none" stroke="#3BEFB0" strokeWidth="3" />
+        <circle className="lk-wave lk-wave2" cx="120" cy="164" r="64" fill="none" stroke="#007AFF" strokeWidth="2" />
+        <ellipse className="lk-shadow" cx="120" cy="226" rx="54" ry="7" fill="#000758" opacity=".14" />
+        <g className="lk-float">
+          <path className="lk-shackle" d="M88 128V92a32 32 0 0 1 64 0v36" fill="none" stroke="url(#lkShackle)" strokeWidth="17" strokeLinecap="round" />
+          <g className="lk-body">
+            <rect x="58" y="116" width="124" height="96" rx="26" fill="url(#lkBody)" />
+            <rect x="66" y="122" width="108" height="30" rx="15" fill="#fff" opacity=".12" />
+            <g clipPath="url(#lkClip)"><rect className="lk-glint" x="-60" y="100" width="46" height="130" fill="url(#lkGlint)" transform="skewX(-18)" /></g>
+            <circle cx="120" cy="157" r="12" fill="#fff" />
+            <path d="M113 162h14l-3 22a4 4 0 0 1-8 0z" fill="#fff" />
+            <circle className="lk-dot" cx="120" cy="157" r="5" fill="#3BEFB0" />
+          </g>
+        </g>
+        <g className="lk-sparks" fill="#3BEFB0">
+          <circle cx="44" cy="96" r="4" /><circle cx="200" cy="84" r="3" /><circle cx="206" cy="170" r="4" /><circle cx="34" cy="182" r="3" />
+        </g>
+      </svg>
+    </div>
   );
 }
 
