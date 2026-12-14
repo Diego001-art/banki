@@ -107,6 +107,8 @@
     pledge: ["ПСК", "Ставка", "Сумма кредита", "Срок"],
     debit: ["Кешбэк", "Процент на остаток", "Обслуживание"],
     deposit: ["Ставка", "Срок", "Сумма"],
+    micro: ["Сумма", "Срок", "ПСК", "Ставка в день"],
+    business: ["Регистрация", "Обслуживание счёта"],
   };
   function ccRow(cat, o, l, t, hidden, base, more) {
     var mets = o ? o.metrics : SHOW[t.id].map(function (x) { return [x, null, null]; });
@@ -114,6 +116,7 @@
     var grace = t.id === "card" && o && o.metrics[0] && o.metrics[0][1];
     // в строке банка не повторяем вид продукта: «Кредитная карта «100 дней без %»» → «100 дней без %»
     var pname = o ? (t.id === "card" ? o.name.replace(/^Кредитная карта\s+/i, "") : o.name) : t.one;
+    var org = l && l.kind === "mfo" ? "МФО" : "банка";
     var tags = [];
     if (o) {
       o.tags.forEach(function (x, i) { tags.push("<span" + (i ? "" : ' class="lead"') + ">" + esc(x) + "</span>"); });
@@ -127,10 +130,10 @@
       ' <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : "";
     return '<article class="oc oc-cc"' + (hidden ? " hidden" : "") + '><div class="oc-cc-main' + (hasLogoTile(t.id) ? " has-logo" : "") + '">' + thumb(l, base, t.id) +
       '<div class="oc-id"><h3>' + esc(l.name) + "</h3><p title=\"" + esc(pname) + "\">" + esc(pname) + "</p>" + (grace ? '<small class="oc-cc-cap">' + esc(grace.replace(/^до\s+/, "")) + " без %</small>" : "") + "</div>" +
-      '<div class="oc-cc-mets' + (mets.length === 4 ? " m4" : "") + '">' + mets.map(function (m) {
-        return '<div class="oc-m"><span>' + esc(m[0]) + "</span>" + (m[1] ? '<b title="' + esc(m[1]) + '">' + esc(m[1]) + "</b>" : '<b class="na">' + (mets.length === 4 ? "—" : "на сайте банка") + "</b>") + (m[2] ? "<small>" + esc(m[2]) + "</small>" : "") + "</div>";
+      '<div class="oc-cc-mets' + (mets.length === 4 ? " m4" : mets.length === 2 ? " m2" : "") + '">' + mets.map(function (m) {
+        return '<div class="oc-m"><span>' + esc(m[0]) + "</span>" + (m[1] ? '<b title="' + esc(m[1]) + '">' + esc(m[1]) + "</b>" : '<b class="na">' + (mets.length === 4 ? "—" : "на сайте " + org) + "</b>") + (m[2] ? "<small>" + esc(m[2]) + "</small>" : "") + "</div>";
       }).join("") + "</div>" +
-      '<a class="oc-cc-go" href="' + esc(href) + '" target="_blank" rel="noopener' + (o && o.affiliateUrl ? " sponsored" : "") + '">На сайт банка</a>' +
+      '<a class="oc-cc-go" href="' + esc(href) + '" target="_blank" rel="noopener' + (o && o.affiliateUrl ? " sponsored" : "") + '">На сайт ' + org + "</a>" +
       "</div>" + (tags.length || n || meta ? '<div class="oc-cc-foot"><div class="oc-tags">' + tags.join("") + "</div>" + (meta || moreBtn ? '<div class="oc-cc-side">' + meta + moreBtn + "</div>" : "") + "</div>" : "") +
       (n ? '<div class="oc-cc-extra" hidden>' + more.map(function (x) { return ccRow(cat, x, l, t, false, base, null); }).join("") + "</div>" : "") + "</article>";
   }
@@ -157,6 +160,7 @@
       var pl = place(cat, cityId), ls = [];
       cat.lenders.forEach(function (l) {
         if (bankId && l.id !== bankId) return;
+        if (l.kind === "mfo" && t.id !== "micro") return;
         var own = cat.offers.filter(function (o) { return o.lenderId === l.id && o.type === t.id; });
         if (own.length && own.every(function (o) { return !available(o, pl, today); })) return;
         ls.push(l);
@@ -174,7 +178,7 @@
   }
   function banks(cat, cityId, bankId, today) {
     var pl = place(cat, cityId);
-    return cat.lenders.map(function (l) {
+    return cat.lenders.filter(function (l) { return l.kind !== "mfo"; }).map(function (l) {
       var n = cat.offers.filter(function (o) { return o.lenderId === l.id && available(o, pl, today); }).length;
       return '<button type="button" class="bt' + (bankId === l.id ? " on" : "") + '" data-bank="' + l.id + '">' +
         (l.logo ? '<span class="mini logo"><img src="' + esc(cat.base + "/" + l.logo) + '" alt=""></span>' : '<span class="mini" style="--c1:' + esc(l.c1) + ";--c2:" + esc(l.c2) + '"></span>') +
