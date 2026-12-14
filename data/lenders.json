@@ -512,5 +512,518 @@
     "approvedBy": null,
     "sources": [],
     "notes": "Наименование и сайт требуют подтверждения права использования (ТЗ, раздел 1)."
+  },
+  {
+    "id": "mfo-srochnodengi",
+    "slug": "mfo-srochnodengi",
+    "name": "Срочноденьги",
+    "legalName": "ООО МКК «Срочноденьги»",
+    "cbrLicense": "2110552000304",
+    "officialUrl": "https://srochnodengi.ru/",
+    "domain": "srochnodengi.ru",
+    "colors": {
+      "c1": "#2F6FDE",
+      "c2": "#1B3F8A"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://srochnodengi.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-zaymer",
+    "slug": "mfo-zaymer",
+    "name": "Займер",
+    "legalName": "ПАО МФК «Займер»",
+    "cbrLicense": "651303532004088",
+    "officialUrl": "https://zaymer.ru/",
+    "domain": "zaymer.ru",
+    "colors": {
+      "c1": "#12A57A",
+      "c2": "#0A6B4F"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://zaymer.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-bistrodengi",
+    "slug": "mfo-bistrodengi",
+    "name": "Быстроденьги",
+    "legalName": null,
+    "cbrLicense": null,
+    "officialUrl": "https://bistrodengi.ru/",
+    "domain": "bistrodengi.ru",
+    "colors": {
+      "c1": "#6B5BD6",
+      "c2": "#3E3391"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://bistrodengi.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-moneyman",
+    "slug": "mfo-moneyman",
+    "name": "MoneyMan",
+    "legalName": "ООО МФК «Мани Мен»",
+    "cbrLicense": "2110177000478",
+    "officialUrl": "https://moneyman.ru/",
+    "domain": "moneyman.ru",
+    "colors": {
+      "c1": "#E07A2E",
+      "c2": "#9A4E15"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://moneyman.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-creditplus",
+    "slug": "mfo-creditplus",
+    "name": "КредитПлюс",
+    "legalName": "ООО МКК «Экофинанс»",
+    "cbrLicense": "651503045006452",
+    "officialUrl": "https://creditplus.ru/",
+    "domain": "creditplus.ru",
+    "colors": {
+      "c1": "#1E9BB5",
+      "c2": "#0F5F70"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://creditplus.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-oneclickmoney",
+    "slug": "mfo-oneclickmoney",
+    "name": "One click money",
+    "legalName": "АО «МКК УФ»",
+    "cbrLicense": "001503760007126",
+    "officialUrl": "https://oneclickmoney.ru/",
+    "domain": "oneclickmoney.ru",
+    "colors": {
+      "c1": "#C2456B",
+      "c2": "#7D2643"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://oneclickmoney.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-cashiro",
+    "slug": "mfo-cashiro",
+    "name": "Cashiro",
+    "legalName": null,
+    "cbrLicense": null,
+    "officialUrl": "https://cashiro.ru/",
+    "domain": "cashiro.ru",
+    "colors": {
+      "c1": "#4F8A2B",
+      "c2": "#2E5517"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://cashiro.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-vozmika",
+    "slug": "mfo-vozmika",
+    "name": "Возьмика",
+    "legalName": "ООО МКК «ДБ»",
+    "cbrLicense": "1903045009176",
+    "officialUrl": "https://vozmika.ru/",
+    "domain": "vozmika.ru",
+    "colors": {
+      "c1": "#8A6D1E",
+      "c2": "#574410"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://vozmika.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-dengisrazy",
+    "slug": "mfo-dengisrazy",
+    "name": "Деньги сразу",
+    "legalName": "ООО «МКК НФ»",
+    "cbrLicense": "1603760008057",
+    "officialUrl": "https://dengisrazy.ru/",
+    "domain": "dengisrazy.ru",
+    "colors": {
+      "c1": "#2F6FDE",
+      "c2": "#1B3F8A"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://dengisrazy.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-ykky",
+    "slug": "mfo-ykky",
+    "name": "Юкки",
+    "legalName": "ООО МКК «Стратосфера»",
+    "cbrLicense": "2004150009596",
+    "officialUrl": "https://ykky.ru/",
+    "domain": "ykky.ru",
+    "colors": {
+      "c1": "#12A57A",
+      "c2": "#0A6B4F"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://ykky.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-platiza",
+    "slug": "mfo-platiza",
+    "name": "Platiza",
+    "legalName": "ООО МКК «Мани Мен»",
+    "cbrLicense": "651203045001237",
+    "officialUrl": "https://platiza.ru/",
+    "domain": "platiza.ru",
+    "colors": {
+      "c1": "#6B5BD6",
+      "c2": "#3E3391"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://platiza.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-zaymigo",
+    "slug": "mfo-zaymigo",
+    "name": "Займиго",
+    "legalName": "ООО «Займиго МКК»",
+    "cbrLicense": "651303322004222",
+    "officialUrl": "https://zaymigo.ru/",
+    "domain": "zaymigo.ru",
+    "colors": {
+      "c1": "#E07A2E",
+      "c2": "#9A4E15"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://zaymigo.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-nadodeneg",
+    "slug": "mfo-nadodeneg",
+    "name": "Надо денег",
+    "legalName": null,
+    "cbrLicense": null,
+    "officialUrl": "https://nadodeneg.ru/",
+    "domain": "nadodeneg.ru",
+    "colors": {
+      "c1": "#1E9BB5",
+      "c2": "#0F5F70"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://nadodeneg.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-davaka",
+    "slug": "mfo-davaka",
+    "name": "Давака",
+    "legalName": "ООО «Да-кредит МКК»",
+    "cbrLicense": "2403322010013",
+    "officialUrl": "https://davaka.ru/",
+    "domain": "davaka.ru",
+    "colors": {
+      "c1": "#C2456B",
+      "c2": "#7D2643"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://davaka.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-budgett",
+    "slug": "mfo-budgett",
+    "name": "Бюджет",
+    "legalName": null,
+    "cbrLicense": null,
+    "officialUrl": "https://budgett.ru/",
+    "domain": "budgett.ru",
+    "colors": {
+      "c1": "#4F8A2B",
+      "c2": "#2E5517"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://budgett.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-joymoney",
+    "slug": "mfo-joymoney",
+    "name": "Joymoney",
+    "legalName": "ООО МФК «Джой Мани»",
+    "cbrLicense": "651403550005450",
+    "officialUrl": "https://joy.money/",
+    "domain": "joy.money",
+    "colors": {
+      "c1": "#8A6D1E",
+      "c2": "#574410"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://joy.money/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-migcredit",
+    "slug": "mfo-migcredit",
+    "name": "МигКредит",
+    "legalName": "ООО МФК «МигКредит»",
+    "cbrLicense": "2110177000037",
+    "officialUrl": "https://migcredit.ru/",
+    "domain": "migcredit.ru",
+    "colors": {
+      "c1": "#2F6FDE",
+      "c2": "#1B3F8A"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://migcredit.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-dobrozaim",
+    "slug": "mfo-dobrozaim",
+    "name": "ДоброЗайм",
+    "legalName": "АО МФК «Саммит»",
+    "cbrLicense": "2110177000192",
+    "officialUrl": "https://dobrozaim.ru/",
+    "domain": "dobrozaim.ru",
+    "colors": {
+      "c1": "#12A57A",
+      "c2": "#0A6B4F"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://dobrozaim.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
+  },
+  {
+    "id": "mfo-greenmoney",
+    "slug": "mfo-greenmoney",
+    "name": "ГринМани",
+    "legalName": "ООО МКК «СФ»",
+    "cbrLicense": "1903045009345",
+    "officialUrl": "https://greenmoney.ru/",
+    "domain": "greenmoney.ru",
+    "colors": {
+      "c1": "#6B5BD6",
+      "c2": "#3E3391"
+    },
+    "logo": null,
+    "partnership": "none",
+    "kind": "mfo",
+    "status": "draft",
+    "checkedAt": "2026-12-14",
+    "approvedBy": null,
+    "sources": [
+      {
+        "url": "https://greenmoney.ru/",
+        "title": "Официальный сайт МФО",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "notes": "Сайт сверен по справочникам МФО (1000bankov.ru, brobank.ru, bankiros.ru); условия — Сравни.ру. Проверьте номер в реестре Банка России."
   }
 ]
