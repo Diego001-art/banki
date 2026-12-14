@@ -92,6 +92,37 @@
       '<div class="oc-id"><h3>' + esc(o ? o.name : l.name) + "</h3><p>" + esc(o ? l.name : t.one) + "</p></div>" + mets + go +
       '</div><div class="oc-tags">' + tags.join("") + "</div></article>";
   }
+  /**
+   * Кредитные карты: строка как у витрин карт — миниатюра, банк и продукт, три показателя
+   * (льготный период, лимит, обслуживание), кнопка на сайт банка и плашки с условиями.
+   * Только данные из каталога: если показателя нет, пишем «на сайте банка». Рейтингов и отзывов нет.
+   * more — другие карты того же банка (раскрываются кнопкой «Ещё N предложений»).
+   */
+  var CC_LABELS = ["Льготный период", "Кредитный лимит", "Обслуживание"];
+  function ccRow(cat, o, l, t, hidden, base, more) {
+    var mets = o ? o.metrics : CC_LABELS.map(function (x) { return [x, null, null]; });
+    var href = o ? (o.affiliateUrl || o.url || l.url) : l.url;
+    var grace = o && o.metrics[0] && o.metrics[0][1];
+    var tags = [];
+    if (o) {
+      o.tags.forEach(function (x, i) { tags.push("<span" + (i ? "" : ' class="lead"') + ">" + esc(x) + "</span>"); });
+      if (o.affiliateUrl) tags.push('<span class="hl">Партнёрская ссылка</span>');
+      if (o.checkedAt) tags.push("<span>Проверено " + dateRu(o.checkedAt) + "</span>");
+      if (o.sourceUrl) tags.push('<a class="tag-link" href="' + esc(o.sourceUrl) + '" target="_blank" rel="noopener nofollow">Источник ↗</a>');
+    }
+    tags.push("<span>Сайт: " + esc(l.domain) + "</span>");
+    var n = more ? more.length : 0;
+    var moreBtn = n ? '<button type="button" class="oc-cc-more" aria-expanded="false">Ещё ' + n + " " + plural(n, "предложение", "предложения", "предложений") +
+      ' <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : "";
+    return '<article class="oc oc-cc"' + (hidden ? " hidden" : "") + '><div class="oc-cc-main">' + thumb(l, base, t.id) +
+      '<div class="oc-id"><h3>' + esc(l.name) + "</h3><p>" + esc(o ? o.name : t.one) + "</p>" + (grace ? '<small class="oc-cc-cap">' + esc(grace.replace(/^до\s+/, "")) + " без %</small>" : "") + "</div>" +
+      '<div class="oc-cc-mets">' + mets.map(function (m) {
+        return '<div class="oc-m"><span>' + esc(m[0]) + "</span>" + (m[1] ? "<b>" + esc(m[1]) + "</b>" : '<b class="na">на сайте банка</b>') + (m[2] ? "<small>" + esc(m[2]) + "</small>" : "") + "</div>";
+      }).join("") + "</div>" +
+      '<a class="oc-cc-go" href="' + esc(href) + '" target="_blank" rel="noopener' + (o && o.affiliateUrl ? " sponsored" : "") + '">На сайт банка</a>' +
+      '</div><div class="oc-cc-foot"><div class="oc-tags">' + tags.join("") + "</div>" + moreBtn + "</div>" +
+      (n ? '<div class="oc-cc-extra" hidden>' + more.map(function (x) { return ccRow(cat, x, l, t, false, base, null); }).join("") + "</div>" : "") + "</article>";
+  }
   /** Список предложений. Если условий ещё нет — список банков со ссылкой на их сайт. */
   function list(cat, cityId, type, bankId, shown, today, reverse) {
     var t = find(cat.types, type) || cat.types[0], items = offersOf(cat, cityId, t.id, bankId, today), fallback = false, rows = [];
@@ -101,7 +132,13 @@
     if (t.id === "micro" && !items.length) {
       t = find(cat.types, "cash") || t;
     }
-    if (items.length) {
+    if (items.length && t.id === "card") {
+      // кредитные карты: одна строка на банк, остальные карты банка — под «Ещё N предложений»
+      if (reverse) items = items.slice().reverse();
+      var groups = [], byBank = {};
+      items.forEach(function (o) { if (!byBank[o.lenderId]) { byBank[o.lenderId] = []; groups.push(byBank[o.lenderId]); } byBank[o.lenderId].push(o); });
+      groups.forEach(function (g, n) { rows.push(ccRow(cat, g[0], find(cat.lenders, g[0].lenderId), t, n >= shown, cat.base, g.slice(1))); });
+    } else if (items.length) {
       if (reverse) items = items.slice().reverse();
       items.forEach(function (o, n) { rows.push(row(cat, o, find(cat.lenders, o.lenderId), t, n >= shown, cat.base)); });
     } else {
@@ -114,7 +151,7 @@
         ls.push(l);
       });
       if (reverse) ls.reverse();
-      ls.forEach(function (l, n) { rows.push(row(cat, null, l, t, n >= shown, cat.base)); });
+      ls.forEach(function (l, n) { rows.push(t.id === "card" ? ccRow(cat, null, l, t, n >= shown, cat.base, null) : row(cat, null, l, t, n >= shown, cat.base)); });
     }
     var total = rows.length, rest = total - shown;
     return {

@@ -112,9 +112,21 @@
       });
       $("#moreBtn").addEventListener("click", function () {
         var from = shown; shown += CAT.pageSize; renderOffers();
-        var fresh = $$("#bankList .oc").slice(from, shown);
-        if (fresh[0]) fresh[0].querySelector(".oc-go").focus({ preventScroll: true });
+        var fresh = $$("#bankList > .oc").slice(from, shown);
+        var go = fresh[0] && fresh[0].querySelector(".oc-go, .oc-cc-go");
+        if (go) go.focus({ preventScroll: true });
         if (window.gsap && !reduce) gsap.from(fresh, { y: 20, opacity: 0, duration: 0.5, stagger: 0.04, ease: "power3.out", clearProps: "transform,opacity" });
+      });
+      // кредитные карты: «Ещё N предложений» раскрывает другие карты того же банка
+      $("#bankList").addEventListener("click", function (e) {
+        var b = e.target.closest(".oc-cc-more");
+        if (!b) return;
+        var box = b.closest(".oc-cc").querySelector(".oc-cc-extra");
+        if (!box) return;
+        var open = box.hidden;
+        box.hidden = !open;
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+        b.classList.toggle("on", open);
       });
       $("#bankFilterX").addEventListener("click", function () { BANK = null; shown = CAT.pageSize; renderOffers(); renderBanks(); });
       // плитки, меню и подвал — обычные ссылки: каждый продукт открывается своей страницей
@@ -609,7 +621,7 @@
       if ($(".tile")) tl.from(".tile", { y: 30, opacity: 0, duration: 0.8, stagger: 0.05, ease: "power3.out", clearProps: "transform,opacity" }, "-=.6");
       if ($(".hero-city")) gsap.to(".hero-city", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
       $$("[data-reveal]").forEach(function (el) { gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }); });
-      if ($("#bankList")) ScrollTrigger.create({ trigger: "#bankList", start: "top 88%", once: true, onEnter: function () { gsap.from("#bankList .oc:not([hidden])", { y: 20, opacity: 0, duration: 0.6, stagger: 0.04, ease: "power3.out", clearProps: "transform,opacity" }); } });
+      if ($("#bankList")) ScrollTrigger.create({ trigger: "#bankList", start: "top 88%", once: true, onEnter: function () { gsap.from("#bankList > .oc:not([hidden])", { y: 20, opacity: 0, duration: 0.6, stagger: 0.04, ease: "power3.out", clearProps: "transform,opacity" }); } });
       if (grid) ScrollTrigger.create({ trigger: "#bankGrid", start: "top 90%", once: true, onEnter: function () { gsap.from("#bankGrid .bt", { y: 20, opacity: 0, duration: 0.5, stagger: 0.025, ease: "power3.out", clearProps: "transform,opacity" }); } });
       if (rail) ScrollTrigger.create({ trigger: "#cityList", start: "top 90%", once: true, onEnter: function () { gsap.from("#cityList .ccard", { x: 60, opacity: 0, duration: 0.8, stagger: 0.04, ease: "power3.out", clearProps: "transform,opacity" }); } });
     }
