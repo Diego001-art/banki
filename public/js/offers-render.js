@@ -109,6 +109,8 @@
     var mets = o ? o.metrics : SHOW[t.id].map(function (x) { return [x, null, null]; });
     var href = o ? (o.affiliateUrl || o.url || l.url) : l.url;
     var grace = t.id === "card" && o && o.metrics[0] && o.metrics[0][1];
+    // в строке банка не повторяем вид продукта: «Кредитная карта «100 дней без %»» → «100 дней без %»
+    var pname = o ? (t.id === "card" ? o.name.replace(/^Кредитная карта\s+/i, "") : o.name) : t.one;
     var tags = [];
     if (o) {
       o.tags.forEach(function (x, i) { tags.push("<span" + (i ? "" : ' class="lead"') + ">" + esc(x) + "</span>"); });
@@ -120,10 +122,10 @@
     var n = more ? more.length : 0;
     var moreBtn = n ? '<button type="button" class="oc-cc-more" aria-expanded="false">Ещё ' + n + " " + plural(n, "предложение", "предложения", "предложений") +
       ' <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : "";
-    return '<article class="oc oc-cc"' + (hidden ? " hidden" : "") + '><div class="oc-cc-main">' + thumb(l, base, t.id) +
-      '<div class="oc-id"><h3>' + esc(l.name) + "</h3><p>" + esc(o ? o.name : t.one) + "</p>" + (grace ? '<small class="oc-cc-cap">' + esc(grace.replace(/^до\s+/, "")) + " без %</small>" : "") + "</div>" +
+    return '<article class="oc oc-cc"' + (hidden ? " hidden" : "") + '><div class="oc-cc-main' + (hasLogoTile(t.id) ? " has-logo" : "") + '">' + thumb(l, base, t.id) +
+      '<div class="oc-id"><h3>' + esc(l.name) + "</h3><p title=\"" + esc(pname) + "\">" + esc(pname) + "</p>" + (grace ? '<small class="oc-cc-cap">' + esc(grace.replace(/^до\s+/, "")) + " без %</small>" : "") + "</div>" +
       '<div class="oc-cc-mets' + (mets.length === 4 ? " m4" : "") + '">' + mets.map(function (m) {
-        return '<div class="oc-m"><span>' + esc(m[0]) + "</span>" + (m[1] ? "<b>" + esc(m[1]) + "</b>" : '<b class="na">' + (mets.length === 4 ? "—" : "на сайте банка") + "</b>") + (m[2] ? "<small>" + esc(m[2]) + "</small>" : "") + "</div>";
+        return '<div class="oc-m"><span>' + esc(m[0]) + "</span>" + (m[1] ? '<b title="' + esc(m[1]) + '">' + esc(m[1]) + "</b>" : '<b class="na">' + (mets.length === 4 ? "—" : "на сайте банка") + "</b>") + (m[2] ? "<small>" + esc(m[2]) + "</small>" : "") + "</div>";
       }).join("") + "</div>" +
       '<a class="oc-cc-go" href="' + esc(href) + '" target="_blank" rel="noopener' + (o && o.affiliateUrl ? " sponsored" : "") + '">На сайт банка</a>' +
       "</div>" + (tags.length || n || meta ? '<div class="oc-cc-foot"><div class="oc-tags">' + tags.join("") + "</div>" + (meta || moreBtn ? '<div class="oc-cc-side">' + meta + moreBtn + "</div>" : "") + "</div>" : "") +
