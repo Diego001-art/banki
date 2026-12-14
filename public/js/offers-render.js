@@ -110,7 +110,6 @@
       if (o.checkedAt) tags.push("<span>Проверено " + dateRu(o.checkedAt) + "</span>");
       if (o.sourceUrl) tags.push('<a class="tag-link" href="' + esc(o.sourceUrl) + '" target="_blank" rel="noopener nofollow">Источник ↗</a>');
     }
-    tags.push("<span>Сайт: " + esc(l.domain) + "</span>");
     var n = more ? more.length : 0;
     var moreBtn = n ? '<button type="button" class="oc-cc-more" aria-expanded="false">Ещё ' + n + " " + plural(n, "предложение", "предложения", "предложений") +
       ' <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : "";
@@ -120,7 +119,7 @@
         return '<div class="oc-m"><span>' + esc(m[0]) + "</span>" + (m[1] ? "<b>" + esc(m[1]) + "</b>" : '<b class="na">на сайте банка</b>') + (m[2] ? "<small>" + esc(m[2]) + "</small>" : "") + "</div>";
       }).join("") + "</div>" +
       '<a class="oc-cc-go" href="' + esc(href) + '" target="_blank" rel="noopener' + (o && o.affiliateUrl ? " sponsored" : "") + '">На сайт банка</a>' +
-      '</div><div class="oc-cc-foot"><div class="oc-tags">' + tags.join("") + "</div>" + moreBtn + "</div>" +
+      "</div>" + (tags.length || n ? '<div class="oc-cc-foot"><div class="oc-tags">' + tags.join("") + "</div>" + moreBtn + "</div>" : "") +
       (n ? '<div class="oc-cc-extra" hidden>' + more.map(function (x) { return ccRow(cat, x, l, t, false, base, null); }).join("") + "</div>" : "") + "</article>";
   }
   /** Список предложений. Если условий ещё нет — список банков со ссылкой на их сайт. */
