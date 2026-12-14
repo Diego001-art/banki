@@ -4,7 +4,7 @@
  * тексты подсказок — из страниц продуктов (content/product-pages.json).
  */
 import type { ReactNode } from "react";
-import { cities, cityPath, guides, site, t, types, visibleLenders } from "@/lib/content";
+import { cities, cityPath, guides, site, t, types, visibleBanks } from "@/lib/content";
 import { asset, href } from "@/lib/paths";
 import { Deck } from "./Deck";
 import { defaultCity } from "./Header";
@@ -108,7 +108,7 @@ const ICONS: Record<string, ReactNode> = {
 
 export function HomeStrip() {
   const items: [string, ReactNode][] = [
-    ["bank", <><b>{visibleLenders.length} банков</b> в каталоге</>],
+    ["bank", <><b>{visibleBanks.length} банков</b> в каталоге</>],
     ["pin", <><b>{liveCities.length} городов</b> России</>],
     ["chart", <>Средние ставки — <b>по данным Банка России</b></>],
     ["doc", <>Условия — <b>с источником и датой проверки</b></>],
@@ -279,14 +279,14 @@ export function HomeHelp() {
 /* ── 5. Банки: карточка-приглашение и плитки банков ── */
 
 export function HomeBanks() {
-  const top = visibleLenders.slice(0, 6);
+  const top = visibleBanks.slice(0, 6);
   return (
     <section className="sec wrap" id="banks">
       <h2 className="hm-center hm-sec-h">Банки и их предложения</h2>
       <div className="hm-banks" data-reveal>
         <div className="hm-banks-promo">
           <b>Каталог банков</b>
-          <span>{visibleLenders.length} банков: официальные сайты и продукты по городам</span>
+          <span>{visibleBanks.length} банков: официальные сайты и продукты по городам</span>
           </div>
         <ul className="hm-banks-list">
           {top.map((l) => (
@@ -347,7 +347,7 @@ export function HomeGuide() {
 
 export function HomeAbout() {
   const facts: [string, string][] = [
-    [String(visibleLenders.length), "банков в каталоге"],
+    [String(visibleBanks.length), "банков в каталоге"],
     [String(liveCities.length), "городов России"],
     [String(types.length), "видов продуктов"],
     ["ЦБ", "источник средних ставок"],
@@ -450,7 +450,7 @@ export function HomeSeoLinks() {
   const top = liveCities.slice(0, 24);
   const cols: { h: string; links: [string, string][] }[] = [
     { h: "Кредиты и карты", links: [...types.map((x) => [x.name, "/" + x.slug + "/"] as [string, string]), ["Калькулятор платежа", "/kalkulyator/"]] },
-    { h: "Банки", links: visibleLenders.slice(0, 10).map((l) => [l.name, "/banki/" + l.slug + "/"] as [string, string]) },
+    { h: "Банки", links: visibleBanks.slice(0, 10).map((l) => [l.name, "/banki/" + l.slug + "/"] as [string, string]) },
     { h: "Кредиты в городах", links: top.slice(0, 12).map((c) => ["Кредиты в " + c.nameIn, cityPath(c)] as [string, string]) },
     { h: "Ещё города", links: top.slice(12).map((c) => ["Кредиты в " + c.nameIn, cityPath(c)] as [string, string]) },
   ];
