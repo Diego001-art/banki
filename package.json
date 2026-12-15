@@ -9,7 +9,7 @@
     "vendor": "node scripts/copy-vendor.mjs",
     "prebuild": "npm run vendor && npm run validate",
     "build": "next build",
-    "postbuild": "tsx scripts/build-sitemap.ts --check && tsx scripts/build-admin-catalog.ts",
+    "postbuild": "tsx scripts/build-sitemap.ts --check && tsx scripts/build-admin-catalog.ts && node scripts/strip-rsc.mjs",
     "test": "vitest run",
     "lint": "eslint .",
     "format": "prettier --write .",
