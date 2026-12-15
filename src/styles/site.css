@@ -343,4 +343,7 @@ footer{margin-top:clamp(56px,7vw,96px);background:var(--white);color:var(--ink-2
   .foot-city{padding-top:22px;border-top:1px solid var(--line)}
   .foot-bottom{margin-top:26px;font-size:12px;gap:10px}
   .foot-bottom p{line-height:1.5}
+  /* одна сетка для всех колонок: «Сервис» и второй столбец городов начинаются по одной линии */
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .foot-grid .foot-cities{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:16px}
 }
