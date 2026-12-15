@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { regions } from "@/lib/content";
-import { NB, cityLinks, cityToRegion, fix, money, pct1, pct2, signed } from "@/lib/stats-fmt";
+import { NB, cityLinks, fix, money, pct1, pct2, signed } from "@/lib/stats-fmt";
 import { StatsShell } from "@/components/StatsShell";
 
 /**
@@ -23,6 +23,15 @@ const sources = [...loans.sources, ...(MORTGAGE_SRC ? [{ name: "Банк Рос�
 const yoy = (a: number, b: number) => (b > 0 ? (a / b - 1) * 100 : null);
 const nonMortgage = (mv: number, mm: number | undefined) => (mm !== undefined && mv - mm > 0 ? mv - mm : null);
 
+/** Числа всех регионов для браузера: файл site-data/stats-ln.json. */
+export const lnClient = () => ({
+  max: MAX, tail: YOY_TAIL.replace(/ /g, NB), ru: { mv: loans.russia.monthVolume },
+  r: Object.fromEntries(regions.filter((x) => loans.regions[x.id]).map((x) => {
+    const s = loans.regions[x.id];
+    return [x.id, { n: x.name, mv: s.monthVolume, mp: s.monthVolumePrev, d: s.debt, dp: s.debtPrev, od: s.overdue, mm: mortgage.regions[x.id]?.monthVolume ?? null }];
+  })),
+});
+
 export function LoansStats({ regionId, typeSlug }: { regionId: string; typeSlug: string }) {
   const r = loans.regions[regionId];
   const reg = regions.find((x) => x.id === regionId);
@@ -36,17 +45,9 @@ export function LoansStats({ regionId, typeSlug }: { regionId: string; typeSlug:
   const mshare = mm !== undefined && r.monthVolume > 0 ? (mm / r.monthVolume) * 100 : 0;
   const mshareR = (mmR / R.monthVolume) * 100;
   const g = yoy(r.debt, r.debtPrev);
-  const client = {
-    max: MAX, tail: YOY_TAIL.replace(/ /g, NB), ru: { mv: R.monthVolume },
-    r: Object.fromEntries(regions.filter((x) => loans.regions[x.id]).map((x) => {
-      const s = loans.regions[x.id];
-      return [x.id, { n: x.name, mv: s.monthVolume, mp: s.monthVolumePrev, d: s.debt, dp: s.debtPrev, od: s.overdue, mm: mortgage.regions[x.id]?.monthVolume ?? null, l: cityLinks(x.id, typeSlug) }];
-    })),
-    c: cityToRegion(),
-  };
   return (
     <StatsShell
-      attr="ln" blockId="lnStatsBlock" scriptId="lnStats" regionId={regionId} regionName={reg.name}
+      attr="ln" blockId="lnStatsBlock" file="stats-ln" typeSlug={typeSlug} regionId={regionId} regionName={reg.name}
       title="Кредиты населению: статистика по региону" sub="данные Банка России, октябрь 2026 года"
       label="Выдано кредитов физическим лицам в октябре 2026 года"
       big={money(r.monthVolume)}
@@ -60,7 +61,7 @@ export function LoansStats({ regionId, typeSlug }: { regionId: string; typeSlug:
           hint: <p className="ccs-hint">Задолженность по кредитам физлиц {loans.debtDateLabel}: <b data-ln="debt">{fix(r.debt / 1000, 1)}</b>{NB}млрд{NB}₽ (<span data-ln="dg">{g === null ? "—" : signed(g)}</span>{NB}за{NB}год)</p> },
         { id: "sc2", title: "Доля ипотеки в выдачах октября", val: pct1(mshare), v: mshare, max: MAX[1], avg: mshareR, avgTxt: pct1(mshareR) },
       ]}
-      links={cityLinks(regionId, typeSlug)} sources={sources} notes={[loans.notes]} client={client}
+      links={cityLinks(regionId, typeSlug)} sources={sources} notes={[loans.notes]} client={lnClient()}
     />
   );
 }

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { regions } from "@/lib/content";
-import { NB, cityLinks, cityToRegion, dec, pct1, signed } from "@/lib/stats-fmt";
+import { NB, cityLinks, dec, pct1, signed } from "@/lib/stats-fmt";
 import { StatsShell } from "@/components/StatsShell";
 
 /**
@@ -16,6 +16,15 @@ const cards: Cards = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data/s
 export const EXTREME_YOY = 30;
 const count = (k: number) => (k >= 1000 ? dec(k / 1000) + NB + "млн" : Math.round(k) + NB + "тыс.");
 
+/** Числа всех регионов для браузера: файл site-data/stats-dc.json. */
+export const dcClient = () => ({
+  ru: { d: cards.russia.debit },
+  r: Object.fromEntries(regions.filter((x) => cards.regions[x.id]).map((x) => {
+    const s = cards.regions[x.id];
+    return [x.id, { n: x.name, t: s.total, d: s.debit, a: s.active, p: s.debit0 }];
+  })),
+});
+
 export function DebitStats({ regionId, typeSlug }: { regionId: string; typeSlug: string }) {
   const r = cards.regions[regionId];
   const reg = regions.find((x) => x.id === regionId);
@@ -24,17 +33,9 @@ export function DebitStats({ regionId, typeSlug }: { regionId: string; typeSlug:
   const y = r.debit0 > 0 ? (r.debit / r.debit0 - 1) * 100 : null;
   const act = r.debit > 0 ? (r.active / r.debit) * 100 : 0, actR = (R.active / R.debit) * 100;
   const sh = r.total > 0 ? (r.debit / r.total) * 100 : 0, shR = (R.debit / R.total) * 100;
-  const client = {
-    ru: { d: R.debit },
-    r: Object.fromEntries(regions.filter((x) => cards.regions[x.id]).map((x) => {
-      const s = cards.regions[x.id];
-      return [x.id, { n: x.name, t: s.total, d: s.debit, a: s.active, p: s.debit0, l: cityLinks(x.id, typeSlug) }];
-    })),
-    c: cityToRegion(),
-  };
   return (
     <StatsShell
-      attr="dc" blockId="dcStatsBlock" scriptId="dcStats" regionId={regionId} regionName={reg.name}
+      attr="dc" blockId="dcStatsBlock" file="stats-dc" typeSlug={typeSlug} regionId={regionId} regionName={reg.name}
       title="Дебетовые карты: статистика по региону" sub={"данные Банка России " + cards.dateLabel}
       label="Дебетовых карт в регионе"
       big={count(r.debit)}
@@ -44,7 +45,7 @@ export function DebitStats({ regionId, typeSlug }: { regionId: string; typeSlug:
         { id: "sc1", title: "Карты, которыми пользовались с начала 2026 года", val: pct1(act), v: act, max: 100, avg: actR, avgTxt: pct1(actR) },
         { id: "sc2", title: "Доля дебетовых среди всех платёжных карт", val: pct1(sh), v: sh, max: 100, avg: shR, avgTxt: pct1(shR) },
       ]}
-      links={cityLinks(regionId, typeSlug)} sources={cards.sources} notes={[cards.notes]} client={client}
+      links={cityLinks(regionId, typeSlug)} sources={cards.sources} notes={[cards.notes]} client={dcClient()}
     />
   );
 }

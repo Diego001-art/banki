@@ -29,7 +29,8 @@ export function Calculator({ cityId, cityIn, head = true }: { cityId: string; ci
           </label>
           <label className="fld full"><span>Город</span>
             <select id="citySelect" defaultValue={cityId}>
-              {cities.filter((c) => c.indexStatus !== "archived").map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              {/* остальные города скрипт страницы добавляет из каталога (site-data/catalog.json): сотни <option> в HTML не нужны */}
+              <option value={cityId}>{cities.find((c) => c.id === cityId)?.name}</option>
             </select>
           </label>
         </div>

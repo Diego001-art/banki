@@ -1,12 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import { cities, regions } from "@/lib/content";
+import { regions } from "@/lib/content";
 import { cityLinks as cityLinksOf } from "@/lib/stats-fmt";
+import { dataUrl } from "@/lib/data-url";
 
 /**
  * «Ипотека: статистика по региону»: только числа из data/stats/mortgage.json (Банк России).
  * Первое значение считается при сборке для города по умолчанию; при смене города
- * public/js/site.js (statsBlock) берёт данные всех регионов из <script id="mtStats"> и пересчитывает блок.
+ * public/js/site.js (statsBlock) берёт данные всех регионов из статического файла site-data/stats-mt.json и пересчитывает блок.
  * Формат чисел здесь и в site.js (stDec/stInt/stFix) должен совпадать.
  */
 type Reg = {
@@ -35,22 +36,22 @@ const yoyTxt = (y: number) => (y >= 0 ? "+" : "−") + dec(Math.abs(y)) + "%" + 
 const odOf = (r: Reg) => (r.debt > 0 ? (r.overdue / r.debt) * 100 : 0);
 const w = (v: number, max: number) => Math.min(100, (v / max) * 100);
 
+/** Числа всех регионов для браузера: файл site-data/stats-mt.json. */
+export const mtClient = () => ({
+  max: MAX, yoyTail: YOY_TAIL.replace(/ /g, NB), ru: { yc: stats.russia.ytdCount },
+  r: Object.fromEntries(regions.filter((x) => stats.regions[x.id]).map((x) => {
+    const s = stats.regions[x.id];
+    return [x.id, { n: x.name, mc: s.monthCount, mv: s.monthVolume, yc: s.ytdCount, yv: s.ytdVolume, pc: s.prevCount, rate: s.rate, term: s.termMonths, debt: s.debt, od: s.overdue }];
+  })),
+});
+
 export function MortgageStats({ regionId, typeSlug }: { regionId: string; typeSlug: string }) {
   const r = stats.regions[regionId];
   const reg = regions.find((x) => x.id === regionId);
   if (!r || !reg) return null;
   const R = stats.russia;
   const y = yoyOf(r);
-  const cityLinks = (rid: string) => cityLinksOf(rid, typeSlug);
-  const client = {
-    max: MAX, yoyTail: YOY_TAIL.replace(/ /g, NB), ru: { yc: R.ytdCount },
-    r: Object.fromEntries(regions.filter((x) => stats.regions[x.id]).map((x) => {
-      const s = stats.regions[x.id];
-      return [x.id, { n: x.name, mc: s.monthCount, mv: s.monthVolume, yc: s.ytdCount, yv: s.ytdVolume, pc: s.prevCount, rate: s.rate, term: s.termMonths, debt: s.debt, od: s.overdue, l: cityLinks(x.id) }];
-    })),
-    c: Object.fromEntries(cities.map((c) => [c.id, c.regionId])),
-  };
-  const links = cityLinks(regionId);
+  const links = cityLinksOf(regionId, typeSlug);
   const scale = (id: string, title: string, val: string, fill: number, mark: number, avgTxt: string, extra?: React.ReactNode) => (
     <div className="ccs-scale" data-mt={id}>
       <div className="ccs-row"><span>{title}</span><b data-mt="v">{val}</b></div>
@@ -61,7 +62,7 @@ export function MortgageStats({ regionId, typeSlug }: { regionId: string; typeSl
   );
   const yrs = (m: number) => dec(m / 12) + NB + "года";
   return (
-    <section className="sec wrap ccs" id="mtStatsBlock" aria-label="Ипотека: статистика по региону" data-region={regionId}>
+    <section className="sec wrap ccs" id="mtStatsBlock" data-slug={typeSlug} data-src={dataUrl("stats-mt", mtClient())} aria-label="Ипотека: статистика по региону" data-region={regionId}>
       <div className="ccs-card">
         <div className="ccs-head">
           <h2>Ипотека: статистика по региону</h2>
@@ -94,7 +95,6 @@ export function MortgageStats({ regionId, typeSlug }: { regionId: string; typeSl
           <p className="ccs-note">{stats.notes}</p>
         </div>
       </div>
-      <script type="application/json" id="mtStats" dangerouslySetInnerHTML={{ __html: JSON.stringify(client).replace(/</g, "\\u003c") }} />
     </section>
   );
 }

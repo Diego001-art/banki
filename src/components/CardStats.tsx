@@ -1,12 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import { cities, regions } from "@/lib/content";
+import { regions } from "@/lib/content";
 import { cityLinks as cityLinksOf } from "@/lib/stats-fmt";
+import { dataUrl } from "@/lib/data-url";
 
 /**
  * «Кредитные карты: статистика по региону»: только числа из data/stats/credit-cards.json (Банк России).
  * Первое значение считается при сборке для города по умолчанию; при смене города
- * public/js/site.js берёт данные всех регионов из <script id="ccStats"> и пересчитывает блок (счётчик и шкалы).
+ * public/js/site.js берёт данные всех регионов из статического файла site-data/stats-cc.json и пересчитывает блок (счётчик и шкалы).
  * Формат чисел здесь и в site.js (ccFmt*) должен совпадать.
  */
 type Reg = { cbrName: string; total: number; credit: number; active: number; credit0: number };
@@ -24,6 +25,16 @@ export const fmtPct = (p: number) => (p > 0 && p < 0.1 ? "менее 0,1" : dec(
 const yoyOf = (r: Reg) => (r.credit0 > 0 ? ((r.credit / r.credit0) - 1) * 100 : null);
 const fmtYoy = (y: number) => (y >= 0 ? "+" : "−") + dec(Math.abs(y)) + "%" + NB + "за" + NB + "год";
 
+/** Числа всех регионов для браузера: файл site-data/stats-cc.json (города региона и город→регион скрипт берёт из каталога). */
+export const ccClient = () => ({
+  ru: { sc: (stats.russia.credit / stats.russia.total) * 100, ac: (stats.russia.active / stats.russia.credit) * 100 },
+  d: stats.dateLabel,
+  r: Object.fromEntries(regions.filter((x) => stats.regions[x.id]).map((x) => {
+    const s = stats.regions[x.id];
+    return [x.id, { n: x.name, t: s.total, c: s.credit, a: s.active, p: s.credit0, rc: stats.russia.credit }];
+  })),
+});
+
 export function CardStats({ regionId, typeSlug }: { regionId: string; typeSlug: string }) {
   const r = stats.regions[regionId];
   const reg = regions.find((x) => x.id === regionId);
@@ -33,19 +44,9 @@ export function CardStats({ regionId, typeSlug }: { regionId: string; typeSlug: 
   const actC = r.credit > 0 ? (r.active / r.credit) * 100 : 0, actR = (R.active / R.credit) * 100;
   const y = yoyOf(r);
   const inRu = (r.credit / R.credit) * 100;
-  const cityLinks = (rid: string) => cityLinksOf(rid, typeSlug);
-  const client = {
-    ru: { sc: shareR, ac: actR },
-    d: stats.dateLabel,
-    r: Object.fromEntries(regions.filter((x) => stats.regions[x.id]).map((x) => {
-      const s = stats.regions[x.id];
-      return [x.id, { n: x.name, t: s.total, c: s.credit, a: s.active, p: s.credit0, rc: R.credit, l: cityLinks(x.id) }];
-    })),
-    c: Object.fromEntries(cities.map((c) => [c.id, c.regionId])),
-  };
-  const links = cityLinks(regionId);
+  const links = cityLinksOf(regionId, typeSlug);
   return (
-    <section className="sec wrap ccs" id="ccStatsBlock" aria-label="Кредитные карты: статистика по региону" data-region={regionId}>
+    <section className="sec wrap ccs" id="ccStatsBlock" aria-label="Кредитные карты: статистика по региону" data-region={regionId} data-slug={typeSlug} data-src={dataUrl("stats-cc", ccClient())}>
       <div className="ccs-card">
         <div className="ccs-head">
           <h2>Кредитные карты: статистика по региону</h2>
@@ -81,7 +82,6 @@ export function CardStats({ regionId, typeSlug }: { regionId: string; typeSlug: 
           <p className="ccs-note">Количество карт — по данным отчётности кредитных организаций в территориальном разрезе. Тыс. шт. округлены.</p>
         </div>
       </div>
-      <script type="application/json" id="ccStats" dangerouslySetInnerHTML={{ __html: JSON.stringify(client).replace(/</g, "\\u003c") }} />
     </section>
   );
 }

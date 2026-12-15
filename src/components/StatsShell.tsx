@@ -1,15 +1,16 @@
 import type { ReactNode } from "react";
-import { clampW, jsonForScript } from "@/lib/stats-fmt";
+import { clampW } from "@/lib/stats-fmt";
+import { dataUrl } from "@/lib/data-url";
 
 /**
  * Общая разметка блока «статистика по региону» (классы ccs-*). Клиентская часть — statsBlock({...}) в public/js/site.js:
- * элементы находятся по атрибуту data-<attr>="…", числа берутся из <script type="application/json" id=scriptId>.
+ * элементы находятся по атрибуту data-<attr>="…", числа регионов скрипт берёт из статического файла data-src (site-data/<file>.json), а не из HTML.
  */
 export type ScaleDef = { id: string; title: string; val: string; v: number; max: number; avg: number; avgTxt: string; hint?: ReactNode };
 export type YoyDef = { y: number | null; text: string; extreme?: boolean };
 
 export function StatsShell(p: {
-  attr: string; blockId: string; scriptId: string; regionId: string; regionName: string; title: string;
+  attr: string; blockId: string; file: string; typeSlug: string; regionId: string; regionName: string; title: string;
   sub: ReactNode; label: string; big: string; bigTo?: number; yoy: YoyDef; lines: ReactNode;
   scales: ScaleDef[]; links: [string, string][]; sources: { name: string; url: string }[]; notes: string[]; client: unknown;
 }) {
@@ -17,7 +18,7 @@ export function StatsShell(p: {
   const d = (v: string) => ({ [a]: v });
   const y = p.yoy.y;
   return (
-    <section className="sec wrap ccs" id={p.blockId} aria-label={p.title} data-region={p.regionId}>
+    <section className="sec wrap ccs" id={p.blockId} aria-label={p.title} data-region={p.regionId} data-slug={p.typeSlug} data-src={dataUrl(p.file, p.client)}>
       <div className="ccs-card">
         <div className="ccs-head">
           <h2>{p.title}</h2>
@@ -51,7 +52,6 @@ export function StatsShell(p: {
           {p.notes.map((n) => <p className="ccs-note" key={n}>{n}</p>)}
         </div>
       </div>
-      <script type="application/json" id={p.scriptId} dangerouslySetInnerHTML={{ __html: jsonForScript(p.client) }} />
     </section>
   );
 }

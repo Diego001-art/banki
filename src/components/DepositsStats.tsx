@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { regions } from "@/lib/content";
-import { NB, cityLinks, cityToRegion, dec, money, pct1, signed } from "@/lib/stats-fmt";
+import { NB, cityLinks, dec, money, pct1, signed } from "@/lib/stats-fmt";
 import { StatsShell } from "@/components/StatsShell";
 
 /**
@@ -26,6 +26,15 @@ export const ratioParts = (deposits: number, debt: number): [string, string, str
   return k >= 1 ? ["Сбережения больше долга по кредитам в" + NB, dec(k, 2), NB + "раза"] : ["Долг по кредитам больше сбережений в" + NB, dec(debt / deposits, 2), NB + "раза"];
 };
 
+/** Числа всех регионов для браузера: файл site-data/stats-db.json. */
+export const dbClient = () => ({
+  max: MAX, ru: { dep: dep.russia.deposits },
+  r: Object.fromEntries(regions.filter((x) => dep.regions[x.id]).map((x) => {
+    const s = dep.regions[x.id];
+    return [x.id, { n: x.name, dp: s.deposits, pp: s.depositsPrev, rb: s.depositsRub, ld: loans.regions[x.id]?.debt ?? null }];
+  })),
+});
+
 export function DepositsStats({ regionId, typeSlug }: { regionId: string; typeSlug: string }) {
   const r = dep.regions[regionId];
   const reg = regions.find((x) => x.id === regionId);
@@ -37,17 +46,9 @@ export function DepositsStats({ regionId, typeSlug }: { regionId: string; typeSl
   const rubR = (R.depositsRub / R.deposits) * 100;
   const debt = loans.regions[regionId]?.debt;
   const ratio = debt !== undefined ? ratioParts(r.deposits, debt) : null;
-  const client = {
-    max: MAX, ru: { dep: R.deposits },
-    r: Object.fromEntries(regions.filter((x) => dep.regions[x.id]).map((x) => {
-      const s = dep.regions[x.id];
-      return [x.id, { n: x.name, dp: s.deposits, pp: s.depositsPrev, rb: s.depositsRub, ld: loans.regions[x.id]?.debt ?? null, l: cityLinks(x.id, typeSlug) }];
-    })),
-    c: cityToRegion(),
-  };
   return (
     <StatsShell
-      attr="db" blockId="dbStatsBlock" scriptId="dbStats" regionId={regionId} regionName={reg.name}
+      attr="db" blockId="dbStatsBlock" file="stats-db" typeSlug={typeSlug} regionId={regionId} regionName={reg.name}
       title="Вклады: статистика по региону" sub={"данные Банка России " + dep.dateLabel}
       label="Вклады и средства на счетах жителей региона"
       big={money(r.deposits)}
@@ -60,7 +61,7 @@ export function DepositsStats({ regionId, typeSlug }: { regionId: string; typeSl
         { id: "sc1", title: "Доля сбережений в рублях", val: pct1(rub), v: rub, max: MAX[0], avg: rubR, avgTxt: pct1(rubR) },
         { id: "sc2", title: "Прирост за год", val: y === null ? "—" : signed(y).replace(/^\+/, ""), v: y ?? 0, max: MAX[1], avg: yR, avgTxt: signed(yR).replace(/^\+/, "") },
       ]}
-      links={cityLinks(regionId, typeSlug)} sources={sources} notes={[dep.notes]} client={client}
+      links={cityLinks(regionId, typeSlug)} sources={sources} notes={[dep.notes]} client={dbClient()}
     />
   );
 }

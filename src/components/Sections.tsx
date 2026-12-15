@@ -27,31 +27,3 @@ export function About() {
     </section>
   );
 }
-
-export function CitiesRail({ cityId }: { cityId: string }) {
-  const cat = catalog();
-  return (
-    <section className="sec" id="cities">
-      <div className="wrap">
-        <div className="sec-head" data-reveal>
-          <h2 data-t="cities.title">{t("cities.title")}</h2>
-          <p data-t="cities.text">{t("cities.text")}</p>
-        </div>
-        <div className="city-tools">
-          <label className="fld"><span>Найти город</span><input type="search" id="citySearch" placeholder="Например, Екатеринбург" /></label>
-          <div className="arrows">
-            <button className="arw" type="button" id="railPrev" aria-label="Прокрутить назад"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
-            <button className="arw" type="button" id="railNext" aria-label="Прокрутить вперёд"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
-          </div>
-        </div>
-        <div className="rail" id="cityList" dangerouslySetInnerHTML={{ __html: render().rail(cat, cityId) }} />
-        <p className="empty" id="cityEmpty" hidden>Такого города пока нет в списке — выберите ближайший или смотрите предложения по Москве.</p>
-      </div>
-    </section>
-  );
-}
-
-/** Каталог для скрипта страницы. */
-export function CatalogData() {
-  return <script type="application/json" id="siteData" dangerouslySetInnerHTML={{ __html: JSON.stringify(catalog()).replace(/</g, "\\u003c") }} />;
-}
