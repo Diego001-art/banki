@@ -71,11 +71,12 @@ export const RegionsSchema = z.object({
 export const LocalFactSchema = z.object({ text: z.string().min(1), source: SourceSchema });
 
 export const CitySchema = z.object({
-  id: z.string().regex(/^[a-z0-9]+$/),
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string().min(1),
   nameIn: z.string().min(1),
   regionId: z.string().min(1),
+  /** Регулярное выражение (без учёта регистра) для определения города по IP: проверяется и на исходном названии, и на упрощённом (canon в public/js/site.js). Новые города — «^<canon названия>$». */
   geoMatch: z.string().min(1),
   banner: z.string().min(1),
   thumb: z.string().min(1),

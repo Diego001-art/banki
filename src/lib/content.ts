@@ -81,8 +81,12 @@ export function offersInCity(c: City, type?: string) {
 export const affiliateFor = (p: Pick<Product, "lenderId" | "productType">): string | null =>
   referrals.find((r) => r.active && r.lenderId === p.lenderId && r.type === p.productType)?.url ?? null;
 
-/** Компактный каталог для браузера: только то, что прошло публикационный шлюз. */
+/** Компактный каталог для браузера: только то, что прошло публикационный шлюз. Строится один раз за сборку. */
+let catalogMemo: ReturnType<typeof buildCatalog> | null = null;
 export function catalog() {
+  return (catalogMemo ??= buildCatalog());
+}
+function buildCatalog() {
   return {
     base: BASE_PATH,
     pageSize: 10,
@@ -103,6 +107,30 @@ export function catalog() {
   };
 }
 export type Catalog = ReturnType<typeof catalog>;
+
+/**
+ * Каталог в виде статического файла site-data/catalog.json (его читает public/js/site.js). Одинаков для всех страниц,
+ * поэтому в HTML не встраивается. Фото города по умолчанию (img/cities/<id>.webp и sm/<id>.webp) в файл не пишется —
+ * скрипт достраивает путь сам; пишутся только отличающиеся (общее фото у нескольких городов).
+ */
+let catalogJsonMemo: string | null = null;
+export function catalogJson(): string {
+  if (!catalogJsonMemo) {
+    const cat = catalog();
+    const slim = {
+      ...cat,
+      cities: cat.cities.map((c) => {
+        const o: Record<string, unknown> = { ...c };
+        if (c.banner === "img/cities/" + c.id + ".webp") delete o.banner;
+        if (c.thumb === "img/cities/sm/" + c.id + ".webp") delete o.thumb;
+        if (!c.center) delete o.center;
+        return o;
+      }),
+    };
+    catalogJsonMemo = JSON.stringify(slim);
+  }
+  return catalogJsonMemo;
+}
 
 /** Тот же рендерер, что и в браузере (public/js/offers-render.js). */
 type Renderer = {

@@ -13,8 +13,9 @@ export const signed = (y: number, d = 1) => (y >= 0 ? "+" : "−") + dec(Math.ab
 export const money = (mln: number) => (mln >= 1e6 ? fix(mln / 1e6, 2) + NB + "трлн" + NB + "₽" : fix(mln / 1000, 1) + NB + "млрд" + NB + "₽");
 export const clampW = (v: number, max: number) => Math.max(0, Math.min(100, (v / max) * 100));
 
-/** Города региона на сайте: ссылки на ту же услугу (typeSlug) для города. */
-export const cityLinks = (rid: string, typeSlug: string) => cities.filter((c) => c.regionId === rid && c.indexStatus !== "archived").map((c) => [c.name, href(servicePath(typeSlug, c))] as [string, string]);
-export const cityToRegion = () => Object.fromEntries(cities.map((c) => [c.id, c.regionId]));
+/** Сколько городов региона перечисляется в тексте блока (в HTML и при смене города в браузере, см. REGION_LINKS в site.js). */
+export const REGION_LINKS = 30;
+/** Города региона на сайте: ссылки на ту же услугу (typeSlug) для города. Список — для HTML; остальное скрипт строит из каталога. */
+export const cityLinks = (rid: string, typeSlug: string) => cities.filter((c) => c.regionId === rid && c.indexStatus !== "archived").slice(0, REGION_LINKS).map((c) => [c.name, href(servicePath(typeSlug, c))] as [string, string]);
 /** JSON для <script type="application/json">: «<» экранируется. */
 export const jsonForScript = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
