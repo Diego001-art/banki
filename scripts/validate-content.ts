@@ -26,7 +26,7 @@ unique("гид.slug", guides.map((g) => g.slug));
 unique("виды.slug", types.map((t) => t.slug));
 
 // Корневые адреса, которые не должны совпадать с id городов (старые редиректы /kazan/)
-const reserved = new Set(["kredity", "potrebitelskiy", "ipoteka", "avtokredity", "kreditnye-karty", "debetovye-karty", "vklady", "pod-zalog", "refinansirovanie", "banki", "goroda", "gid", "kalkulyator", "o-proekte", "kontakty", "mikrozaymy", "biznes", "pravovaya-informatsiya", "admin", "data", "img", "js", "vendor"]);
+const reserved = new Set(["kredity", "potrebitelskiy", "ipoteka", "avtokredity", "kreditnye-karty", "debetovye-karty", "vklady", "pod-zalog", "refinansirovanie", "banki", "goroda", "gid", "kalkulyator", "o-proekte", "kontakty", "mikrozaymy", "biznes", "pravovaya-informatsiya", "admin", "data", "site-data", "img", "js", "vendor"]);
 cities.forEach((c) => { if (reserved.has(c.id)) err(`город ${c.id}: id совпадает с разделом сайта`); });
 // Адреса /<вид>/<город>/: slug города — часть URL; старые /<id города>/ не должны совпадать со slug видов
 const typeSlugs = new Set(types.map((x) => x.slug));
@@ -42,8 +42,11 @@ regions.forEach((r) => { if (!districtIds.has(r.districtId)) err(`регион $
 cities.forEach((c) => { if (!regionIds.has(c.regionId)) err(`город ${c.id}: нет региона ${c.regionId}`); });
 
 const pub = (p: string) => path.join("public", p);
+// Фото городов добавляются отдельно от данных: нехватка файла — предупреждение, сборку не останавливает (на странице будет битая картинка).
+// thumb сейчас нигде не выводится (карусель городов не используется), поэтому его отсутствие не проверяется.
+const noBanner = cities.filter((c) => !fs.existsSync(pub(c.banner)));
 cities.forEach((c) => {
-  for (const f of [c.banner, c.thumb]) if (!fs.existsSync(pub(f))) err(`город ${c.id}: нет файла ${f}`);
+  try { new RegExp(c.geoMatch, "i"); } catch { err(`город ${c.id}: geoMatch «${c.geoMatch}» — некорректное регулярное выражение`); }
 });
 Object.entries(texts).forEach(([k, v]) => {
   if ((k.endsWith(".img") || k === "logo") && v && !fs.existsSync(pub(v))) err(`текст ${k}: нет файла ${v}`);
@@ -99,6 +102,8 @@ if (referrals.some((r) => r.active) && !site.commercial.disclosure) err("ест�
 const count = (s: string) => products.filter((p) => p.status === s).length;
 warns.push(`продукты: опубликовано ${count("published")}, черновиков ${count("draft")}, на проверке ${count("review")}`);
 warns.push(`кредиторы опубликованы: ${lenders.filter((l) => l.status === "published").length} из ${lenders.length}`);
+if (noBanner.length) warns.push(`фото городов: нет файла у ${noBanner.length} из ${cities.length} (${noBanner.slice(0, 5).map((c) => c.banner).join(", ")}…)`);
+warns.push(`города: ${cities.length}, регионов: ${regions.length}`);
 warns.push(`индексация: ${site.indexing ? "включена" : "выключена (noindex на всех страницах)"}`);
 
 warns.forEach((w) => console.log("• " + w));
