@@ -332,3 +332,15 @@ footer{margin-top:clamp(56px,7vw,96px);background:var(--white);color:var(--ink-2
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
+/* футер на телефоне: компактная сетка — «Продукты» и «Сервис» рядом, города в две колонки */
+@media (max-width:640px){
+  .foot-grid{grid-template-columns:1fr 1fr;grid-template-areas:"brand brand" "prod serv" "city city";gap:26px 16px}
+  .foot-brand{grid-area:brand}.foot-prod{grid-area:prod}.foot-serv{grid-area:serv}.foot-city{grid-area:city}
+  .foot-brand p{max-width:none;font-size:13.5px}
+  .foot-grid h4{margin-bottom:8px}
+  .foot-grid ul{gap:0}
+  .foot-grid a{font-size:14px;padding:4px 0}
+  .foot-city{padding-top:22px;border-top:1px solid var(--line)}
+  .foot-bottom{margin-top:26px;font-size:12px;gap:10px}
+  .foot-bottom p{line-height:1.5}
+}
