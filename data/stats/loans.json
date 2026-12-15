@@ -192,14 +192,6 @@
       "monthVolumePrev": 27763,
       "debtPrev": 407544
     },
-    "dag": {
-      "cbrName": "Республика Дагестан",
-      "monthVolume": 10606,
-      "debt": 194199,
-      "overdue": 27781,
-      "monthVolumePrev": 11254,
-      "debtPrev": 197840
-    },
     "prim": {
       "cbrName": "Приморский край",
       "monthVolume": 31306,
@@ -280,14 +272,6 @@
       "monthVolumePrev": 14627,
       "debtPrev": 243690
     },
-    "chr": {
-      "cbrName": "Чеченская Республика",
-      "monthVolume": 4606,
-      "debt": 76310,
-      "overdue": 12842,
-      "monthVolumePrev": 4342,
-      "debtPrev": 82584
-    },
     "chuv": {
       "cbrName": "Чувашская Республика - Чувашия",
       "monthVolume": 16556,
@@ -335,14 +319,6 @@
       "overdue": 6580,
       "monthVolumePrev": 8504,
       "debtPrev": 129134
-    },
-    "kbr": {
-      "cbrName": "Кабардино-Балкарская Республика",
-      "monthVolume": 5779,
-      "debt": 99844,
-      "overdue": 8433,
-      "monthVolumePrev": 5464,
-      "debtPrev": 96215
     },
     "kem": {
       "cbrName": "Кемеровская область - Кузбасс",
@@ -448,14 +424,6 @@
       "monthVolumePrev": 26591,
       "debtPrev": 420018
     },
-    "oset": {
-      "cbrName": "Республика Северная Осетия - Алания",
-      "monthVolume": 6565,
-      "debt": 115848,
-      "overdue": 12256,
-      "monthVolumePrev": 6235,
-      "debtPrev": 113286
-    },
     "penz": {
       "cbrName": "Пензенская область",
       "monthVolume": 14490,
@@ -495,14 +463,6 @@
       "overdue": 8449,
       "monthVolumePrev": 10931,
       "debtPrev": 155125
-    },
-    "stav": {
-      "cbrName": "Ставропольский край",
-      "monthVolume": 31496,
-      "debt": 559431,
-      "overdue": 33820,
-      "monthVolumePrev": 31890,
-      "debtPrev": 524962
     },
     "tamb": {
       "cbrName": "Тамбовская область",

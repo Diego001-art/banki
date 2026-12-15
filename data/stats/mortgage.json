@@ -310,19 +310,6 @@
       "debt": 217781,
       "overdue": 2326
     },
-    "dag": {
-      "cbrName": "Республика Дагестан",
-      "monthCount": 255,
-      "monthVolume": 1263,
-      "ytdCount": 3223,
-      "ytdVolume": 15331,
-      "prevCount": 4445,
-      "prevVolume": 16741,
-      "rate": 10.7,
-      "termMonths": 280.4,
-      "debt": 103237,
-      "overdue": 4876
-    },
     "prim": {
       "cbrName": "Приморский край",
       "monthCount": 1440,
@@ -453,19 +440,6 @@
       "debt": 179372,
       "overdue": 1075
     },
-    "chr": {
-      "cbrName": "Чеченская Республика",
-      "monthCount": 209,
-      "monthVolume": 341,
-      "ytdCount": 2274,
-      "ytdVolume": 3466,
-      "prevCount": 3606,
-      "prevVolume": 4368,
-      "rate": 14.68,
-      "termMonths": 293.9,
-      "debt": 36243,
-      "overdue": 1955
-    },
     "chuv": {
       "cbrName": "Чувашская Республика - Чувашия",
       "monthCount": 820,
@@ -530,19 +504,6 @@
       "termMonths": 241.8,
       "debt": 68564,
       "overdue": 545
-    },
-    "kbr": {
-      "cbrName": "Кабардино-Балкарская Республика",
-      "monthCount": 175,
-      "monthVolume": 661,
-      "ytdCount": 1870,
-      "ytdVolume": 6915,
-      "prevCount": 2070,
-      "prevVolume": 6667,
-      "rate": 11.03,
-      "termMonths": 288.6,
-      "debt": 46388,
-      "overdue": 1144
     },
     "kem": {
       "cbrName": "Кемеровская область - Кузбасс",
@@ -713,19 +674,6 @@
       "debt": 244621,
       "overdue": 3278
     },
-    "oset": {
-      "cbrName": "Республика Северная Осетия - Алания",
-      "monthCount": 218,
-      "monthVolume": 819,
-      "ytdCount": 2084,
-      "ytdVolume": 8690,
-      "prevCount": 1903,
-      "prevVolume": 8476,
-      "rate": 11.68,
-      "termMonths": 264.7,
-      "debt": 61419,
-      "overdue": 2845
-    },
     "penz": {
       "cbrName": "Пензенская область",
       "monthCount": 615,
@@ -790,19 +738,6 @@
       "termMonths": 234.8,
       "debt": 82327,
       "overdue": 760
-    },
-    "stav": {
-      "cbrName": "Ставропольский край",
-      "monthCount": 1048,
-      "monthVolume": 4154,
-      "ytdCount": 12078,
-      "ytdVolume": 49617,
-      "prevCount": 10277,
-      "prevVolume": 42033,
-      "rate": 11.3,
-      "termMonths": 272.4,
-      "debt": 296539,
-      "overdue": 3957
     },
     "tamb": {
       "cbrName": "Тамбовская область",

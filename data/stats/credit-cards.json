@@ -167,13 +167,6 @@
       "active": 709,
       "credit0": 894
     },
-    "dag": {
-      "cbrName": "Республика Дагестан",
-      "total": 4756,
-      "credit": 443,
-      "active": 378,
-      "credit0": 419
-    },
     "prim": {
       "cbrName": "Приморский край",
       "total": 6335,
@@ -244,13 +237,6 @@
       "active": 318,
       "credit0": 378
     },
-    "chr": {
-      "cbrName": "Чеченская Республика",
-      "total": 2878,
-      "credit": 184,
-      "active": 165,
-      "credit0": 182
-    },
     "chuv": {
       "cbrName": "Чувашская Республика - Чувашия",
       "total": 4270,
@@ -292,13 +278,6 @@
       "credit": 293,
       "active": 213,
       "credit0": 283
-    },
-    "kbr": {
-      "cbrName": "Кабардино-Балкарская Республика",
-      "total": 1743,
-      "credit": 201,
-      "active": 169,
-      "credit0": 191
     },
     "kem": {
       "cbrName": "Кемеровская область - Кузбасс",
@@ -391,13 +370,6 @@
       "active": 597,
       "credit0": 772
     },
-    "oset": {
-      "cbrName": "Республика Северная Осетия-Алания",
-      "total": 1846,
-      "credit": 221,
-      "active": 178,
-      "credit0": 211
-    },
     "penz": {
       "cbrName": "Пензенская область",
       "total": 3765,
@@ -432,13 +404,6 @@
       "credit": 387,
       "active": 284,
       "credit0": 366
-    },
-    "stav": {
-      "cbrName": "Ставропольский край",
-      "total": 7922,
-      "credit": 995,
-      "active": 754,
-      "credit0": 953
     },
     "tamb": {
       "cbrName": "Тамбовская область",

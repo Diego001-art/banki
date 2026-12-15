@@ -143,12 +143,6 @@
       "depositsPrev": 564131,
       "depositsRub": 598464
     },
-    "dag": {
-      "cbrName": "Республика Дагестан",
-      "deposits": 172694,
-      "depositsPrev": 158172,
-      "depositsRub": 171491
-    },
     "prim": {
       "cbrName": "Приморский край",
       "deposits": 802366,
@@ -209,12 +203,6 @@
       "depositsPrev": 160320,
       "depositsRub": 185827
     },
-    "chr": {
-      "cbrName": "Чеченская Республика",
-      "deposits": 38787,
-      "depositsPrev": 35509,
-      "depositsRub": 38626
-    },
     "chuv": {
       "cbrName": "Чувашская Республика - Чувашия",
       "deposits": 373598,
@@ -250,12 +238,6 @@
       "deposits": 205706,
       "depositsPrev": 186282,
       "depositsRub": 201965
-    },
-    "kbr": {
-      "cbrName": "Кабардино-Балкарская Республика",
-      "deposits": 75131,
-      "depositsPrev": 70659,
-      "depositsRub": 73765
     },
     "kem": {
       "cbrName": "Кемеровская область - Кузбасс",
@@ -335,12 +317,6 @@
       "depositsPrev": 411074,
       "depositsRub": 452554
     },
-    "oset": {
-      "cbrName": "Республика Северная Осетия - Алания",
-      "deposits": 96350,
-      "depositsPrev": 87669,
-      "depositsRub": 95092
-    },
     "penz": {
       "cbrName": "Пензенская область",
       "deposits": 361366,
@@ -370,12 +346,6 @@
       "deposits": 271924,
       "depositsPrev": 240958,
       "depositsRub": 266521
-    },
-    "stav": {
-      "cbrName": "Ставропольский край",
-      "deposits": 613306,
-      "depositsPrev": 568748,
-      "depositsRub": 599762
     },
     "tamb": {
       "cbrName": "Тамбовская область",
