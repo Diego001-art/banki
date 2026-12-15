@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { cities, cityPath, isTypeIndexable, productPage, types } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { ProductPage } from "@/components/ProductPage";
+import { LEGACY_CITY_IDS } from "@/lib/legacy-cities";
 import { absolute, pageMeta } from "@/lib/seo";
 
 /**
@@ -14,7 +15,7 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   const clash = cities.filter((c) => types.some((x) => x.slug === c.id));
   if (clash.length) throw new Error("id города совпадает со slug продукта: " + clash.map((c) => c.id).join(", "));
-  return [...types.map((x) => ({ slug: x.slug })), ...cities.map((c) => ({ slug: c.id }))];
+  return [...types.map((x) => ({ slug: x.slug })), ...cities.filter((c) => LEGACY_CITY_IDS.has(c.id)).map((c) => ({ slug: c.id }))];
 }
 export async function generateMetadata({ params }: P) {
   const prm = await params;
