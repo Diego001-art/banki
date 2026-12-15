@@ -81,6 +81,28 @@
         bf.hidden = false;
       } else bf.hidden = true;
     }
+    /* ── Реферальные ссылки с хостинга: /data/referrals.json пишет PHP-админка. На GitHub Pages файла нет — остаются ссылки из сборки ── */
+    function applyReferrals(ref) {
+      if (!ref || !Array.isArray(ref.links)) return;
+      if (CAT) {
+        CAT.offers.forEach(function (o) {
+          var m = ref.links.filter(function (l) { return l && l.lenderId === o.lenderId && l.type === o.type && typeof l.url === "string"; })[0];
+          o.affiliateUrl = m ? m.url : null;
+        });
+        renderOffers(); renderBanks();
+      }
+      var disc = typeof ref.disclosure === "string" ? ref.disclosure.trim() : "";
+      var fb = $(".foot-bottom");
+      if (!fb) return;
+      var note = $(".ad-note", fb);
+      if (!disc) { if (note) note.remove(); return; }
+      if (!note) { note = document.createElement("p"); note.className = "ad-note"; fb.insertBefore(note, fb.firstChild); }
+      note.textContent = disc;
+    }
+    fetch(BASE + "/data/referrals.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(applyReferrals)
+      .catch(function () {});
     function renderBanks() {
       var g = $("#bankGrid");
       if (g && CAT) g.innerHTML = R.banks(CAT, CITY, BANK, TODAY);
