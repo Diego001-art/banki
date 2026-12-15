@@ -12,7 +12,8 @@ import "@fontsource/onest/latin-600.css";
 import "@fontsource/onest/latin-700.css";
 import "@/styles/site.css";
 import "@/styles/pages.css";
-import { site } from "@/lib/content";
+import { catalogJson, site } from "@/lib/content";
+import { dataUrl } from "@/lib/data-url";
 import { BASE_PATH, asset } from "@/lib/paths";
 import { organizationLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -35,8 +36,12 @@ function versioned(file: string) {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#FFFFFF" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const catalogUrl = dataUrl("catalog", catalogJson());
   return (
-    <html lang="ru" data-base={BASE_PATH} data-geo={site.geoLookup ? "1" : "0"}>
+    <html lang="ru" data-base={BASE_PATH} data-geo={site.geoLookup ? "1" : "0"} data-catalog={catalogUrl}>
+      <head>
+        <link rel="preload" as="fetch" href={catalogUrl} crossOrigin="anonymous" />
+      </head>
       <body>
         {children}
         <JsonLd data={organizationLd()} />
