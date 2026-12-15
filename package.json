@@ -9,10 +9,12 @@
     "vendor": "node scripts/copy-vendor.mjs",
     "prebuild": "npm run vendor && npm run validate",
     "build": "next build",
-    "postbuild": "tsx scripts/build-sitemap.ts --check",
+    "postbuild": "tsx scripts/build-sitemap.ts --check && tsx scripts/build-admin-catalog.ts",
     "test": "vitest run",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "build:hosting": "NEXT_PUBLIC_BASE_PATH= npm run build",
+    "pack:hosting": "bash scripts/pack-hosting.sh"
   },
   "dependencies": {
     "@fontsource/onest": "5.2.5",

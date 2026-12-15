@@ -26,7 +26,8 @@ Node.js 22 LTS. Префикс адресов задаёт `NEXT_PUBLIC_BASE_PAT
 | Тексты страниц | `content/texts.json` |
 | Материалы гида | `content/guides/*.json` |
 | Схемы и инварианты | `src/lib/schemas.ts`, `src/lib/eligibility.ts` |
-| Админка | `public/admin/index.html` → `/admin/` |
+| Админка (GitHub) | `public/admin/github/index.html` → `/admin/github/` |
+| Админка (PHP, свой хостинг) | `public/admin/index.html` + `api.php` → `/admin/` |
 
 ## Публикационный процесс
 

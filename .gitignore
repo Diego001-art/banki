@@ -10,3 +10,9 @@ next-env.d.ts
 coverage/
 test-results/
 playwright-report/
+
+# PHP-админка: рабочие данные создаются на хостинге
+public/admin/storage/*
+!public/admin/storage/.htaccess
+!public/admin/storage/index.php
+public/data/

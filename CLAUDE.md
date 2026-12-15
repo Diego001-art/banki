@@ -9,4 +9,4 @@
 - `npm run build` — статическая сборка в `out/` + SEO-проверка
 
 Данные: `data/*.json`, тексты: `content/texts.json`, материалы гида: `content/guides/*.json`.
-Админка: `public/admin/index.html` (правит JSON в репозитории через GitHub API; сайт пересобирается GitHub Actions).
+Админка для GitHub-версии: `public/admin/github/index.html` (правит JSON в репозитории через GitHub API; сайт пересобирается GitHub Actions).
