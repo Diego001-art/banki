@@ -161,6 +161,16 @@ export const ProductSchema = z.object({
   sortOrder: z.number().int(),
 });
 
+/** Реферальная ссылка на услугу банка: одна на пару (банк, вид), действует на всех городских страницах. */
+export const ReferralSchema = z.object({
+  lenderId: z.string().min(1),
+  type: ProductTypeIdSchema,
+  url: z.string().url().refine((u) => u.startsWith("https://"), "ссылка должна начинаться с https://"),
+  active: z.boolean(),
+  updatedAt: isoDate,
+});
+export type Referral = z.infer<typeof ReferralSchema>;
+
 export const GuideBlockSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("p"), text: z.string().min(1) }),
   z.object({ type: z.literal("h2"), text: z.string().min(1) }),

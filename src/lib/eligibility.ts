@@ -14,7 +14,7 @@ export function hasConditions(p: Product): boolean {
 }
 
 /** Причины, по которым продукт нельзя показывать. Пустой массив — можно. */
-export function productBlockers(p: Product, lender: Lender | undefined, now = today()): string[] {
+export function productBlockers(p: Product, lender: Lender | undefined, now = today(), siteDisclosure: string | null = null): string[] {
   const r: string[] = [];
   if (p.status !== "published") r.push("статус не «published»");
   if (!lender) r.push("кредитор не найден");
@@ -27,12 +27,12 @@ export function productBlockers(p: Product, lender: Lender | undefined, now = to
   if (!hasConditions(p)) r.push("нет ни одного условия");
   if ((p.rateMin != null || p.rateMax != null) && p.pskMin == null && p.pskMax == null)
     r.push("указана ставка без диапазона ПСК (ст. 28 закона о рекламе)");
-  if (p.affiliateUrl && !p.disclosure) r.push("партнёрская ссылка без раскрытия");
+  if (p.affiliateUrl && !p.disclosure && !siteDisclosure) r.push("партнёрская ссылка без раскрытия");
   return r;
 }
 
-export const isProductPublishable = (p: Product, l: Lender | undefined, now = today()) =>
-  productBlockers(p, l, now).length === 0;
+export const isProductPublishable = (p: Product, l: Lender | undefined, now = today(), siteDisclosure: string | null = null) =>
+  productBlockers(p, l, now, siteDisclosure).length === 0;
 
 /** Кредитор виден на сайте: в production — только опубликованные, в preview — кроме архивных. */
 export function isLenderVisible(l: Lender, site: Pick<Site, "mode">): boolean {

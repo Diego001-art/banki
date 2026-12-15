@@ -5,8 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import {
-  AuthorsSchema, CityPageSchema, CitySchema, GuideSchema, LenderSchema, ProductPagesSchema, ProductSchema, ProductTypeSchema, RegionsSchema, SiteSchema, TextsSchema,
-  type City, type CityPage, type Guide, type Lender, type Product, type ProductPage, type ProductType, type Region, type Site,
+  AuthorsSchema, CityPageSchema, CitySchema, GuideSchema, LenderSchema, ProductPagesSchema, ProductSchema, ProductTypeSchema, ReferralSchema, RegionsSchema, SiteSchema, TextsSchema,
+  type City, type CityPage, type Guide, type Lender, type Product, type ProductPage, type ProductType, type Referral, type Region, type Site,
 } from "./schemas";
 import { availableIn, isLenderVisible, isProductPublishable, today } from "./eligibility";
 import { metrics } from "./format";
@@ -29,6 +29,7 @@ export const regions: Region[] = reg.regions;
 export const cities: City[] = load("data/cities.json", z.array(CitySchema));
 export const lenders: Lender[] = load("data/lenders.json", z.array(LenderSchema));
 export const products: Product[] = load("data/products.json", z.array(ProductSchema));
+export const referrals: Referral[] = load("data/referrals.json", z.array(ReferralSchema));
 export const texts: Record<string, string> = load("content/texts.json", TextsSchema);
 export const authors = load("content/authors.json", AuthorsSchema);
 export const guides: Guide[] = fs
@@ -63,7 +64,7 @@ export const lenderOf = (id: string) => lenders.find((l) => l.id === id);
 export const visibleLenders = lenders.filter((l) => isLenderVisible(l, site));
 /** Только банки (без МФО) — для счётчиков и списков «банков». */
 export const visibleBanks = visibleLenders.filter((l) => l.kind !== "mfo");
-export const publishedProducts = products.filter((p) => isProductPublishable(p, lenderOf(p.lenderId)));
+export const publishedProducts = products.filter((p) => isProductPublishable(p, lenderOf(p.lenderId), today(), site.commercial.disclosure));
 export const typeById = (id: string) => types.find((x) => x.id === id)!;
 /** Страница вида продукта (и её городские версии) индексируется только при достаточном числе проверенных предложений. */
 export const MIN_OFFERS = 3;
@@ -73,6 +74,10 @@ export function offersInCity(c: City, type?: string) {
   const r = regionOf(c), d = r.districtId;
   return publishedProducts.filter((p) => (!type || p.productType === type) && availableIn(p, c.id, r.id, d));
 }
+
+/** Реферальная ссылка продукта: только активная запись из data/referrals.json, иначе null (старое поле affiliateUrl не используется). */
+export const affiliateFor = (p: Pick<Product, "lenderId" | "productType">): string | null =>
+  referrals.find((r) => r.active && r.lenderId === p.lenderId && r.type === p.productType)?.url ?? null;
 
 /** Компактный каталог для браузера: только то, что прошло публикационный шлюз. */
 export function catalog() {
@@ -88,7 +93,7 @@ export function catalog() {
       .map((c) => ({ id: c.id, slug: c.slug, name: c.name, nameIn: c.nameIn, regionId: c.regionId, banner: c.banner, thumb: c.thumb, geo: c.geoMatch, center: c.center })),
     lenders: visibleLenders.map((l) => ({ id: l.id, slug: l.slug, name: l.name, url: l.officialUrl, domain: l.domain, c1: l.colors.c1, c2: l.colors.c2, logo: l.logo, kind: l.kind ?? "bank" })),
     offers: publishedProducts.map((p) => ({
-      id: p.id, lenderId: p.lenderId, type: p.productType, name: p.productName, url: p.url, affiliateUrl: p.affiliateUrl,
+      id: p.id, lenderId: p.lenderId, type: p.productType, name: p.productName, url: p.url, affiliateUrl: affiliateFor(p),
       metrics: metrics(p, typeById(p.productType)).map((m) => [m.label, m.value, m.sub ?? null]),
       tags: p.tags, checkedAt: p.checkedAt, validUntil: p.validUntil, sourceUrl: p.sourceUrl, disclosure: p.disclosure,
       regionIds: p.regionIds, hidden: p.hidden, sort: p.sortOrder,
