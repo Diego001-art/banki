@@ -21,7 +21,9 @@ function load<T>(file: string, schema: z.ZodType<T>): T {
   return r.data;
 }
 
-export const site: Site = load("data/site.json", SiteSchema);
+const siteFile: Site = load("data/site.json", SiteSchema);
+/** SITE_URL (например, https://cashsoft.ru при сборке для своего домена) важнее siteUrl из data/site.json. */
+export const site: Site = { ...siteFile, siteUrl: (process.env.SITE_URL || "").trim().replace(/\/+$/, "") || siteFile.siteUrl };
 export const types: ProductType[] = load("data/product-types.json", z.array(ProductTypeSchema));
 const reg = load("data/regions.json", RegionsSchema);
 export const districts = reg.districts;
