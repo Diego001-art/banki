@@ -16,11 +16,6 @@
       "name": "Южный федеральный округ"
     },
     {
-      "id": "skfo",
-      "short": "СКФО",
-      "name": "Северо-Кавказский федеральный округ"
-    },
-    {
       "id": "pfo",
       "short": "ПФО",
       "name": "Приволжский федеральный округ"
@@ -163,12 +158,6 @@
       "districtId": "yufo"
     },
     {
-      "id": "dag",
-      "slug": "dagestan",
-      "name": "Республика Дагестан",
-      "districtId": "skfo"
-    },
-    {
       "id": "prim",
       "slug": "primorskiy-kray",
       "name": "Приморский край",
@@ -229,12 +218,6 @@
       "districtId": "dfo"
     },
     {
-      "id": "chr",
-      "slug": "chechenskaya-respublika",
-      "name": "Чеченская Республика",
-      "districtId": "skfo"
-    },
-    {
       "id": "chuv",
       "slug": "chuvashskaya-respublika",
       "name": "Чувашская Республика",
@@ -269,12 +252,6 @@
       "slug": "kareliya",
       "name": "Республика Карелия",
       "districtId": "szfo"
-    },
-    {
-      "id": "kbr",
-      "slug": "kabardino-balkarskaya-respublika",
-      "name": "Кабардино-Балкарская Республика",
-      "districtId": "skfo"
     },
     {
       "id": "kem",
@@ -355,12 +332,6 @@
       "districtId": "pfo"
     },
     {
-      "id": "oset",
-      "slug": "severnaya-osetiya-alaniya",
-      "name": "Республика Северная Осетия — Алания",
-      "districtId": "skfo"
-    },
-    {
       "id": "penz",
       "slug": "penzenskaya-oblast",
       "name": "Пензенская область",
@@ -389,12 +360,6 @@
       "slug": "smolenskaya-oblast",
       "name": "Смоленская область",
       "districtId": "cfo"
-    },
-    {
-      "id": "stav",
-      "slug": "stavropolskiy-kray",
-      "name": "Ставропольский край",
-      "districtId": "skfo"
     },
     {
       "id": "tamb",
@@ -455,6 +420,72 @@
       "slug": "zabaykalskiy-kray",
       "name": "Забайкальский край",
       "districtId": "dfo"
+    },
+    {
+      "id": "evr",
+      "slug": "evreyskaya-avtonomnaya-oblast",
+      "name": "Еврейская автономная область",
+      "districtId": "dfo"
+    },
+    {
+      "id": "kamch",
+      "slug": "kamchatskiy-kray",
+      "name": "Камчатский край",
+      "districtId": "dfo"
+    },
+    {
+      "id": "magad",
+      "slug": "magadanskaya-oblast",
+      "name": "Магаданская область",
+      "districtId": "dfo"
+    },
+    {
+      "id": "sakhl",
+      "slug": "sakhalinskaya-oblast",
+      "name": "Сахалинская область",
+      "districtId": "dfo"
+    },
+    {
+      "id": "lenob",
+      "slug": "leningradskaya-oblast",
+      "name": "Ленинградская область",
+      "districtId": "szfo"
+    },
+    {
+      "id": "nao",
+      "slug": "nenetskiy-avtonomnyy-okrug",
+      "name": "Ненецкий автономный округ",
+      "districtId": "szfo"
+    },
+    {
+      "id": "ralt",
+      "slug": "respublika-altay",
+      "name": "Республика Алтай",
+      "districtId": "sfo"
+    },
+    {
+      "id": "tyva",
+      "slug": "respublika-tyva",
+      "name": "Республика Тыва",
+      "districtId": "sfo"
+    },
+    {
+      "id": "kurg",
+      "slug": "kurganskaya-oblast",
+      "name": "Курганская область",
+      "districtId": "ufo"
+    },
+    {
+      "id": "yanao",
+      "slug": "yamalo-nenetskiy-avtonomnyy-okrug",
+      "name": "Ямало-Ненецкий автономный округ",
+      "districtId": "ufo"
+    },
+    {
+      "id": "mobl",
+      "slug": "moskovskaya-oblast",
+      "name": "Московская область",
+      "districtId": "cfo"
     }
   ]
 }
