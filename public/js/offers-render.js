@@ -99,6 +99,7 @@
    * more — другие карты того же банка (раскрываются кнопкой «Ещё N предложений»).
    */
   // виды с витринной строкой и подписи колонок (для банков без опубликованных условий)
+  var CUR_CITY = "";
   var SHOW = {
     card: ["Льготный период", "Кредитный лимит", "Обслуживание"],
     cash: ["ПСК", "Ставка", "Сумма кредита", "Срок"],
@@ -123,8 +124,8 @@
       if (o.affiliateUrl) tags.push('<span class="hl">Партнёрская ссылка</span>');
     }
     // дата проверки и источник — мелкой строкой справа, не плашками
-    var meta = o && (o.checkedAt || o.sourceUrl) ? '<p class="oc-cc-meta">' + (o.checkedAt ? "Проверено " + dateRu(o.checkedAt) : "") +
-      (o.sourceUrl ? (o.checkedAt ? " · " : "") + '<a href="' + esc(o.sourceUrl) + '" target="_blank" rel="noopener nofollow">источник</a>' : "") + "</p>" : "";
+    // «Проверено 14.12.2026 для г. Краснодар»: город — выбранный посетителем, дата — реальная дата проверки из каталога
+    var meta = o && o.checkedAt ? '<p class="oc-cc-meta">Проверено ' + dateRu(o.checkedAt) + (CUR_CITY ? " для г.\u00a0" + esc(CUR_CITY) : "") + "</p>" : "";
     var n = more ? more.length : 0;
     var moreBtn = n ? '<button type="button" class="oc-cc-more" aria-expanded="false">Ещё ' + n + " " + plural(n, "предложение", "предложения", "предложений") +
       ' <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : "";
@@ -139,6 +140,7 @@
   }
   /** Список предложений. Если условий ещё нет — список банков со ссылкой на их сайт. */
   function list(cat, cityId, type, bankId, shown, today, reverse) {
+    var cc = find(cat.cities, cityId); CUR_CITY = cc ? cc.name : "";
     var t = find(cat.types, type) || cat.types[0], items = offersOf(cat, cityId, t.id, bankId, today), fallback = false, rows = [];
     // Микрозаймы выдают только МФО из реестра ЦБ, а в каталоге пока только банки:
     // показываем банки с кредитом наличными как альтернативу.
