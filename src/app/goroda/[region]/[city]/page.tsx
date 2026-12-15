@@ -2,13 +2,14 @@ import { notFound } from "next/navigation";
 import { cityPath, liveCities, regionOf } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { absolute } from "@/lib/seo";
+import { LEGACY_CITY_IDS } from "@/lib/legacy-cities";
 
 /** Старые адреса /goroda/<регион>/<город>/ → /potrebitelskiy/<город>/ (Москва → /potrebitelskiy/). Статическая страница с meta refresh. */
 type P = { params: Promise<{ region: string; city: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return liveCities.map((c) => ({ region: regionOf(c).slug, city: c.slug }));
+  return liveCities.filter((c) => LEGACY_CITY_IDS.has(c.id)).map((c) => ({ region: regionOf(c).slug, city: c.slug }));
 }
 const find = (region: string, city: string) => liveCities.find((c) => c.slug === city && regionOf(c).slug === region);
 
