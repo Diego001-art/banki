@@ -36,6 +36,9 @@ describe("публикационный шлюз продукта", () => {
   it("требует раскрытие для партнёрской ссылки", () => {
     expect(productBlockers({ ...base, affiliateUrl: "https://aff.example/x" }, lender, "2026-11-20").join()).toMatch(/раскрыти/);
   });
+  it("общее раскрытие сайта закрывает требование для партнёрской ссылки", () => {
+    expect(productBlockers({ ...base, affiliateUrl: "https://aff.example/x" }, lender, "2026-11-20", "Есть партнёрские ссылки")).toEqual([]);
+  });
 });
 
 describe("доступность по регионам", () => {
