@@ -4,7 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { cities, guides, lenders, products, regions, districts, site, texts, types, offersInCity } from "../src/lib/content";
+import { cities, guides, lenders, products, referrals, regions, districts, site, texts, types, offersInCity } from "../src/lib/content";
 import { cityBlockers, guideBlockers, lenderBlockers, productBlockers, today } from "../src/lib/eligibility";
 
 const errors: string[] = [];
@@ -62,7 +62,7 @@ products.forEach((p) => {
   if (p.rateMin != null && p.rateMax != null && p.rateMin > p.rateMax) err(`продукт ${p.id}: ставка от > до`);
   if (p.pskMin != null && p.pskMax != null && p.pskMin > p.pskMax) err(`продукт ${p.id}: ПСК от > до`);
   if (p.status === "published") {
-    const b = productBlockers(p, l, now);
+    const b = productBlockers(p, l, now, site.commercial.disclosure);
     if (b.length) err(`продукт ${p.id} опубликован, но: ${b.join("; ")}`);
   }
 });
@@ -83,6 +83,18 @@ if (site.indexing) {
   if (site.mode !== "production") err("индексация включена в режиме preview");
 }
 if (site.commercial.affiliateLinks && !site.commercial.disclosure) err("включены партнёрские ссылки без текста раскрытия");
+
+const typeIds = new Set(types.map((x) => x.id));
+const refSeen = new Set<string>();
+referrals.forEach((r) => {
+  const k = `${r.lenderId}/${r.type}`;
+  if (!lenders.some((l) => l.id === r.lenderId)) err(`реферальная ссылка ${k}: нет банка ${r.lenderId}`);
+  if (!typeIds.has(r.type)) err(`реферальная ссылка ${k}: неизвестная услуга ${r.type}`);
+  if (!r.url.startsWith("https://")) err(`реферальная ссылка ${k}: ссылка должна быть https`);
+  if (refSeen.has(k)) err(`реферальные ссылки: повтор пары банк/услуга «${k}»`);
+  refSeen.add(k);
+});
+if (referrals.some((r) => r.active) && !site.commercial.disclosure) err("есть активные реферальные ссылки, но в data/site.json нет текста раскрытия (commercial.disclosure)");
 
 const count = (s: string) => products.filter((p) => p.status === s).length;
 warns.push(`продукты: опубликовано ${count("published")}, черновиков ${count("draft")}, на проверке ${count("review")}`);
