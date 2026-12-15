@@ -5,17 +5,31 @@
 (function () {
   "use strict";
   var started = false;
+  var REGION_LINKS = 30; // сколько городов региона перечислять в блоках статистики (как REGION_LINKS в src/lib/stats-fmt.ts)
+  /* Каталог — статический файл site-data/catalog.json (адрес с версией в <html data-catalog>), одинаковый для всех страниц.
+     Запрос уходит сразу при загрузке скрипта, не дожидаясь гидратации; при ошибке страница работает без каталога (серверный HTML остаётся). */
+  function getJson(url) {
+    return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  var CATP = (function () {
+    var url = document.documentElement.getAttribute("data-catalog");
+    return url ? getJson(url) : Promise.resolve(null);
+  })();
   function init() {
     if (started) return;
     started = true;
+    CATP.then(main);
+  }
+  function main(CATDATA) {
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
     var R = window.OffersRender;
     var BASE = document.documentElement.getAttribute("data-base") || "";
     var page = $("#page") || document.body;
-    var CAT = null;
-    try { CAT = JSON.parse($("#siteData").textContent); } catch (e) {}
+    var CAT = CATDATA;
+    // фото города по умолчанию в файл не пишется (см. catalogJson в src/lib/content.ts)
+    if (CAT) CAT.cities.forEach(function (c) { if (!c.banner) c.banner = "img/cities/" + c.id + ".webp"; if (!c.thumb) c.thumb = "img/cities/sm/" + c.id + ".webp"; });
     var TODAY = new Date().toISOString().slice(0, 10);
     var smooth = reduce ? "auto" : "smooth";
 
@@ -185,9 +199,16 @@
     function stPct1(p) { return (p > 0 && p < 0.1 ? "менее 0,1" : stDec(p)) + "%"; }
     var STATS = [];
     function statsBlock(o) {
-      var box = $(o.box), D = null;
-      try { D = JSON.parse($(o.data).textContent); } catch (e) {}
-      if (!box || !D) return;
+      var box = $(o.box), src = box && box.getAttribute("data-src");
+      if (!box || !src || !CAT) return;
+      getJson(src).then(function (D) { if (D) statsStart(o, box, D); });
+    }
+    function statsStart(o, box, D) {
+      // города региона и «город → регион» берём из каталога, а не из файла статистики: список городов растёт отдельно от неё
+      var slug = box.getAttribute("data-slug"), byReg = {};
+      D.c = {};
+      CAT.cities.forEach(function (c) { D.c[c.id] = c.regionId; (byReg[c.regionId] = byReg[c.regionId] || []).push(c); });
+      Object.keys(D.r).forEach(function (k) { D.r[k].l = (byReg[k] || []).slice(0, REGION_LINKS).map(function (c) { return [c.name, typeUrl(slug, c.id)]; }); });
       var st = { region: box.getAttribute("data-region"), seen: false, raf: 0 };
       function q(k) { return $("[" + o.attr + '="' + k + '"]', box); }
       function show(f, c) {
@@ -258,10 +279,12 @@
         io.observe(box);
       } else st.seen = true;
       STATS.push(st);
+      var rid = st.cityRegion(CITY); // город мог смениться, пока файл загружался
+      if (rid) st.set(rid);
     }
     function ccPct(p) { return (p > 0 && p < 0.1 ? "менее 0,1" : stDec(p)) + "%"; }
     statsBlock({
-      box: "#ccStatsBlock", data: "#ccStats", attr: "data-cc", scales: ["sc1", "sc2"],
+      box: "#ccStatsBlock", attr: "data-cc", scales: ["sc1", "sc2"],
       calc: function (r) {
         var p = [r.c / r.t * 100, r.c > 0 ? r.a / r.c * 100 : 0];
         return { big: r.c, vals: p, widths: p };
@@ -277,7 +300,7 @@
     });
     function mtPct1(p) { return (p > 0 && p < 0.1 ? "менее 0,1" : stDec(p)) + "%"; }
     statsBlock({
-      box: "#mtStatsBlock", data: "#mtStats", attr: "data-mt", scales: ["sc1", "sc2", "sc3"],
+      box: "#mtStatsBlock", attr: "data-mt", scales: ["sc1", "sc2", "sc3"],
       calc: function (r, D) {
         var yrs = r.term / 12, od = r.debt > 0 ? r.od / r.debt * 100 : 0, m = D.max;
         return { big: r.yc, vals: [r.rate, yrs, od],
@@ -299,7 +322,7 @@
        дебетовые карты (DebitStats.tsx, debit-cards.json) ── */
     function stYoy(a, b) { return b > 0 ? (a / b - 1) * 100 : null; }
     statsBlock({
-      box: "#lnStatsBlock", data: "#lnStats", attr: "data-ln", scales: ["sc1", "sc2"],
+      box: "#lnStatsBlock", attr: "data-ln", scales: ["sc1", "sc2"],
       calc: function (r, D) {
         var od = r.d > 0 ? r.od / r.d * 100 : 0, ms = r.mm !== null && r.mv > 0 ? r.mm / r.mv * 100 : 0;
         return { big: r.mv, vals: [od, ms], widths: [stW(od, D.max[0]), stW(ms, D.max[1])] };
@@ -319,7 +342,7 @@
       }
     });
     statsBlock({
-      box: "#dbStatsBlock", data: "#dbStats", attr: "data-db", scales: ["sc1", "sc2"],
+      box: "#dbStatsBlock", attr: "data-db", scales: ["sc1", "sc2"],
       calc: function (r, D) {
         var rub = r.dp > 0 ? r.rb / r.dp * 100 : 0, y = stYoy(r.dp, r.pp);
         return { big: r.dp, vals: [rub, y === null ? 0 : y], widths: [stW(rub, D.max[0]), stW(y === null ? 0 : y, D.max[1])] };
@@ -337,7 +360,7 @@
       }
     });
     statsBlock({
-      box: "#dcStatsBlock", data: "#dcStats", attr: "data-dc", scales: ["sc1", "sc2"],
+      box: "#dcStatsBlock", attr: "data-dc", scales: ["sc1", "sc2"],
       calc: function (r) {
         var a = r.d > 0 ? r.a / r.d * 100 : 0, s = r.t > 0 ? r.d / r.t * 100 : 0;
         return { big: r.d, vals: [a, s], widths: [stW(a, 100), stW(s, 100)] };
@@ -354,6 +377,11 @@
 
     /* ── Город ── */
     var select = $("#citySelect"), rail = $("#cityList");
+    if (select && CAT) { // в HTML только текущий город; остальные — из каталога
+      var curOpt = select.value;
+      select.innerHTML = CAT.cities.map(function (c) { return '<option value="' + c.id + '">' + R.esc(c.name) + "</option>"; }).join("");
+      select.value = curOpt;
+    }
     // Яндекс Карты: виджет и ссылка с поиском «банк» вокруг центра города; без центра — как есть
     function mapSrc(ctr) { return ctr && ctr.length === 2 ? "https://yandex.ru/map-widget/v1/?ll=" + ctr[0] + "%2C" + ctr[1] + "&z=12&text=%D0%B1%D0%B0%D0%BD%D0%BA" : null; }
     function mapLink(ctr) { return "https://yandex.ru/maps/?ll=" + ctr[0] + "%2C" + ctr[1] + "&z=12&text=банк"; }
@@ -436,7 +464,7 @@
       pickIn.setAttribute("aria-activedescendant", pickRows[pickAct].id);
     }
     function pickRender() {
-      var q = pickIn.value, list = pickFind(q);
+      var q = pickIn.value, list = pickFind(q).slice(0, 60);
       pickUl.textContent = ""; pickRows = [];
       if (!q.trim()) { var h = document.createElement("li"); h.className = "cpick-h"; h.setAttribute("role", "presentation"); h.textContent = "Популярные города"; pickUl.appendChild(h); }
       list.forEach(function (c, i) {
@@ -666,13 +694,32 @@
     if (document.documentElement.getAttribute("data-geo") !== "1") return;
     if (!$('[data-city="loc"], #heroCityImg, #offers')) return; // на странице нет содержимого, зависящего от города
     // Город по IP: ipapi.co, запасной — ipwho.is (см. страницу cookies). На базовой странице услуги (/<вид>/) город кроме Москвы ведёт на /<вид>/<город>/.
+    // Упрощённое написание для сравнения транслитераций («Sergiyev»/«Sergiev», «Naberezhnyye»/«Naberezhnye»); должно совпадать с canon() в скрипте генерации geoMatch
+    function canon(x) {
+      return String(x).toLowerCase().replace(/[^a-z]/g, "").replace(/shch|sch/g, "sh").replace(/zh/g, "@").replace(/kh/g, "h")
+        .replace(/ts|tc|ch/g, "c").replace(/x/g, "h").replace(/[iyj]+/g, "i").replace(/i([eaou])/g, "$1");
+    }
+    // Среди совпавших городов побеждает совпадение на всю строку, затем самое длинное: «Kirovsk» не уходит в «Киров», «Nizhny Tagil» — в Нижний Новгород.
+    // Каждый город проверяется и на исходной строке, и на упрощённой
+    function geoPick(str) {
+      var forms = [str, canon(str)], best = null, bs = null;
+      CITIES.forEach(function (x, i) {
+        forms.forEach(function (f) {
+          var m = f && x.re.exec(f);
+          if (!m || !m[0]) return;
+          var sc = [m[0].length === f.length ? 0 : 1, -m[0].length, i];
+          if (!bs || sc[0] < bs[0] || (sc[0] === bs[0] && (sc[1] < bs[1] || (sc[1] === bs[1] && sc[2] < bs[2])))) { best = x; bs = sc; }
+        });
+      });
+      return best;
+    }
     function geo(url, map) { return fetch(url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) { var g = map(d); if (!g || !g.cc) throw new Error("geo"); return g; }); }
     geo("https://ipapi.co/json/", function (d) { return d && !d.error ? { cc: d.country_code, city: d.city, region: d.region } : null; })
       .catch(function () { return geo("https://ipwho.is/", function (d) { return d && d.success !== false ? { cc: d.country_code, city: d.city, region: d.region } : null; }); })
       .then(function (g) {
         if (String(g.cc).toUpperCase() !== "RU") return;
         var hay = [g.city, g.region].filter(Boolean).join(" ");
-        var c = CITIES.filter(function (x) { return x.re.test(g.city || ""); })[0] || CITIES.filter(function (x) { return x.re.test(hay); })[0];
+        var c = geoPick(g.city || "") || geoPick(hay);
         if (c) { if (baseService && c.id !== "moscow") { toCity(c.id); return; } setCity(c.id); calc(); }
       })
       .catch(function () {});
