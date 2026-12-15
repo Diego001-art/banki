@@ -1,0 +1,8 @@
+# Настройки для Apache-хостинга. GitHub Pages этот файл игнорирует. Перенаправлений нет.
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Служебные файлы админки недоступны по ссылке
+<IfModule mod_alias.c>
+RedirectMatch 403 ^/admin/storage/
+</IfModule>
